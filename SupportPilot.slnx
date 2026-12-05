@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SupportPilot.Api/SupportPilot.Api.csproj" />
+    <Project Path="src/SupportPilot.Domain/SupportPilot.Domain.csproj" />
+    <Project Path="src/SupportPilot.Infrastructure/SupportPilot.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SupportPilot.Tests/SupportPilot.Tests.csproj" />
+  </Folder>
+</Solution>
