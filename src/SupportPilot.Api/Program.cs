@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using SupportPilot.Api.Auth;
+using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Tenancy;
 using SupportPilot.Api.Users;
 using SupportPilot.Infrastructure;
@@ -24,7 +25,11 @@ builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
 builder.Services.AddAuthorization();
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+    options.AddOperationTransformer<BearerSecuritySchemeTransformer>();
+});
 builder.Services.AddValidation();
 builder.Services.AddProblemDetails();
 builder.Services.AddHealthChecks()
@@ -35,6 +40,11 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "SupportPilot API");
+        options.EnablePersistAuthorization();
+    });
 }
 
 app.UseHttpsRedirection();
