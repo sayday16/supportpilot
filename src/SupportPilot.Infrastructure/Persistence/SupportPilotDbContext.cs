@@ -1,10 +1,15 @@
+using System.Reflection;
 using Microsoft.EntityFrameworkCore;
+using SupportPilot.Domain;
 using SupportPilot.Domain.Tenants;
 using SupportPilot.Domain.Users;
+using SupportPilot.Infrastructure.Tenancy;
 
 namespace SupportPilot.Infrastructure.Persistence;
 
-public sealed class SupportPilotDbContext(DbContextOptions<SupportPilotDbContext> options) : DbContext(options)
+public sealed class SupportPilotDbContext(
+    DbContextOptions<SupportPilotDbContext> options,
+    ICurrentTenant currentTenant) : DbContext(options)
 {
     public DbSet<Tenant> Tenants => Set<Tenant>();
 
@@ -12,9 +17,57 @@ public sealed class SupportPilotDbContext(DbContextOptions<SupportPilotDbContext
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
+    private Guid? CurrentTenantId => currentTenant.TenantId;
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        EnsureTenantConsistency();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        EnsureTenantConsistency();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasPostgresExtension("vector");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(SupportPilotDbContext).Assembly);
+
+        var applyFilter = typeof(SupportPilotDbContext)
+            .GetMethod(nameof(ApplyTenantFilter), BindingFlags.NonPublic | BindingFlags.Instance)!;
+
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            if (typeof(ITenantOwned).IsAssignableFrom(entityType.ClrType))
+            {
+                applyFilter.MakeGenericMethod(entityType.ClrType).Invoke(this, [modelBuilder]);
+            }
+        }
+    }
+
+    private void ApplyTenantFilter<TEntity>(ModelBuilder modelBuilder)
+        where TEntity : class, ITenantOwned
+    {
+        modelBuilder.Entity<TEntity>().HasQueryFilter(QueryFilters.Tenant, e => e.TenantId == CurrentTenantId);
+    }
+
+    private void EnsureTenantConsistency()
+    {
+        var tenantId = CurrentTenantId;
+        if (tenantId is null)
+        {
+            return;
+        }
+
+        foreach (var entry in ChangeTracker.Entries<ITenantOwned>())
+        {
+            if (entry.State is EntityState.Added or EntityState.Modified && entry.Entity.TenantId != tenantId)
+            {
+                throw new InvalidOperationException("Entity belongs to a different tenant.");
+            }
+        }
     }
 }

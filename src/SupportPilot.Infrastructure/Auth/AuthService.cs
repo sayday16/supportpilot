@@ -26,7 +26,7 @@ public sealed class AuthService(
         CancellationToken cancellationToken)
     {
         var normalizedEmail = User.NormalizeEmail(email);
-        var emailTaken = await dbContext.Users.AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken);
+        var emailTaken = await dbContext.Users.IgnoreQueryFilters([QueryFilters.Tenant]).AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken);
         if (emailTaken)
         {
             return RegistrationResult.Taken;
@@ -55,7 +55,7 @@ public sealed class AuthService(
     public async Task<AuthTokens?> LoginAsync(string email, string password, CancellationToken cancellationToken)
     {
         var normalizedEmail = User.NormalizeEmail(email);
-        var user = await dbContext.Users.SingleOrDefaultAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken);
+        var user = await dbContext.Users.IgnoreQueryFilters([QueryFilters.Tenant]).SingleOrDefaultAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken);
         if (user is null)
         {
             _dummyHash ??= passwordHasher.HashPassword(DummyUser, "dummy-password");
@@ -107,7 +107,7 @@ public sealed class AuthService(
             return null;
         }
 
-        var user = await dbContext.Users.SingleAsync(u => u.Id == stored.UserId, cancellationToken);
+        var user = await dbContext.Users.IgnoreQueryFilters([QueryFilters.Tenant]).SingleAsync(u => u.Id == stored.UserId, cancellationToken);
         return await IssueTokensAsync(user, cancellationToken);
     }
 
