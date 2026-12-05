@@ -15,9 +15,18 @@ public static class AuthEndpoints
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/login", LoginAsync)
-            .Produces<LoginResponse>()
+            .Produces<AuthResponse>()
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
+
+        group.MapPost("/refresh", RefreshAsync)
+            .Produces<AuthResponse>()
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status401Unauthorized);
+
+        group.MapPost("/logout", LogoutAsync)
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesValidationProblem();
 
         group.MapGet("/me", GetCurrentUser)
             .RequireAuthorization()
@@ -47,15 +56,40 @@ public static class AuthEndpoints
         AuthService authService,
         CancellationToken cancellationToken)
     {
-        var token = await authService.LoginAsync(request.Email, request.Password, cancellationToken);
-        if (token is null)
+        var tokens = await authService.LoginAsync(request.Email, request.Password, cancellationToken);
+        if (tokens is null)
         {
             return Results.Problem(
                 statusCode: StatusCodes.Status401Unauthorized,
                 title: "Invalid email or password.");
         }
 
-        return Results.Ok(new LoginResponse(token.Token, token.ExpiresAt));
+        return Results.Ok(AuthResponse.From(tokens));
+    }
+
+    private static async Task<IResult> RefreshAsync(
+        RefreshRequest request,
+        AuthService authService,
+        CancellationToken cancellationToken)
+    {
+        var tokens = await authService.RefreshAsync(request.RefreshToken, cancellationToken);
+        if (tokens is null)
+        {
+            return Results.Problem(
+                statusCode: StatusCodes.Status401Unauthorized,
+                title: "Invalid refresh token.");
+        }
+
+        return Results.Ok(AuthResponse.From(tokens));
+    }
+
+    private static async Task<IResult> LogoutAsync(
+        RefreshRequest request,
+        AuthService authService,
+        CancellationToken cancellationToken)
+    {
+        await authService.RevokeAsync(request.RefreshToken, cancellationToken);
+        return Results.NoContent();
     }
 
     private static CurrentUserResponse GetCurrentUser(ClaimsPrincipal user) => new(
