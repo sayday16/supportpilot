@@ -1,3 +1,4 @@
+using SupportPilot.Api.Auth;
 using SupportPilot.Infrastructure;
 using SupportPilot.Infrastructure.Persistence;
 
@@ -8,6 +9,8 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
 
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddOpenApi();
+builder.Services.AddValidation();
+builder.Services.AddProblemDetails();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<SupportPilotDbContext>();
 
@@ -21,5 +24,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapHealthChecks("/health");
+app.MapAuthEndpoints();
 
 app.Run();
