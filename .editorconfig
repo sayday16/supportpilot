@@ -37,3 +37,6 @@ dotnet_naming_style.underscore_camel.required_prefix = _
 
 dotnet_diagnostic.IDE0005.severity = warning
 dotnet_diagnostic.CA1707.severity = none
+
+[**/Migrations/*.cs]
+generated_code = true
