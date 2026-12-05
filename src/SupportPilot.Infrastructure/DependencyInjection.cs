@@ -14,6 +14,7 @@ public static class DependencyInjection
         services.AddDbContext<SupportPilotDbContext>(options => options.UseNpgsql(connectionString));
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.AddSingleton<JwtTokenGenerator>();
         services.AddScoped<AuthService>();
         return services;
     }
