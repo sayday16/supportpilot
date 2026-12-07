@@ -3,7 +3,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using SupportPilot.Infrastructure.Documents.Extraction;
-using UglyToad.PdfPig.Content;
+using PdfPageSize = UglyToad.PdfPig.Content.PageSize;
 using UglyToad.PdfPig.Core;
 using UglyToad.PdfPig.Fonts.Standard14Fonts;
 using UglyToad.PdfPig.Writer;
@@ -27,7 +27,7 @@ public sealed class TextExtractionTests
     public void Extracts_text_from_pdf()
     {
         var builder = new PdfDocumentBuilder();
-        var page = builder.AddPage(PageSize.A4);
+        var page = builder.AddPage(PdfPageSize.A4);
         var font = builder.AddStandard14Font(Standard14Font.Helvetica);
         page.AddText("Delivery takes three days", 12, new PdfPoint(50, 700), font);
 
