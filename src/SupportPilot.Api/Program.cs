@@ -6,6 +6,7 @@ using SupportPilot.Api.Tenancy;
 using SupportPilot.Api.Users;
 using SupportPilot.Infrastructure;
 using SupportPilot.Infrastructure.Auth;
+using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Tenancy;
 
@@ -19,6 +20,11 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentTenant, HttpCurrentTenant>();
 builder.Services.AddOptions<JwtOptions>()
     .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddOptions<ChunkingOptions>()
+    .Bind(builder.Configuration.GetSection(ChunkingOptions.SectionName))
     .ValidateDataAnnotations()
     .ValidateOnStart();
 

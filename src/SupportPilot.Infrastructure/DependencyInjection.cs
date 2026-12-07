@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.ML.Tokenizers;
 using SupportPilot.Domain.Users;
 using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Documents;
+using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Extraction;
 using SupportPilot.Infrastructure.Persistence;
 
@@ -23,6 +25,9 @@ public static class DependencyInjection
         services.AddSingleton<ITextExtractor, PdfTextExtractor>();
         services.AddSingleton<ITextExtractor, DocxTextExtractor>();
         services.AddSingleton<DocumentTextExtractor>();
+        services.AddSingleton<Tokenizer>(_ => TiktokenTokenizer.CreateForEncoding("o200k_base"));
+        services.AddOptions<ChunkingOptions>();
+        services.AddSingleton<TextChunker>();
         return services;
     }
 }
