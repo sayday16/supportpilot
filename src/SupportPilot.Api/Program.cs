@@ -7,6 +7,7 @@ using SupportPilot.Api.Users;
 using SupportPilot.Infrastructure;
 using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Documents.Chunking;
+using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Tenancy;
 
@@ -25,6 +26,11 @@ builder.Services.AddOptions<JwtOptions>()
 
 builder.Services.AddOptions<ChunkingOptions>()
     .Bind(builder.Configuration.GetSection(ChunkingOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddOptions<DocumentProcessingOptions>()
+    .Bind(builder.Configuration.GetSection(DocumentProcessingOptions.SectionName))
     .ValidateDataAnnotations()
     .ValidateOnStart();
 

@@ -7,6 +7,7 @@ using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Documents;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Extraction;
+using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
 
 namespace SupportPilot.Infrastructure;
@@ -28,6 +29,9 @@ public static class DependencyInjection
         services.AddSingleton<Tokenizer>(_ => TiktokenTokenizer.CreateForEncoding("o200k_base"));
         services.AddOptions<ChunkingOptions>();
         services.AddSingleton<TextChunker>();
+        services.AddSingleton<DocumentProcessingChannel>();
+        services.AddScoped<DocumentProcessor>();
+        services.AddHostedService<DocumentProcessingWorker>();
         return services;
     }
 }
