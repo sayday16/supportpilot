@@ -17,7 +17,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
     {
-        services.AddDbContext<SupportPilotDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddDbContext<SupportPilotDbContext>(options => options.UseNpgsql(connectionString, npgsql => npgsql.UseVector()));
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
         services.AddSingleton<JwtTokenGenerator>();

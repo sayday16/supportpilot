@@ -74,7 +74,7 @@ public sealed class TenantIsolationTests(ApiFactory factory)
     private SupportPilotDbContext CreateDbContext(Guid? tenantId)
     {
         var options = new DbContextOptionsBuilder<SupportPilotDbContext>()
-            .UseNpgsql(factory.ConnectionString)
+            .UseNpgsql(factory.ConnectionString, npgsql => npgsql.UseVector())
             .Options;
 
         return new SupportPilotDbContext(options, new TestTenant(tenantId));
