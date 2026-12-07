@@ -18,8 +18,8 @@ public sealed class DocumentIngestionTests(ApiFactory factory)
         var client = await CreateOwnerClientAsync();
         var text = string.Join("\n\n", Enumerable.Range(1, 300).Select(i => $"Питання {i}. Доставка товару {i} займає три дні."));
 
-        var document = await UploadAsync(client, "faq.txt", Encoding.UTF8.GetBytes(text));
-        var status = await WaitForFinalStatusAsync(client, document.Id);
+        var document = await client.UploadAsync("faq.txt", Encoding.UTF8.GetBytes(text));
+        var status = await client.WaitForFinalStatusAsync(document.Id);
 
         Assert.Equal("Ready", status.Status);
         Assert.True(status.ChunkCount > 1);
@@ -31,8 +31,8 @@ public sealed class DocumentIngestionTests(ApiFactory factory)
     {
         var client = await CreateOwnerClientAsync();
 
-        var document = await UploadAsync(client, "empty.docx", CreateEmptyDocx());
-        var status = await WaitForFinalStatusAsync(client, document.Id);
+        var document = await client.UploadAsync("empty.docx", CreateEmptyDocx());
+        var status = await client.WaitForFinalStatusAsync(document.Id);
 
         Assert.Equal("Failed", status.Status);
         Assert.Equal(0, status.ChunkCount);
@@ -44,8 +44,8 @@ public sealed class DocumentIngestionTests(ApiFactory factory)
     {
         var client = await CreateOwnerClientAsync();
 
-        var document = await UploadAsync(client, "broken.pdf", "%PDF-not really a pdf"u8.ToArray());
-        var status = await WaitForFinalStatusAsync(client, document.Id);
+        var document = await client.UploadAsync("broken.pdf", "%PDF-not really a pdf"u8.ToArray());
+        var status = await client.WaitForFinalStatusAsync(document.Id);
 
         Assert.Equal("Failed", status.Status);
         Assert.Equal(3, status.Attempts);
@@ -57,7 +57,7 @@ public sealed class DocumentIngestionTests(ApiFactory factory)
     {
         var client = await CreateOwnerClientAsync();
 
-        using var content = CreateForm("image.png", [0x89, 0x50, 0x4E, 0x47]);
+        using var content = DocumentClient.CreateForm("image.png", [0x89, 0x50, 0x4E, 0x47]);
         var response = await client.PostAsync(new Uri("/api/documents", UriKind.Relative), content);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -68,7 +68,7 @@ public sealed class DocumentIngestionTests(ApiFactory factory)
     {
         var owner = await CreateOwnerClientAsync();
         var stranger = await CreateOwnerClientAsync();
-        var document = await UploadAsync(owner, "faq.txt", "Секретна інформація"u8.ToArray());
+        var document = await owner.UploadAsync("faq.txt", "Секретна інформація"u8.ToArray());
 
         var list = await stranger.GetFromJsonAsync<List<DocumentResponse>>("/api/documents");
         var get = await stranger.GetAsync(new Uri($"/api/documents/{document.Id}", UriKind.Relative));
@@ -85,7 +85,7 @@ public sealed class DocumentIngestionTests(ApiFactory factory)
     public async Task Owner_can_delete_document()
     {
         var client = await CreateOwnerClientAsync();
-        var document = await UploadAsync(client, "faq.txt", "Текст"u8.ToArray());
+        var document = await client.UploadAsync("faq.txt", "Текст"u8.ToArray());
 
         var delete = await client.DeleteAsync(new Uri($"/api/documents/{document.Id}", UriKind.Relative));
         var get = await client.GetAsync(new Uri($"/api/documents/{document.Id}", UriKind.Relative));
@@ -98,41 +98,6 @@ public sealed class DocumentIngestionTests(ApiFactory factory)
     {
         var owner = await factory.CreateClient().RegisterAndLoginAsync("Shop");
         return factory.CreateClient().WithToken(owner.AccessToken);
-    }
-
-    private static async Task<DocumentResponse> UploadAsync(HttpClient client, string fileName, byte[] data)
-    {
-        using var content = CreateForm(fileName, data);
-        var response = await client.PostAsync(new Uri("/api/documents", UriKind.Relative), content);
-
-        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
-        var document = await response.Content.ReadFromJsonAsync<DocumentResponse>();
-        Assert.NotNull(document);
-        return document;
-    }
-
-    private static async Task<DocumentStatusResponse> WaitForFinalStatusAsync(HttpClient client, Guid documentId)
-    {
-        var deadline = DateTimeOffset.UtcNow.AddSeconds(30);
-        while (true)
-        {
-            var status = await client.GetFromJsonAsync<DocumentStatusResponse>($"/api/documents/{documentId}/status");
-            Assert.NotNull(status);
-
-            if (status.Status is "Ready" or "Failed" || DateTimeOffset.UtcNow > deadline)
-            {
-                return status;
-            }
-
-            await Task.Delay(200);
-        }
-    }
-
-    private static MultipartFormDataContent CreateForm(string fileName, byte[] data)
-    {
-        var form = new MultipartFormDataContent();
-        form.Add(new ByteArrayContent(data), "file", fileName);
-        return form;
     }
 
     private static byte[] CreateEmptyDocx()
