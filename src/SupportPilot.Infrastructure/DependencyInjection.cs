@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using SupportPilot.Domain.Users;
 using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Documents;
+using SupportPilot.Infrastructure.Documents.Extraction;
 using SupportPilot.Infrastructure.Persistence;
 
 namespace SupportPilot.Infrastructure;
@@ -18,6 +19,10 @@ public static class DependencyInjection
         services.AddSingleton<JwtTokenGenerator>();
         services.AddScoped<AuthService>();
         services.AddScoped<DocumentService>();
+        services.AddSingleton<ITextExtractor, PlainTextExtractor>();
+        services.AddSingleton<ITextExtractor, PdfTextExtractor>();
+        services.AddSingleton<ITextExtractor, DocxTextExtractor>();
+        services.AddSingleton<DocumentTextExtractor>();
         return services;
     }
 }
