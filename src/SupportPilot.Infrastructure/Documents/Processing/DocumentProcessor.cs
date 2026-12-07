@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Pgvector;
 using SupportPilot.Domain.Documents;
+using SupportPilot.Infrastructure.Ai;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Extraction;
 using SupportPilot.Infrastructure.Persistence;
@@ -12,7 +15,9 @@ public sealed partial class DocumentProcessor(
     SupportPilotDbContext dbContext,
     DocumentTextExtractor textExtractor,
     TextChunker chunker,
+    IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator,
     IOptions<DocumentProcessingOptions> options,
+    IOptions<EmbeddingOptions> embeddingOptions,
     TimeProvider timeProvider,
     ILogger<DocumentProcessor> logger)
 {
@@ -52,6 +57,7 @@ public sealed partial class DocumentProcessor(
 
         var text = textExtractor.Extract(document.ContentType, content.Data);
         var chunks = chunker.Chunk(text);
+        var embeddings = await EmbedAsync(chunks.Select(c => c.Text).ToList(), cancellationToken);
 
         await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
 
@@ -60,8 +66,12 @@ public sealed partial class DocumentProcessor(
             .Where(c => c.DocumentId == document.Id)
             .ExecuteDeleteAsync(cancellationToken);
 
-        dbContext.DocumentChunks.AddRange(chunks.Select(c =>
-            new DocumentChunk(document.TenantId, document.Id, c.Index, c.Text, c.TokenCount)));
+        foreach (var chunk in chunks)
+        {
+            var entity = new DocumentChunk(document.TenantId, document.Id, chunk.Index, chunk.Text, chunk.TokenCount);
+            dbContext.DocumentChunks.Add(entity);
+            dbContext.Entry(entity).Property<Vector>(DocumentChunkColumns.Embedding).CurrentValue = embeddings[chunk.Index];
+        }
 
         if (chunks.Count == 0)
         {
@@ -76,6 +86,27 @@ public sealed partial class DocumentProcessor(
         await transaction.CommitAsync(cancellationToken);
 
         return chunks.Count;
+    }
+
+    private async Task<List<Vector>> EmbedAsync(List<string> texts, CancellationToken cancellationToken)
+    {
+        var vectors = new List<Vector>(texts.Count);
+        foreach (var batch in texts.Chunk(embeddingOptions.Value.BatchSize))
+        {
+            var generated = await embeddingGenerator.GenerateAsync(batch, cancellationToken: cancellationToken);
+            foreach (var embedding in generated)
+            {
+                if (embedding.Vector.Length != DocumentChunkColumns.EmbeddingDimensions)
+                {
+                    throw new InvalidOperationException(
+                        $"Embedding has {embedding.Vector.Length} dimensions, expected {DocumentChunkColumns.EmbeddingDimensions}.");
+                }
+
+                vectors.Add(new Vector(embedding.Vector));
+            }
+        }
+
+        return vectors;
     }
 
     private async Task<ProcessingOutcome> HandleFailureAsync(Guid documentId, Exception exception, CancellationToken cancellationToken)
