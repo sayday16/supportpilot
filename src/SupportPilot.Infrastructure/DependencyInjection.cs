@@ -10,6 +10,7 @@ using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Extraction;
 using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
+using SupportPilot.Infrastructure.Search;
 
 namespace SupportPilot.Infrastructure;
 
@@ -33,6 +34,7 @@ public static class DependencyInjection
         services.AddAiServices();
         services.AddSingleton<DocumentProcessingChannel>();
         services.AddScoped<DocumentProcessor>();
+        services.AddScoped<ChunkSearchService>();
         services.AddHostedService<DocumentProcessingWorker>();
         return services;
     }

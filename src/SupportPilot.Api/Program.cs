@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using SupportPilot.Api.Auth;
 using SupportPilot.Api.Documents;
 using SupportPilot.Api.OpenApi;
+using SupportPilot.Api.Search;
 using SupportPilot.Api.Tenancy;
 using SupportPilot.Api.Users;
 using SupportPilot.Infrastructure;
@@ -10,6 +11,7 @@ using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
+using SupportPilot.Infrastructure.Search;
 using SupportPilot.Infrastructure.Tenancy;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,6 +43,11 @@ builder.Services.AddOptions<EmbeddingOptions>()
     .ValidateOnStart();
 
 builder.Services.Configure<OpenAIOptions>(builder.Configuration.GetSection(OpenAIOptions.SectionName));
+
+builder.Services.AddOptions<SearchOptions>()
+    .Bind(builder.Configuration.GetSection(SearchOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
@@ -76,5 +83,6 @@ app.MapHealthChecks("/health");
 app.MapAuthEndpoints();
 app.MapUserEndpoints();
 app.MapDocumentEndpoints();
+app.MapSearchEndpoints();
 
 app.Run();
