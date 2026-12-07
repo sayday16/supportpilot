@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.ML.Tokenizers;
 using SupportPilot.Domain.Users;
+using SupportPilot.Infrastructure.Ai;
 using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Documents;
 using SupportPilot.Infrastructure.Documents.Chunking;
@@ -29,6 +30,7 @@ public static class DependencyInjection
         services.AddSingleton<Tokenizer>(_ => TiktokenTokenizer.CreateForEncoding("o200k_base"));
         services.AddOptions<ChunkingOptions>();
         services.AddSingleton<TextChunker>();
+        services.AddAiServices();
         services.AddSingleton<DocumentProcessingChannel>();
         services.AddScoped<DocumentProcessor>();
         services.AddHostedService<DocumentProcessingWorker>();

@@ -5,6 +5,7 @@ using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Tenancy;
 using SupportPilot.Api.Users;
 using SupportPilot.Infrastructure;
+using SupportPilot.Infrastructure.Ai;
 using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Processing;
@@ -33,6 +34,13 @@ builder.Services.AddOptions<DocumentProcessingOptions>()
     .Bind(builder.Configuration.GetSection(DocumentProcessingOptions.SectionName))
     .ValidateDataAnnotations()
     .ValidateOnStart();
+
+builder.Services.AddOptions<EmbeddingOptions>()
+    .Bind(builder.Configuration.GetSection(EmbeddingOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.Configure<OpenAIOptions>(builder.Configuration.GetSection(OpenAIOptions.SectionName));
 
 builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
