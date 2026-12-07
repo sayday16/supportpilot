@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using SupportPilot.Api.Auth;
+using SupportPilot.Api.Documents;
 using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Tenancy;
 using SupportPilot.Api.Users;
@@ -54,5 +55,6 @@ app.UseAuthorization();
 app.MapHealthChecks("/health");
 app.MapAuthEndpoints();
 app.MapUserEndpoints();
+app.MapDocumentEndpoints();
 
 app.Run();

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SupportPilot.Domain.Users;
 using SupportPilot.Infrastructure.Auth;
+using SupportPilot.Infrastructure.Documents;
 using SupportPilot.Infrastructure.Persistence;
 
 namespace SupportPilot.Infrastructure;
@@ -16,6 +17,7 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
         services.AddSingleton<JwtTokenGenerator>();
         services.AddScoped<AuthService>();
+        services.AddScoped<DocumentService>();
         return services;
     }
 }
