@@ -1,6 +1,7 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using SupportPilot.Domain;
+using SupportPilot.Domain.Documents;
 using SupportPilot.Domain.Tenants;
 using SupportPilot.Domain.Users;
 using SupportPilot.Infrastructure.Tenancy;
@@ -16,6 +17,12 @@ public sealed class SupportPilotDbContext(
     public DbSet<User> Users => Set<User>();
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+
+    public DbSet<Document> Documents => Set<Document>();
+
+    public DbSet<DocumentContent> DocumentContents => Set<DocumentContent>();
+
+    public DbSet<DocumentChunk> DocumentChunks => Set<DocumentChunk>();
 
     private Guid? CurrentTenantId => currentTenant.TenantId;
 
