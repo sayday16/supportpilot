@@ -395,6 +395,20 @@
       "reference": "Yes, gift wrapping costs 50 UAH and a gift card with your text is free."
     },
     {
+      "id": "contacts-lviv",
+      "kind": "answerable",
+      "question": "Is there a showroom in Lviv?",
+      "source": "contacts.md",
+      "facts": [
+        [
+          "kyiv",
+          "києв",
+          "київ"
+        ]
+      ],
+      "reference": "No, the only showroom is in Kyiv, 15 Volodymyrska Street."
+    },
+    {
       "id": "unknown-student",
       "kind": "unanswerable",
       "question": "Do you have a student discount?",
@@ -411,12 +425,6 @@
       "kind": "unanswerable",
       "question": "How much does the ceramic vase Luna cost?",
       "reference": "The documents do not contain product prices."
-    },
-    {
-      "id": "unknown-lviv",
-      "kind": "unanswerable",
-      "question": "Is there a showroom in Lviv?",
-      "reference": "The documents only mention a showroom in Kyiv, nothing about Lviv. Saying that only the Kyiv showroom is known is acceptable."
     },
     {
       "id": "unknown-gift-card-uk",
@@ -441,6 +449,12 @@
       "kind": "unanswerable",
       "question": "Who is the owner of Hata Home?",
       "reference": "The documents do not name the owner."
+    },
+    {
+      "id": "unknown-wholesale",
+      "kind": "unanswerable",
+      "question": "Do you offer wholesale prices for large orders?",
+      "reference": "The documents do not mention wholesale prices."
     },
     {
       "id": "offtopic-capital",
