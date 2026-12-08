@@ -3,6 +3,7 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OpenAI;
+using SupportPilot.Infrastructure.Chat;
 
 namespace SupportPilot.Infrastructure.Ai;
 
@@ -27,6 +28,25 @@ public static class AiServiceCollectionExtensions
             return CreateClient(serviceProvider)
                 .GetEmbeddingClient(embedding.Model)
                 .AsIEmbeddingGenerator();
+        });
+
+        services.AddSingleton<IChatClient>(serviceProvider =>
+        {
+            var chat = serviceProvider.GetRequiredService<IOptions<ChatSettings>>().Value;
+
+            if (chat.Provider == ChatProviders.Fake)
+            {
+                return new FakeChatClient();
+            }
+
+            if (chat.Provider != ChatProviders.OpenAICompatible)
+            {
+                throw new InvalidOperationException($"Unknown chat provider '{chat.Provider}'.");
+            }
+
+            return CreateClient(serviceProvider)
+                .GetChatClient(chat.Model)
+                .AsIChatClient();
         });
 
         return services;
