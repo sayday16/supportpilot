@@ -6,6 +6,10 @@ namespace SupportPilot.Infrastructure.Ai;
 
 public sealed partial class FallbackChatClient(IChatClient primary, IChatClient? fallback, ILogger<FallbackChatClient> logger) : IChatClient
 {
+    private string PrimaryModel => primary.GetService<ChatClientMetadata>()?.DefaultModelId ?? "unknown";
+
+    private string FallbackModel => fallback?.GetService<ChatClientMetadata>()?.DefaultModelId ?? "unknown";
+
     public async Task<ChatResponse> GetResponseAsync(
         IEnumerable<ChatMessage> messages,
         ChatOptions? options = null,
@@ -22,7 +26,7 @@ public sealed partial class FallbackChatClient(IChatClient primary, IChatClient?
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            LogFallback(logger, exception);
+            LogFallback(logger, exception, PrimaryModel, FallbackModel);
             return await fallback.GetResponseAsync(messages, options, cancellationToken);
         }
     }
@@ -44,7 +48,7 @@ public sealed partial class FallbackChatClient(IChatClient primary, IChatClient?
             }
             catch (Exception exception) when (fallback is not null && exception is not OperationCanceledException)
             {
-                LogFallback(logger, exception);
+                LogFallback(logger, exception, PrimaryModel, FallbackModel);
                 await enumerator.DisposeAsync();
                 enumerator = fallback.GetStreamingResponseAsync(prompt, options, cancellationToken).GetAsyncEnumerator(cancellationToken);
                 hasFirst = await enumerator.MoveNextAsync();
@@ -77,6 +81,6 @@ public sealed partial class FallbackChatClient(IChatClient primary, IChatClient?
         fallback?.Dispose();
     }
 
-    [LoggerMessage(Level = LogLevel.Warning, Message = "Primary chat model failed before streaming, switching to the fallback model")]
-    private static partial void LogFallback(ILogger logger, Exception exception);
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Chat model {PrimaryModel} failed before streaming, switching to {FallbackModel}")]
+    private static partial void LogFallback(ILogger logger, Exception exception, string primaryModel, string fallbackModel);
 }
