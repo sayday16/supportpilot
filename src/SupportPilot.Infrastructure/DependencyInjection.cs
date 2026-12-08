@@ -5,6 +5,7 @@ using Microsoft.ML.Tokenizers;
 using SupportPilot.Domain.Users;
 using SupportPilot.Infrastructure.Ai;
 using SupportPilot.Infrastructure.Auth;
+using SupportPilot.Infrastructure.Chat;
 using SupportPilot.Infrastructure.Documents;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Extraction;
@@ -35,6 +36,8 @@ public static class DependencyInjection
         services.AddSingleton<DocumentProcessingChannel>();
         services.AddScoped<DocumentProcessor>();
         services.AddScoped<ChunkSearchService>();
+        services.AddScoped<ChatService>();
+        services.AddScoped<ConversationService>();
         services.AddHostedService<DocumentProcessingWorker>();
         return services;
     }
