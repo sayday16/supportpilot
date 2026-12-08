@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Coffee Shop</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Georgia, serif;
+        color: #3b2f2f;
+        background: #fdf8f3;
+      }
+      header {
+        padding: 48px 24px;
+        text-align: center;
+        background: #6f4e37;
+        color: #fff;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      p {
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Demo Coffee Shop</h1>
+      <p>Freshly roasted beans delivered to your door.</p>
+    </header>
+    <main>
+      <h2>About us</h2>
+      <p>
+        This page plays the role of a customer website. The support chat in the corner is the SupportPilot widget,
+        embedded with a single script tag. Ask it about anything from the documents uploaded for this business.
+      </p>
+    </main>
+    <script
+      type="module"
+      src="/src/main.ts"
+      data-site-key="__DEMO_SITE_KEY__"
+      data-api-url="__DEMO_API_URL__"
+    ></script>
+  </body>
+</html>
