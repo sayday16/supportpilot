@@ -9,6 +9,7 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - ASP.NET Core (.NET 10), EF Core, minimal APIs
 - PostgreSQL + pgvector (HNSW index, cosine distance)
 - Microsoft.Extensions.AI with an OpenAI-compatible provider (Google Gemini by default)
+- ASP.NET Core rate limiting, Serilog
 - PdfPig, DocumentFormat.OpenXml, Microsoft.ML.Tokenizers
 - xUnit, Testcontainers, WebApplicationFactory
 - Angular 22 admin panel with Angular Material, signals and standalone components, Vitest
@@ -29,6 +30,9 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Admin panel: sign up and sign in, documents with live processing status, site keys and allowed origins with a ready-to-copy script tag, conversation history, usage and estimated cost, test chat with streaming
 - Tool calling: the assistant checks order status through the business's own orders API (URL and encrypted API key set in the admin panel), and every call is logged and shown in the conversation history
 - Usage summary endpoint: questions, conversations, tokens and estimated cost per day
+- Rate limits per site key, per IP, per user and on sign-in; monthly token limit per tenant
+- Prompt injection defense, system prompt leak detection, provider retries, timeouts and a fallback model
+- Structured logging with Serilog, correlation ids and masking of personal data
 - Swagger UI with bearer authorization
 
 ## Running locally
@@ -121,6 +125,19 @@ Requirements: .NET 10 SDK, Node.js 22.22+, Docker.
 - The API key is encrypted with ASP.NET Core Data Protection (keys stored in the database) and is never returned by the API.
 - Every call is saved to `tool_calls` (arguments, status, HTTP code, duration) and written to the structured log; the admin panel shows them under the conversation.
 
+## Reliability and security
+
+- **Rate limits** (ASP.NET Core rate limiter, fixed one-minute windows, settings in `RateLimiting`): widget requests per site key (60) and per IP (20), test chat per user (20), sign-in, sign-up and refresh per IP (10). A rejected request gets 429 with `Retry-After`. CORS preflight is not limited. Limits live in memory, which fits a single instance; several instances would need a shared store such as Redis. Behind a reverse proxy the real client IP needs forwarded headers (stage 10).
+- **Monthly token limit** per tenant: `TokenLimits:DefaultMonthlyTokens` (1,000,000) or a per-tenant override in `tenants.MonthlyTokenLimit`. The check runs before a question reaches the model; when the month's input and output tokens reach the limit, chat returns 429 with a clear message. It is a soft limit: answers already in progress finish. The admin usage page shows the month's usage against the limit.
+- **Prompt injection defense**, in layers:
+  1. Instructions and data are separated: the system prompt holds the rules, documents go inside `<context>` as numbered `<document>` blocks, and the rules say that context and tool results are untrusted data. Tag-like text inside documents (`</context>`, `<system>`, ...) is neutralized so a document cannot close the data block.
+  2. A filter for obvious attacks in English, Ukrainian and Russian ("ignore previous instructions", "show your system prompt", role changes, prompt tags, hidden zero-width characters). Such questions get a polite refusal without calling the model or the search.
+  3. Output check: each prompt has a random marker, and the streamed answer is held back by a few characters and checked for the marker and rule phrases. If the model starts to reveal its instructions, the answer is stopped and not saved.
+  4. Tenant data cannot leak by design: search, conversations and tools are scoped to the tenant by the EF Core query filter and the site key, covered by isolation tests.
+- **Provider failures**: the OpenAI client retries 408, 429 and 5xx with exponential backoff (`AiProvider:MaxRetries` 2) and has a network timeout (`AiProvider:TimeoutSeconds` 30). If the primary model fails before it starts streaming, the request goes to `Chat:FallbackModel` (`gemini-3.5-flash-lite`). The whole answer has a deadline (`Chat:ResponseTimeoutSeconds` 60). A search or model failure ends the stream with an `error` event and a friendly message, and only the question is saved.
+- **Gemini thought signatures**: Gemini 3 models need the `thought_signature` of a tool call sent back on the next request. Microsoft.Extensions.AI does not keep this field, so a pipeline policy adds the placeholder signature that Gemini accepts (`skip_thought_signature_validator`) to assistant tool calls (`AiProvider:SendThoughtSignatures`).
+- **Logging**: Serilog, JSON in production (readable text in Development), request logs with status, duration, tenant and site key. Every request has a correlation id: taken from a valid `X-Correlation-ID` header or created, returned in the response header and in every problem response, and attached to every log line. Logs never contain questions, answers, emails, passwords or API keys; an enricher also masks emails and phone numbers in any logged value. Unhandled errors return a problem response without internal details.
+
 ## Admin panel design
 
 - Access token is kept only in memory; the refresh token is in `localStorage` so a page reload keeps the session. An HTTP interceptor adds the bearer token, and on a 401 it refreshes once (concurrent requests share one refresh) and retries; if the refresh fails, the owner is sent to the sign-in page.
@@ -133,7 +150,7 @@ Requirements: .NET 10 SDK, Node.js 22.22+, Docker.
 
 - The site key is public by design. It only identifies the tenant for the chat and config endpoints and grants no access to the admin API.
 - Every widget request must come from an origin listed for the key. CORS answers preflight requests for any origin, and the server rejects disallowed origins with 403, so the rule is enforced in one place.
-- The `Origin` check stops other websites from embedding the widget in a browser. It does not stop scripts that fake the header, which is why rate limits and token quotas per key follow in stage 8.
+- The `Origin` check stops other websites from embedding the widget in a browser. It does not stop scripts that fake the header, which is why requests are also limited per key and per IP, and tokens per tenant.
 - Each visitor gets a random id stored in `localStorage`. A conversation can be continued only with the same site key and visitor id.
 - Answers are rendered as text, never as HTML.
 
@@ -169,6 +186,6 @@ npm test
 - [x] Stage 5. Embeddable widget and site keys
 - [x] Stage 6. Angular admin panel
 - [x] Stage 7. Tool calling
-- [ ] Stage 8. Reliability and security
+- [x] Stage 8. Reliability and security
 - [ ] Stage 9. Evals
 - [ ] Stage 10. Deployment

@@ -233,6 +233,9 @@ function describe(error: unknown): string {
     if (error.status === 404) {
       return "The conversation has expired. Please ask again.";
     }
+    if (error.status === 429) {
+      return error.message || "Too many messages. Please wait a minute and try again.";
+    }
   }
   return "Could not reach the assistant. Please try again later.";
 }

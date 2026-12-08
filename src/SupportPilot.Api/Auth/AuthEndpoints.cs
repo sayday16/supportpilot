@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using SupportPilot.Api.RateLimiting;
 using SupportPilot.Infrastructure.Auth;
 
 namespace SupportPilot.Api.Auth;
@@ -10,16 +11,19 @@ public static class AuthEndpoints
         var group = app.MapGroup("/api/auth").WithTags("Auth");
 
         group.MapPost("/register", RegisterAsync)
+            .RequireRateLimiting(RateLimitPolicies.Auth)
             .Produces<RegisterResponse>(StatusCodes.Status201Created)
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/login", LoginAsync)
+            .RequireRateLimiting(RateLimitPolicies.Auth)
             .Produces<AuthResponse>()
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 
         group.MapPost("/refresh", RefreshAsync)
+            .RequireRateLimiting(RateLimitPolicies.Auth)
             .Produces<AuthResponse>()
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
