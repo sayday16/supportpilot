@@ -13,6 +13,11 @@ public sealed class ChatSettings
     [Required]
     public string Model { get; init; } = "gemini-3.1-flash-lite";
 
+    public string? FallbackModel { get; init; }
+
+    [Range(5, 600)]
+    public int ResponseTimeoutSeconds { get; init; } = 60;
+
     [Range(0.0, 2.0)]
     public float Temperature { get; init; } = 0.2f;
 

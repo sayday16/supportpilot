@@ -21,4 +21,16 @@ public sealed class Tenant
     public string Name { get; private set; }
 
     public DateTimeOffset CreatedAt { get; private set; }
+
+    public long? MonthlyTokenLimit { get; private set; }
+
+    public void SetMonthlyTokenLimit(long? limit)
+    {
+        if (limit is not null)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(limit.Value);
+        }
+
+        MonthlyTokenLimit = limit;
+    }
 }

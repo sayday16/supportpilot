@@ -12,6 +12,7 @@ using SupportPilot.Infrastructure.Documents;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Extraction;
 using SupportPilot.Infrastructure.Documents.Processing;
+using SupportPilot.Infrastructure.Limits;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Search;
 using SupportPilot.Infrastructure.SiteKeys;
@@ -45,6 +46,7 @@ public static class DependencyInjection
         services.AddScoped<ConversationService>();
         services.AddScoped<SiteKeyService>();
         services.AddScoped<UsageService>();
+        services.AddScoped<TokenBudgetService>();
         services.AddHostedService<DocumentProcessingWorker>();
         services.AddDataProtection()
             .SetApplicationName("SupportPilot")

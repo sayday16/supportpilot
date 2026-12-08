@@ -1,5 +1,6 @@
 using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
+using SupportPilot.Api.RateLimiting;
 using SupportPilot.Api.Tools;
 using SupportPilot.Infrastructure.Chat;
 
@@ -7,14 +8,18 @@ namespace SupportPilot.Api.Chat;
 
 public static class ChatEndpoints
 {
+    public const string TokenLimitTitle = "The assistant has reached its monthly limit. Please contact the business directly.";
+
     public static IEndpointRouteBuilder MapChatEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapPost("/api/chat", ChatAsync)
             .WithTags("Chat")
             .RequireAuthorization()
+            .RequireRateLimiting(RateLimitPolicies.Chat)
             .Produces(StatusCodes.Status200OK, contentType: "text/event-stream")
             .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
         var conversations = app.MapGroup("/api/conversations")
             .WithTags("Chat")
@@ -39,14 +44,19 @@ public static class ChatEndpoints
         ChatService chatService,
         CancellationToken cancellationToken)
     {
-        var turn = await chatService.StartAsync(request.ConversationId, request.Message, cancellationToken);
-        if (turn is null)
-        {
-            return NotFound();
-        }
-
-        return TypedResults.ServerSentEvents(ToSse(chatService.StreamAsync(turn, cancellationToken), cancellationToken));
+        var start = await chatService.StartAsync(request.ConversationId, request.Message, cancellationToken);
+        return ToResult(start, chatService, cancellationToken);
     }
+
+    internal static IResult ToResult(ChatStart start, ChatService chatService, CancellationToken cancellationToken) => start.Status switch
+    {
+        ChatStartStatus.Started => TypedResults.ServerSentEvents(ToSse(chatService.StreamAsync(start.Turn!, cancellationToken), cancellationToken)),
+        ChatStartStatus.ConversationNotFound => NotFound(),
+        ChatStartStatus.TokenLimitReached => Results.Problem(
+            statusCode: StatusCodes.Status429TooManyRequests,
+            title: TokenLimitTitle),
+        _ => throw new InvalidOperationException($"Unknown chat start status {start.Status}."),
+    };
 
     private static async Task<IReadOnlyList<ConversationResponse>> ListAsync(
         ConversationService conversationService,
