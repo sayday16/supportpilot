@@ -16,9 +16,16 @@ public sealed class ChunkSearchService(
     IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator,
     IOptions<SearchOptions> options)
 {
+    public Task<IReadOnlyList<ChunkSearchResult>> SearchAsync(
+        string query,
+        int? topK,
+        CancellationToken cancellationToken) =>
+        SearchAsync(query, topK, null, cancellationToken);
+
     public async Task<IReadOnlyList<ChunkSearchResult>> SearchAsync(
         string query,
         int? topK,
+        double? minScore,
         CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
@@ -29,7 +36,7 @@ public sealed class ChunkSearchService(
         }
 
         var limit = Math.Clamp(topK ?? options.Value.TopK, 1, 50);
-        var maxDistance = 1 - options.Value.MinScore;
+        var maxDistance = 1 - Math.Clamp(minScore ?? options.Value.MinScore, -1.0, 1.0);
         var embedding = await embeddingGenerator.GenerateVectorAsync(query, cancellationToken: cancellationToken);
         var queryVector = new Vector(EmbeddingVectors.Fit(embedding, DocumentChunkColumns.EmbeddingDimensions));
 

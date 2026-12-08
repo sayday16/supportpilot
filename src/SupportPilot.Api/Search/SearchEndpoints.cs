@@ -19,5 +19,5 @@ public static class SearchEndpoints
         SearchRequest request,
         ChunkSearchService searchService,
         CancellationToken cancellationToken) =>
-        searchService.SearchAsync(request.Query, request.TopK, cancellationToken);
+        searchService.SearchAsync(request.Query, request.TopK, request.MinScore, cancellationToken);
 }
