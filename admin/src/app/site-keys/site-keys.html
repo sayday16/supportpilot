@@ -1,0 +1,114 @@
+<div class="page-header">
+  <h1>Site keys</h1>
+</div>
+<p class="muted">
+  A site key connects the chat widget to your website. The widget works only on the origins listed
+  for its key.
+</p>
+
+<mat-card appearance="outlined" class="create">
+  <mat-card-header>
+    <mat-card-title>New site key</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="createForm" #formDirective="ngForm" (ngSubmit)="create(formDirective)">
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" placeholder="Main website" />
+      </mat-form-field>
+      <mat-form-field class="origins">
+        <mat-label>Allowed origins</mat-label>
+        <textarea
+          matInput
+          formControlName="origins"
+          rows="2"
+          placeholder="https://shop.example.com"
+        ></textarea>
+        <mat-hint
+          >One per line, scheme and host only, for example https://shop.example.com</mat-hint
+        >
+      </mat-form-field>
+      <button mat-flat-button type="submit" [disabled]="creating()">Create key</button>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@for (siteKey of siteKeys(); track siteKey.id) {
+  <mat-card appearance="outlined" class="key" [class.revoked]="!siteKey.isActive">
+    <mat-card-header>
+      <mat-card-title>{{ siteKey.name }}</mat-card-title>
+      <mat-card-subtitle>
+        @if (siteKey.isActive) {
+          Active since {{ siteKey.createdAt | date: 'mediumDate' }}
+        } @else {
+          Revoked {{ siteKey.revokedAt | date: 'mediumDate' }}
+        }
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="field">
+        <span class="label">Public key</span>
+        <code>{{ siteKey.publicKey }}</code>
+        <button
+          mat-icon-button
+          aria-label="Copy public key"
+          (click)="copy(siteKey.publicKey, 'Public key')"
+        >
+          <mat-icon>content_copy</mat-icon>
+        </button>
+      </div>
+
+      <div class="field origins-field">
+        <span class="label">Allowed origins</span>
+        @if (editing() === siteKey.id) {
+          <mat-form-field class="origins" subscriptSizing="dynamic">
+            <textarea matInput [formControl]="originsControl" rows="3"></textarea>
+          </mat-form-field>
+          <div class="row-actions">
+            <button mat-flat-button (click)="saveOrigins(siteKey)">Save</button>
+            <button mat-button (click)="editing.set(null)">Cancel</button>
+          </div>
+        } @else {
+          <div class="origin-list">
+            @for (origin of siteKey.allowedOrigins; track origin) {
+              <code>{{ origin }}</code>
+            }
+          </div>
+          @if (siteKey.isActive) {
+            <button
+              mat-icon-button
+              aria-label="Edit allowed origins"
+              (click)="startEditing(siteKey)"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+          }
+        }
+      </div>
+
+      @if (siteKey.isActive) {
+        <div class="snippet">
+          <span class="label">Embed code</span>
+          <pre>{{ scriptTag(siteKey) }}</pre>
+          <button mat-stroked-button (click)="copy(scriptTag(siteKey), 'Script tag')">
+            <mat-icon>content_copy</mat-icon>
+            Copy script tag
+          </button>
+        </div>
+      }
+    </mat-card-content>
+    @if (siteKey.isActive) {
+      <mat-card-actions align="end">
+        <button mat-button class="danger" (click)="revoke(siteKey)">Revoke</button>
+      </mat-card-actions>
+    }
+  </mat-card>
+} @empty {
+  @if (!loading()) {
+    <p class="empty">No site keys yet. Create one to embed the widget.</p>
+  }
+}

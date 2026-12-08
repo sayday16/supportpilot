@@ -1,0 +1,52 @@
+<div class="page-header">
+  <h1>Test chat</h1>
+  <button mat-stroked-button (click)="newConversation()">
+    <mat-icon>add_comment</mat-icon>
+    New conversation
+  </button>
+</div>
+<p class="muted">
+  Ask questions the way a customer would. The assistant uses the same documents and settings as the
+  widget.
+</p>
+
+<div class="chat">
+  <div class="log" #log aria-live="polite">
+    @for (line of lines(); track $index) {
+      <div class="bubble" [class.user]="line.role === 'user'">
+        @if (line.text) {
+          <p>{{ line.text }}</p>
+        } @else if (!line.error) {
+          <p class="muted">Thinking…</p>
+        }
+        @if (line.sources.length > 0) {
+          <div class="sources">
+            @for (source of line.sources; track source.number) {
+              <span class="source">[{{ source.number }}] {{ source.fileName }}</span>
+            }
+          </div>
+        }
+        @if (line.error) {
+          <p class="error" role="alert">{{ line.error }}</p>
+        }
+        @if (line.tokens) {
+          <span class="tokens muted">{{ line.tokens }} tokens</span>
+        }
+      </div>
+    } @empty {
+      <p class="empty">Start with something like "How much is delivery?"</p>
+    }
+  </div>
+
+  <form class="composer" (ngSubmit)="send()">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Message</mat-label>
+      <input matInput name="draft" [(ngModel)]="draft" maxlength="2000" autocomplete="off" />
+    </mat-form-field>
+    @if (streaming()) {
+      <button mat-stroked-button type="button" (click)="stop()">Stop</button>
+    } @else {
+      <button mat-flat-button type="submit" [disabled]="!draft.trim()">Send</button>
+    }
+  </form>
+</div>

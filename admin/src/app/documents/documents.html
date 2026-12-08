@@ -1,0 +1,63 @@
+<div class="page-header">
+  <h1>Documents</h1>
+  <input #fileInput type="file" hidden multiple [accept]="accept" (change)="upload(fileInput)" />
+  <button mat-flat-button [disabled]="uploading()" (click)="fileInput.click()">
+    <mat-icon>upload</mat-icon>
+    Upload
+  </button>
+</div>
+<p class="muted">
+  The assistant answers only from these documents. Supported: TXT, MD, PDF, DOCX up to 10 MB.
+</p>
+
+@if (loading() || uploading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (!loading() && documents().length === 0) {
+  <p class="empty">No documents yet. Upload a FAQ, price list or delivery terms to get started.</p>
+} @else {
+  <table mat-table [dataSource]="documents()">
+    <ng-container matColumnDef="fileName">
+      <th mat-header-cell *matHeaderCellDef>File</th>
+      <td mat-cell *matCellDef="let document">{{ document.fileName }}</td>
+    </ng-container>
+    <ng-container matColumnDef="size">
+      <th mat-header-cell *matHeaderCellDef>Size</th>
+      <td mat-cell *matCellDef="let document">
+        {{ document.sizeBytes / 1024 | number: '1.0-1' }} KB
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let document">
+        <span
+          class="status"
+          [class]="'status-' + document.status.toLowerCase()"
+          [matTooltip]="document.error ?? ''"
+          [matTooltipDisabled]="!document.error"
+        >
+          {{ document.status }}
+        </span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="uploadedAt">
+      <th mat-header-cell *matHeaderCellDef>Uploaded</th>
+      <td mat-cell *matCellDef="let document">{{ document.uploadedAt | date: 'short' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let document" class="actions">
+        <button
+          mat-icon-button
+          [attr.aria-label]="'Delete ' + document.fileName"
+          (click)="remove(document)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+  </table>
+}
