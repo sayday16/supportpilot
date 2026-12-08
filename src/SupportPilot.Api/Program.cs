@@ -4,6 +4,7 @@ using SupportPilot.Api.Chat;
 using SupportPilot.Api.Documents;
 using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Search;
+using SupportPilot.Api.SiteKeys;
 using SupportPilot.Api.Tenancy;
 using SupportPilot.Api.Users;
 using SupportPilot.Infrastructure;
@@ -92,5 +93,6 @@ app.MapUserEndpoints();
 app.MapDocumentEndpoints();
 app.MapSearchEndpoints();
 app.MapChatEndpoints();
+app.MapSiteKeyEndpoints();
 
 app.Run();
