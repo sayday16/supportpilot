@@ -77,6 +77,22 @@ public sealed class EvalRunner(
         return [.. cases.Where(c => prefixes.Any(p => c.Id.StartsWith(p, StringComparison.Ordinal)))];
     }
 
+    private async Task<string?> GetOrderDataAsync(GoldenCase goldenCase, ChatResult chat, CancellationToken cancellationToken)
+    {
+        if (goldenCase.Kind != CaseKind.Order || chat.ConversationId is not { } conversationId || chat.ToolCalls.Count == 0)
+        {
+            return null;
+        }
+
+        var lines = new List<string>();
+        foreach (var number in await client.GetOrderNumbersAsync(conversationId, cancellationToken))
+        {
+            lines.Add(await client.GetDemoOrderAsync(number, settings.OrderApiKey, cancellationToken));
+        }
+
+        return lines.Count == 0 ? null : string.Join('\n', lines);
+    }
+
     private async Task<CaseResult> RunCaseAsync(GoldenCase goldenCase, CancellationToken cancellationToken)
     {
         var hits = await client.SearchAsync(goldenCase.Question, settings.TopK, cancellationToken);
@@ -100,9 +116,12 @@ public sealed class EvalRunner(
             attempt++;
         }
 
-        var verdict = chat.Error is null && judge is not null
-            ? await judge.JudgeAsync(goldenCase, chat.Answer, cancellationToken)
-            : null;
+        JudgeVerdict? verdict = null;
+        if (chat.Error is null && judge is not null)
+        {
+            var orderData = await GetOrderDataAsync(goldenCase, chat, cancellationToken);
+            verdict = await judge.JudgeAsync(goldenCase, chat.Answer, orderData, cancellationToken);
+        }
 
         return Grader.Grade(goldenCase, chat, hits, verdict, latency);
     }

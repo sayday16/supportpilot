@@ -63,10 +63,17 @@ public static class MetricsCalculator
         }
 
         var bestRecall = rows.Max(r => r.AnswerableRecall);
-        return rows
-            .Where(r => r.AnswerableRecall >= bestRecall)
+        var candidates = rows
+            .Where((r, i) => r.AnswerableRecall >= bestRecall && i + 1 < rows.Count && rows[i + 1].AnswerableRecall >= bestRecall)
+            .ToList();
+        if (candidates.Count == 0)
+        {
+            candidates = [.. rows.Where(r => r.AnswerableRecall >= bestRecall)];
+        }
+
+        return candidates
             .OrderByDescending(r => r.OffTopicRejected)
-            .ThenBy(r => r.MinScore)
+            .ThenByDescending(r => r.MinScore)
             .First()
             .MinScore;
     }

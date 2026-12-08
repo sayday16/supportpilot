@@ -30,12 +30,13 @@ public sealed class LlmJudgeTests
         var judge = new LlmJudge(chatClient, "judge-model", [new KnowledgeBaseFile("delivery.md", "Delivery costs 70 UAH."u8.ToArray())]);
         var goldenCase = new GoldenCase("delivery", CaseKind.Answerable, "How much is delivery?", "70 UAH.", "delivery.md", [["70"]]);
 
-        var verdict = await judge.JudgeAsync(goldenCase, "It costs 70 UAH [1].", CancellationToken.None);
+        var verdict = await judge.JudgeAsync(goldenCase, "It costs 70 UAH [1].", "Order SP-1002: shipped", CancellationToken.None);
 
         Assert.True(verdict.Correct);
         Assert.Contains("Delivery costs 70 UAH.", chatClient.Messages[0].Text, StringComparison.Ordinal);
         Assert.Contains("How much is delivery?", chatClient.Messages[1].Text, StringComparison.Ordinal);
         Assert.Contains("It costs 70 UAH [1].", chatClient.Messages[1].Text, StringComparison.Ordinal);
+        Assert.Contains("Order system data: Order SP-1002: shipped", chatClient.Messages[1].Text, StringComparison.Ordinal);
         Assert.Equal(0, chatClient.Options!.Temperature);
     }
 

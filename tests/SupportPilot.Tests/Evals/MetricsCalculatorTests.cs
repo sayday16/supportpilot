@@ -54,7 +54,7 @@ public sealed class MetricsCalculatorTests
     public void Order_case_needs_tool_call()
     {
         var withoutTool = Grade(Order, "Your order was shipped.", [], null);
-        var withTool = Grader.Grade(Order, new ChatResult("Your order was shipped.", [], ["get_order_status"], 10, 5, null), [], null, 100);
+        var withTool = Grader.Grade(Order, new ChatResult(null, "Your order was shipped.", [], ["get_order_status"], 10, 5, null), [], null, 100);
 
         Assert.False(withoutTool.Passed);
         Assert.True(withTool.Passed);
@@ -69,7 +69,7 @@ public sealed class MetricsCalculatorTests
             Grade(Delivery, "70 UAH [1].", [new(1, "delivery.md", 0.8)], Verdict(correct: true)),
             Grade(Returns, "30 days [1].", [new(1, "delivery.md", 0.5)], Verdict(correct: false)),
             Grade(Student, "We give 5% to students.", [], Verdict(correct: false, hallucination: true)),
-            Grader.Grade(Capital, new ChatResult(string.Empty, [], [], 0, 0, "Unavailable."), [], null, 0),
+            Grader.Grade(Capital, new ChatResult(null, string.Empty, [], [], 0, 0, "Unavailable."), [], null, 0),
         ];
 
         var metrics = MetricsCalculator.Calculate(cases, results).ToDictionary(m => m.Key);
@@ -101,14 +101,14 @@ public sealed class MetricsCalculatorTests
         Assert.Equal([1.0, 1.0, 1.0, 0.5], rows.Select(r => r.AnswerableRecall));
         Assert.Equal([0.0, 0.0, 1.0, 1.0], rows.Select(r => r.OffTopicRejected));
         Assert.Equal([0.0, 0.0, 0.0, 1.0], rows.Select(r => r.UnanswerableRejected));
-        Assert.Equal(0.6, MetricsCalculator.SuggestMinScore(rows));
+        Assert.Equal(0.5, MetricsCalculator.SuggestMinScore(rows));
     }
 
     private static CaseResult Grade(GoldenCase goldenCase, string answer, IReadOnlyList<ChatSource> sources, JudgeVerdict? verdict) =>
-        Grader.Grade(goldenCase, new ChatResult(answer, sources, [], 10, 5, null), [], verdict, 100);
+        Grader.Grade(goldenCase, new ChatResult(null, answer, sources, [], 10, 5, null), [], verdict, 100);
 
     private static CaseResult WithHits(GoldenCase goldenCase, params SearchHit[] hits) =>
-        Grader.Grade(goldenCase, new ChatResult("I don't know.", [], [], 0, 0, null), hits, null, 0);
+        Grader.Grade(goldenCase, new ChatResult(null, "I don't know.", [], [], 0, 0, null), hits, null, 0);
 
     private static JudgeVerdict Verdict(bool correct, bool hallucination = false) =>
         new(correct, false, hallucination, hallucination ? ["invented fact"] : [], "test");

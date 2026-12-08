@@ -101,6 +101,34 @@ public sealed class SupportPilotClient(HttpClient httpClient, TimeSpan pollInter
         return await ChatStreamReader.ReadAsync(stream, cancellationToken);
     }
 
+    public async Task<IReadOnlyList<string>> GetOrderNumbersAsync(Guid conversationId, CancellationToken cancellationToken)
+    {
+        var calls = await httpClient.GetFromJsonAsync<List<ToolCallItem>>($"/api/conversations/{conversationId}/tool-calls", JsonOptions, cancellationToken) ?? [];
+        var numbers = new List<string>();
+
+        foreach (var call in calls)
+        {
+            using var arguments = JsonDocument.Parse(call.Arguments);
+            if (arguments.RootElement.TryGetProperty("orderNumber", out var number) && number.GetString() is { Length: > 0 } value)
+            {
+                numbers.Add(value);
+            }
+        }
+
+        return numbers;
+    }
+
+    public async Task<string> GetDemoOrderAsync(string orderNumber, string apiKey, CancellationToken cancellationToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/demo-shop/orders/{Uri.EscapeDataString(orderNumber)}");
+        request.Headers.Add("X-Api-Key", apiKey);
+        using var response = await httpClient.SendAsync(request, cancellationToken);
+
+        return response.IsSuccessStatusCode
+            ? $"Order {orderNumber}: {await response.Content.ReadAsStringAsync(cancellationToken)}"
+            : $"Order {orderNumber}: not found ({(int)response.StatusCode})";
+    }
+
     private async Task<HttpResponseMessage> SendWithRetryAsync(
         Func<HttpRequestMessage> createRequest,
         HttpCompletionOption completionOption,
@@ -157,6 +185,8 @@ public sealed class SupportPilotClient(HttpClient httpClient, TimeSpan pollInter
     private sealed record TokenResponse(string AccessToken);
 
     private sealed record DocumentItem(Guid Id, string FileName, long SizeBytes, string Status);
+
+    private sealed record ToolCallItem(string Arguments);
 
     private sealed record StatusItem(string Status, string? Error);
 }

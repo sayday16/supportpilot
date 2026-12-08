@@ -10,6 +10,7 @@ public static class ChatStreamReader
 
     public static async Task<ChatResult> ReadAsync(Stream stream, CancellationToken cancellationToken)
     {
+        Guid? conversationId = null;
         var answer = new StringBuilder();
         var sources = new List<ChatSource>();
         var tools = new List<string>();
@@ -24,6 +25,9 @@ public static class ChatStreamReader
 
             switch (item.EventType)
             {
+                case "conversation":
+                    conversationId = root.GetProperty("conversationId").GetGuid();
+                    break;
                 case "sources":
                     sources.AddRange(root.Deserialize<List<ChatSource>>(JsonOptions) ?? []);
                     break;
@@ -50,6 +54,6 @@ public static class ChatStreamReader
             error = "The stream ended without an answer.";
         }
 
-        return new ChatResult(answer.ToString().Trim(), sources, tools, inputTokens, outputTokens, error);
+        return new ChatResult(conversationId, answer.ToString().Trim(), sources, tools, inputTokens, outputTokens, error);
     }
 }

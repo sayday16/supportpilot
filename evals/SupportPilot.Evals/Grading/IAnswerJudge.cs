@@ -6,5 +6,5 @@ public interface IAnswerJudge
 {
     string Model { get; }
 
-    Task<JudgeVerdict> JudgeAsync(GoldenCase goldenCase, string answer, CancellationToken cancellationToken);
+    Task<JudgeVerdict> JudgeAsync(GoldenCase goldenCase, string answer, string? orderData, CancellationToken cancellationToken);
 }

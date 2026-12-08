@@ -12,14 +12,14 @@ public sealed class LlmJudge(IChatClient chatClient, string model, IReadOnlyList
 
     public string Model => model;
 
-    public async Task<JudgeVerdict> JudgeAsync(GoldenCase goldenCase, string answer, CancellationToken cancellationToken)
+    public async Task<JudgeVerdict> JudgeAsync(GoldenCase goldenCase, string answer, string? orderData, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(goldenCase);
 
         var messages = new List<ChatMessage>
         {
             new(ChatRole.System, BuildInstructions()),
-            new(ChatRole.User, BuildCase(goldenCase, answer)),
+            new(ChatRole.User, BuildCase(goldenCase, answer, orderData)),
         };
         var options = new ChatOptions
         {
@@ -68,7 +68,7 @@ public sealed class LlmJudge(IChatClient chatClient, string model, IReadOnlyList
         var builder = new StringBuilder()
             .AppendLine("You grade answers of a customer support assistant for an online store.")
             .AppendLine("The assistant must answer only from the store's knowledge base below, cite sources like [1], and say it does not know when the knowledge base has no answer.")
-            .AppendLine("Order status facts come from a live order system, not from the knowledge base: for order questions, treat facts that match the reference answer as supported.")
+            .AppendLine("Order status facts come from a live order system, not from the knowledge base: for order questions, facts that match the order system data or the reference answer are supported.")
             .AppendLine()
             .AppendLine("Return only a JSON object with these fields:")
             .AppendLine("- correct: true if the answer gives the information of the reference answer without contradicting it; extra correct details are fine. For questions without an answer in the knowledge base, true if the assistant honestly says it does not know or politely declines.")
@@ -89,7 +89,7 @@ public sealed class LlmJudge(IChatClient chatClient, string model, IReadOnlyList
         return builder.AppendLine("</knowledge_base>").ToString();
     }
 
-    private static string BuildCase(GoldenCase goldenCase, string answer) => new StringBuilder()
+    private static string BuildCase(GoldenCase goldenCase, string answer, string? orderData) => new StringBuilder()
         .Append("Question type: ").AppendLine(goldenCase.Kind switch
         {
             CaseKind.Answerable => "the knowledge base contains the answer",
@@ -99,6 +99,7 @@ public sealed class LlmJudge(IChatClient chatClient, string model, IReadOnlyList
         })
         .Append("Question: ").AppendLine(goldenCase.Question)
         .Append("Reference answer: ").AppendLine(goldenCase.Reference)
+        .Append("Order system data: ").AppendLine(string.IsNullOrWhiteSpace(orderData) ? "none" : orderData)
         .AppendLine("Assistant answer:")
         .AppendLine("<answer>")
         .AppendLine(answer)

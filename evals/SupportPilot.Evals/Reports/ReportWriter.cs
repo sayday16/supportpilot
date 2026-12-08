@@ -94,7 +94,7 @@ public static class ReportWriter
             {
                 builder.AppendLine()
                     .Append("Suggested MinScore: **").Append(suggested.ToString("0.00", CultureInfo.InvariantCulture))
-                    .AppendLine("** (keeps the most expected sources, then rejects the most off-topic questions).");
+                    .AppendLine("** (keeps the most expected sources with one step of margin, then rejects the most off-topic questions).");
             }
         }
 

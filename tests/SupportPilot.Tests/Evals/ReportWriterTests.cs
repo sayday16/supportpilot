@@ -43,7 +43,7 @@ public sealed class ReportWriterTests
         var goldenCase = new GoldenCase("delivery", CaseKind.Answerable, "How much is delivery?", "70 UAH.", "delivery.md", [["70"]]);
         var answer = passed ? "70 UAH [1]." : "90 UAH [1].";
         var verdict = new JudgeVerdict(passed, false, false, [], passed ? "Matches." : "Wrong price.");
-        var result = Grader.Grade(goldenCase, new ChatResult(answer, [new(1, "delivery.md", 0.7)], [], 100, 10, null), [new SearchHit("delivery.md", 0.7)], verdict, 900);
+        var result = Grader.Grade(goldenCase, new ChatResult(null, answer, [new(1, "delivery.md", 0.7)], [], 100, 10, null), [new SearchHit("delivery.md", 0.7)], verdict, 900);
         CaseResult[] results = [result];
         var thresholds = MetricsCalculator.SweepThresholds([goldenCase], results, [0.5, 0.6]);
 
