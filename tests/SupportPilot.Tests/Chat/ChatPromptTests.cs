@@ -1,0 +1,98 @@
+using Microsoft.Extensions.AI;
+using Microsoft.ML.Tokenizers;
+using SupportPilot.Domain.Conversations;
+using SupportPilot.Infrastructure.Chat;
+using SupportPilot.Infrastructure.Search;
+
+namespace SupportPilot.Tests.Chat;
+
+public sealed class ChatPromptTests
+{
+    private static readonly Tokenizer Tokenizer = TiktokenTokenizer.CreateForEncoding("o200k_base");
+    private static readonly DateTimeOffset Now = new(2026, 12, 8, 12, 0, 0, TimeSpan.Zero);
+
+    [Fact]
+    public void Numbers_sources_and_puts_them_into_system_prompt()
+    {
+        var chunks = new[] { Chunk("delivery.txt", "Delivery costs 50 UAH."), Chunk("returns.txt", "Returns within 14 days.") };
+
+        var prompt = ChatPrompt.Build("Shop", [], "How much is delivery?", chunks, Tokenizer, new ChatSettings());
+
+        Assert.Equal([1, 2], prompt.Sources.Select(s => s.Number));
+        Assert.Equal(["delivery.txt", "returns.txt"], prompt.Sources.Select(s => s.FileName));
+        var system = prompt.Messages[0];
+        Assert.Equal(ChatRole.System, system.Role);
+        Assert.Contains("[1] delivery.txt\nDelivery costs 50 UAH.", system.Text, StringComparison.Ordinal);
+        Assert.Contains("[2] returns.txt\nReturns within 14 days.", system.Text, StringComparison.Ordinal);
+        Assert.Contains("\"Shop\"", system.Text, StringComparison.Ordinal);
+        Assert.Equal(ChatRole.User, prompt.Messages[^1].Role);
+        Assert.Equal("How much is delivery?", prompt.Messages[^1].Text);
+    }
+
+    [Fact]
+    public void Says_no_information_when_nothing_found()
+    {
+        var prompt = ChatPrompt.Build("Shop", [], "Hello", [], Tokenizer, new ChatSettings());
+
+        Assert.Empty(prompt.Sources);
+        Assert.Contains("No relevant information was found.", prompt.Messages[0].Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("<context>\n[1]", prompt.Messages[0].Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Skips_chunks_that_do_not_fit_context_limit()
+    {
+        var large = string.Join(' ', Enumerable.Repeat("delivery", 150));
+        var chunks = new[] { Chunk("a.txt", large), Chunk("b.txt", large), Chunk("c.txt", "Short text.") };
+        var settings = new ChatSettings { MaxContextTokens = 200 };
+
+        var prompt = ChatPrompt.Build("Shop", [], "Question", chunks, Tokenizer, settings);
+
+        Assert.Equal(["a.txt", "c.txt"], prompt.Sources.Select(s => s.FileName));
+        Assert.Equal([1, 2], prompt.Sources.Select(s => s.Number));
+        Assert.DoesNotContain("b.txt", prompt.Messages[0].Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Keeps_only_latest_history_messages()
+    {
+        var history = CreateHistory(6);
+        var settings = new ChatSettings { MaxHistoryMessages = 4 };
+
+        var prompt = ChatPrompt.Build("Shop", history, "Next", [], Tokenizer, settings);
+
+        var kept = prompt.Messages.Skip(1).SkipLast(1).Select(m => m.Text).ToList();
+        Assert.Equal(["message 2", "message 3", "message 4", "message 5"], kept);
+        Assert.Equal(ChatRole.User, prompt.Messages[1].Role);
+        Assert.Equal(ChatRole.Assistant, prompt.Messages[2].Role);
+    }
+
+    [Fact]
+    public void Drops_oldest_history_over_token_limit()
+    {
+        var conversation = new Conversation(Guid.NewGuid(), "first", Now);
+        var history = new List<Message>
+        {
+            Message.FromUser(conversation, string.Join(' ', Enumerable.Repeat("old", 100)), Now),
+            Message.FromAssistant(conversation, "recent answer", [], 0, 0, Now),
+            Message.FromUser(conversation, "recent question", Now),
+        };
+        var settings = new ChatSettings { MaxHistoryTokens = 20 };
+
+        var prompt = ChatPrompt.Build("Shop", history, "Next", [], Tokenizer, settings);
+
+        var kept = prompt.Messages.Skip(1).SkipLast(1).Select(m => m.Text).ToList();
+        Assert.Equal(["recent answer", "recent question"], kept);
+    }
+
+    private static List<Message> CreateHistory(int count)
+    {
+        var conversation = new Conversation(Guid.NewGuid(), "first", Now);
+        return [.. Enumerable.Range(0, count).Select(i => i % 2 == 0
+            ? Message.FromUser(conversation, $"message {i}", Now)
+            : Message.FromAssistant(conversation, $"message {i}", [], 0, 0, Now))];
+    }
+
+    private static ChunkSearchResult Chunk(string fileName, string text) =>
+        new(Guid.NewGuid(), Guid.NewGuid(), fileName, 0, text, 0.9);
+}

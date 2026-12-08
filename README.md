@@ -20,6 +20,8 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Document upload (txt, md, pdf, docx) with type and size validation
 - Background ingestion: text extraction, token-based chunking with overlap, embeddings, retries
 - Tenant-scoped vector search with a relevance threshold
+- RAG chat with streaming over Server-Sent Events, numbered source citations and an "I don't know" fallback
+- Conversation history with token usage per message, limits on context and history size, cancellation on client disconnect
 - Swagger UI with bearer authorization
 
 ## Running locally
@@ -43,7 +45,7 @@ Requirements: .NET 10 SDK, Docker.
    dotnet user-secrets set "AiProvider:ApiKey" "<Gemini API key>" --project src/SupportPilot.Api
    ```
 
-   A free Gemini key is available at https://aistudio.google.com/apikey. To run without any AI provider, set `Embeddings:Provider` to `Fake`.
+   A free Gemini key is available at https://aistudio.google.com/apikey. To run without any AI provider, set `Embeddings:Provider` and `Chat:Provider` to `Fake`.
 
 3. Apply migrations and run the API:
 
@@ -55,13 +57,24 @@ Requirements: .NET 10 SDK, Docker.
 
    Swagger UI: http://localhost:5271/swagger
 
+4. Ask a question with streaming (after uploading a document):
+
+   ```bash
+   curl -N -X POST http://localhost:5271/api/chat \
+     -H "Authorization: Bearer <access token>" \
+     -H "Content-Type: application/json" \
+     -d '{"message": "How much is delivery?"}'
+   ```
+
+   The response is a `text/event-stream` with `conversation`, `sources`, `delta` and `done` events. Pass the returned `conversationId` to continue the dialog.
+
 ## Tests
 
 ```bash
 dotnet test
 ```
 
-Integration tests start their own PostgreSQL with pgvector through Testcontainers, so Docker must be running. They use a fake embedding generator and never call an external AI provider.
+Integration tests start their own PostgreSQL with pgvector through Testcontainers, so Docker must be running. They use fake embedding and chat providers and never call an external AI provider.
 
 ## Roadmap
 
@@ -69,7 +82,7 @@ Integration tests start their own PostgreSQL with pgvector through Testcontainer
 - [x] Stage 1. Auth and multi-tenancy
 - [x] Stage 2. Document upload and ingestion
 - [x] Stage 3. Embeddings and vector search
-- [ ] Stage 4. Chat with RAG and streaming
+- [x] Stage 4. Chat with RAG and streaming
 - [ ] Stage 5. Embeddable widget and site keys
 - [ ] Stage 6. Angular admin panel
 - [ ] Stage 7. Tool calling

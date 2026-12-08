@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using SupportPilot.Api.Auth;
+using SupportPilot.Api.Chat;
 using SupportPilot.Api.Documents;
 using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Search;
@@ -8,6 +9,7 @@ using SupportPilot.Api.Users;
 using SupportPilot.Infrastructure;
 using SupportPilot.Infrastructure.Ai;
 using SupportPilot.Infrastructure.Auth;
+using SupportPilot.Infrastructure.Chat;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
@@ -49,6 +51,11 @@ builder.Services.AddOptions<SearchOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
+builder.Services.AddOptions<ChatSettings>()
+    .Bind(builder.Configuration.GetSection(ChatSettings.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
 builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
 builder.Services.AddAuthorization();
@@ -84,5 +91,6 @@ app.MapAuthEndpoints();
 app.MapUserEndpoints();
 app.MapDocumentEndpoints();
 app.MapSearchEndpoints();
+app.MapChatEndpoints();
 
 app.Run();
