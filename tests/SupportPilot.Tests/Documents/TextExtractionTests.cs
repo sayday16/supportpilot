@@ -3,10 +3,10 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using SupportPilot.Infrastructure.Documents.Extraction;
-using PdfPageSize = UglyToad.PdfPig.Content.PageSize;
 using UglyToad.PdfPig.Core;
 using UglyToad.PdfPig.Fonts.Standard14Fonts;
 using UglyToad.PdfPig.Writer;
+using PdfPageSize = UglyToad.PdfPig.Content.PageSize;
 
 namespace SupportPilot.Tests.Documents;
 
