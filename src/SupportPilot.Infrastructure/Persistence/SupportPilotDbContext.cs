@@ -1,6 +1,7 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using SupportPilot.Domain;
+using SupportPilot.Domain.Conversations;
 using SupportPilot.Domain.Documents;
 using SupportPilot.Domain.Tenants;
 using SupportPilot.Domain.Users;
@@ -23,6 +24,10 @@ public sealed class SupportPilotDbContext(
     public DbSet<DocumentContent> DocumentContents => Set<DocumentContent>();
 
     public DbSet<DocumentChunk> DocumentChunks => Set<DocumentChunk>();
+
+    public DbSet<Conversation> Conversations => Set<Conversation>();
+
+    public DbSet<Message> Messages => Set<Message>();
 
     private Guid? CurrentTenantId => currentTenant.TenantId;
 
