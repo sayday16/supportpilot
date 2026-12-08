@@ -24,7 +24,10 @@ public sealed partial class ChatService(
 {
     public const string FailureMessage = "The assistant is temporarily unavailable. Please try again later.";
 
-    public async Task<ChatTurn?> StartAsync(Guid? conversationId, string question, CancellationToken cancellationToken)
+    public Task<ChatTurn?> StartAsync(Guid? conversationId, string question, CancellationToken cancellationToken) =>
+        StartAsync(conversationId, question, null, cancellationToken);
+
+    public async Task<ChatTurn?> StartAsync(Guid? conversationId, string question, ChatVisitor? visitor, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(question);
 
@@ -36,13 +39,17 @@ public sealed partial class ChatService(
 
         if (conversationId is null)
         {
-            conversation = new Conversation(tenantId, question, now);
+            conversation = new Conversation(tenantId, question, now, visitor?.SiteKeyId, visitor?.VisitorId);
             dbContext.Conversations.Add(conversation);
             history = [];
         }
         else
         {
-            conversation = await dbContext.Conversations.FirstOrDefaultAsync(c => c.Id == conversationId, cancellationToken);
+            var siteKeyId = visitor?.SiteKeyId;
+            var visitorId = visitor?.VisitorId;
+            conversation = await dbContext.Conversations.FirstOrDefaultAsync(
+                c => c.Id == conversationId && c.SiteKeyId == siteKeyId && c.VisitorId == visitorId,
+                cancellationToken);
             if (conversation is null)
             {
                 return null;

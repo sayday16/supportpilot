@@ -4,8 +4,10 @@ using SupportPilot.Api.Chat;
 using SupportPilot.Api.Documents;
 using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Search;
+using SupportPilot.Api.SiteKeys;
 using SupportPilot.Api.Tenancy;
 using SupportPilot.Api.Users;
+using SupportPilot.Api.Widget;
 using SupportPilot.Infrastructure;
 using SupportPilot.Infrastructure.Ai;
 using SupportPilot.Infrastructure.Auth;
@@ -59,6 +61,11 @@ builder.Services.AddOptions<ChatSettings>()
 builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
 builder.Services.AddAuthorization();
+builder.Services.AddCors(options => options.AddPolicy(WidgetEndpoints.CorsPolicy, policy => policy
+    .AllowAnyOrigin()
+    .WithMethods("GET", "POST")
+    .WithHeaders("Content-Type", SiteKeyFilter.HeaderName)
+    .SetPreflightMaxAge(TimeSpan.FromMinutes(10))));
 
 builder.Services.AddOpenApi(options =>
 {
@@ -83,6 +90,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -92,5 +100,7 @@ app.MapUserEndpoints();
 app.MapDocumentEndpoints();
 app.MapSearchEndpoints();
 app.MapChatEndpoints();
+app.MapSiteKeyEndpoints();
+app.MapWidgetEndpoints();
 
 app.Run();

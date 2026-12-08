@@ -11,6 +11,7 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Microsoft.Extensions.AI with an OpenAI-compatible provider (Google Gemini by default)
 - PdfPig, DocumentFormat.OpenXml, Microsoft.ML.Tokenizers
 - xUnit, Testcontainers, WebApplicationFactory
+- TypeScript widget built with Vite (Shadow DOM, no framework), Vitest
 - Docker Compose, GitHub Actions
 
 ## Features so far
@@ -22,6 +23,8 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Tenant-scoped vector search with a relevance threshold
 - RAG chat with streaming over Server-Sent Events, numbered source citations and an "I don't know" fallback
 - Conversation history with token usage per message, limits on context and history size, cancellation on client disconnect
+- Site keys with allowed origins: the public widget API checks the key and the `Origin` header on every request
+- Embeddable chat widget: one script tag, streaming answers, sources, style isolation with Shadow DOM, mobile layout
 - Swagger UI with bearer authorization
 
 ## Running locally
@@ -68,6 +71,39 @@ Requirements: .NET 10 SDK, Docker.
 
    The response is a `text/event-stream` with `conversation`, `sources`, `delta` and `done` events. Pass the returned `conversationId` to continue the dialog.
 
+5. Embed the widget on a demo page:
+
+   ```bash
+   curl -X POST http://localhost:5271/api/site-keys \
+     -H "Authorization: Bearer <access token>" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "Demo", "allowedOrigins": ["http://localhost:5173"]}'
+   ```
+
+   Put the returned `publicKey` into `widget/.env.local` as `DEMO_SITE_KEY=pk_...` (see `widget/.env.example`), then:
+
+   ```bash
+   cd widget
+   npm ci
+   npm run dev
+   ```
+
+   Open http://localhost:5173 and use the chat button. Open http://127.0.0.1:5173 to see the same page rejected, because that origin is not in the key's allow list.
+
+   On a real website the widget is added with one tag (`npm run build` produces `widget/dist/widget.js`):
+
+   ```html
+   <script src="https://your-host/widget.js" data-site-key="pk_..." data-api-url="https://your-api"></script>
+   ```
+
+## Widget security model
+
+- The site key is public by design. It only identifies the tenant for the chat and config endpoints and grants no access to the admin API.
+- Every widget request must come from an origin listed for the key. CORS answers preflight requests for any origin, and the server rejects disallowed origins with 403, so the rule is enforced in one place.
+- The `Origin` check stops other websites from embedding the widget in a browser. It does not stop scripts that fake the header, which is why rate limits and token quotas per key follow in stage 8.
+- Each visitor gets a random id stored in `localStorage`. A conversation can be continued only with the same site key and visitor id.
+- Answers are rendered as text, never as HTML.
+
 ## Tests
 
 ```bash
@@ -76,6 +112,13 @@ dotnet test
 
 Integration tests start their own PostgreSQL with pgvector through Testcontainers, so Docker must be running. They use fake embedding and chat providers and never call an external AI provider.
 
+Widget tests (SSE parser, API client, UI in jsdom):
+
+```bash
+cd widget
+npm test
+```
+
 ## Roadmap
 
 - [x] Stage 0. Project skeleton, Docker Compose, CI
@@ -83,7 +126,7 @@ Integration tests start their own PostgreSQL with pgvector through Testcontainer
 - [x] Stage 2. Document upload and ingestion
 - [x] Stage 3. Embeddings and vector search
 - [x] Stage 4. Chat with RAG and streaming
-- [ ] Stage 5. Embeddable widget and site keys
+- [x] Stage 5. Embeddable widget and site keys
 - [ ] Stage 6. Angular admin panel
 - [ ] Stage 7. Tool calling
 - [ ] Stage 8. Reliability and security

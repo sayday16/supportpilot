@@ -28,3 +28,28 @@ jobs:
 
       - name: Test
         run: dotnet test --no-build --configuration Release
+
+  widget:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: widget
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: widget/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build

@@ -60,7 +60,7 @@ public static class ChatEndpoints
         return messages is null ? NotFound() : Results.Ok(messages.Select(MessageResponse.From).ToList());
     }
 
-    private static async IAsyncEnumerable<SseItem<object>> ToSse(
+    internal static async IAsyncEnumerable<SseItem<object>> ToSse(
         IAsyncEnumerable<ChatStreamEvent> events,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {

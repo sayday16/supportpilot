@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using SupportPilot.Domain;
 using SupportPilot.Domain.Conversations;
 using SupportPilot.Domain.Documents;
+using SupportPilot.Domain.SiteKeys;
 using SupportPilot.Domain.Tenants;
 using SupportPilot.Domain.Users;
 using SupportPilot.Infrastructure.Tenancy;
@@ -28,6 +29,8 @@ public sealed class SupportPilotDbContext(
     public DbSet<Conversation> Conversations => Set<Conversation>();
 
     public DbSet<Message> Messages => Set<Message>();
+
+    public DbSet<SiteKey> SiteKeys => Set<SiteKey>();
 
     private Guid? CurrentTenantId => currentTenant.TenantId;
 
