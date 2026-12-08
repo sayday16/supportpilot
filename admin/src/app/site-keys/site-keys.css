@@ -1,0 +1,77 @@
+mat-card {
+  margin-bottom: 16px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+form .origins {
+  flex: 1;
+  min-width: 260px;
+}
+
+form button {
+  margin-top: 8px;
+}
+
+.revoked {
+  opacity: 0.6;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.label {
+  width: 130px;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-large);
+}
+
+.origin-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.field .origins {
+  flex: 1;
+  min-width: 260px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+code {
+  background: var(--mat-sys-surface-container);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.snippet {
+  margin-top: 12px;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: var(--mat-sys-surface-container);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.danger {
+  color: var(--mat-sys-error);
+}

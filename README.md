@@ -11,6 +11,7 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Microsoft.Extensions.AI with an OpenAI-compatible provider (Google Gemini by default)
 - PdfPig, DocumentFormat.OpenXml, Microsoft.ML.Tokenizers
 - xUnit, Testcontainers, WebApplicationFactory
+- Angular 22 admin panel with Angular Material, signals and standalone components, Vitest
 - TypeScript widget built with Vite (Shadow DOM, no framework), Vitest
 - Docker Compose, GitHub Actions
 
@@ -25,11 +26,13 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Conversation history with token usage per message, limits on context and history size, cancellation on client disconnect
 - Site keys with allowed origins: the public widget API checks the key and the `Origin` header on every request
 - Embeddable chat widget: one script tag, streaming answers, sources, style isolation with Shadow DOM, mobile layout
+- Admin panel: sign up and sign in, documents with live processing status, site keys and allowed origins with a ready-to-copy script tag, conversation history, usage and estimated cost, test chat with streaming
+- Usage summary endpoint: questions, conversations, tokens and estimated cost per day
 - Swagger UI with bearer authorization
 
 ## Running locally
 
-Requirements: .NET 10 SDK, Docker.
+Requirements: .NET 10 SDK, Node.js 22.22+, Docker.
 
 1. Start the database:
 
@@ -71,7 +74,17 @@ Requirements: .NET 10 SDK, Docker.
 
    The response is a `text/event-stream` with `conversation`, `sources`, `delta` and `done` events. Pass the returned `conversationId` to continue the dialog.
 
-5. Embed the widget on a demo page:
+5. Open the admin panel:
+
+   ```bash
+   cd admin
+   npm ci
+   npm start
+   ```
+
+   Open http://localhost:4200, create an account, upload documents, create a site key and try the test chat. The dev server proxies `/api` to the API, so no CORS setup is needed.
+
+6. Embed the widget on a demo page:
 
    ```bash
    curl -X POST http://localhost:5271/api/site-keys \
@@ -96,6 +109,14 @@ Requirements: .NET 10 SDK, Docker.
    <script src="https://your-host/widget.js" data-site-key="pk_..." data-api-url="https://your-api"></script>
    ```
 
+## Admin panel design
+
+- Access token is kept only in memory; the refresh token is in `localStorage` so a page reload keeps the session. An HTTP interceptor adds the bearer token, and on a 401 it refreshes once (concurrent requests share one refresh) and retries; if the refresh fails, the owner is sent to the sign-in page.
+- The trade-off: a refresh token in `localStorage` is readable by scripts if the panel ever had an XSS hole. An `HttpOnly` cookie is the stricter option and can replace it later without changing the pages.
+- The test chat uses `fetch` with a streamed body instead of `EventSource`, because `EventSource` cannot send a POST body or an `Authorization` header.
+- Estimated cost uses the paid-tier price of the chat model from the `Usage` settings, even when the free tier is used, so the owner sees what traffic would cost.
+- The script tag on the site keys page uses `admin/src/app/app-settings.ts` for the widget and API URLs. They point to localhost until deployment.
+
 ## Widget security model
 
 - The site key is public by design. It only identifies the tenant for the chat and config endpoints and grants no access to the admin API.
@@ -112,6 +133,13 @@ dotnet test
 
 Integration tests start their own PostgreSQL with pgvector through Testcontainers, so Docker must be running. They use fake embedding and chat providers and never call an external AI provider.
 
+Admin panel tests (auth interceptor and refresh, SSE chat client, documents polling, helpers):
+
+```bash
+cd admin
+npm test
+```
+
 Widget tests (SSE parser, API client, UI in jsdom):
 
 ```bash
@@ -127,7 +155,7 @@ npm test
 - [x] Stage 3. Embeddings and vector search
 - [x] Stage 4. Chat with RAG and streaming
 - [x] Stage 5. Embeddable widget and site keys
-- [ ] Stage 6. Angular admin panel
+- [x] Stage 6. Angular admin panel
 - [ ] Stage 7. Tool calling
 - [ ] Stage 8. Reliability and security
 - [ ] Stage 9. Evals

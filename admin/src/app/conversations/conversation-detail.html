@@ -1,0 +1,37 @@
+<div class="page-header">
+  <a mat-icon-button routerLink="/conversations" aria-label="Back to conversations">
+    <mat-icon>arrow_back</mat-icon>
+  </a>
+  <h1>Conversation</h1>
+</div>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<div class="messages">
+  @for (message of messages(); track message.id) {
+    <article [class]="message.role === 'User' ? 'user' : 'assistant'">
+      <header>
+        <strong>{{ message.role === 'User' ? 'Customer' : 'Assistant' }}</strong>
+        <span class="muted">{{ message.createdAt | date: 'medium' }}</span>
+      </header>
+      <p class="content">{{ message.content }}</p>
+      @if (message.sources.length > 0) {
+        <ul class="sources">
+          @for (source of message.sources; track source.number) {
+            <li>
+              [{{ source.number }}] {{ source.fileName }}, chunk {{ source.chunkIndex }}, score
+              {{ source.score.toFixed(2) }}
+            </li>
+          }
+        </ul>
+      }
+      @if (message.role === 'Assistant') {
+        <footer class="muted">
+          {{ message.inputTokens }} input · {{ message.outputTokens }} output tokens
+        </footer>
+      }
+    </article>
+  }
+</div>

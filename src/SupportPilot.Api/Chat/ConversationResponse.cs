@@ -8,7 +8,9 @@ public sealed record ConversationResponse(
     DateTimeOffset CreatedAt,
     DateTimeOffset UpdatedAt,
     int InputTokens,
-    int OutputTokens)
+    int OutputTokens,
+    Guid? SiteKeyId,
+    string? VisitorId)
 {
     public static ConversationResponse From(Conversation conversation) =>
         new(
@@ -17,5 +19,7 @@ public sealed record ConversationResponse(
             conversation.CreatedAt,
             conversation.UpdatedAt,
             conversation.InputTokens,
-            conversation.OutputTokens);
+            conversation.OutputTokens,
+            conversation.SiteKeyId,
+            conversation.VisitorId);
 }

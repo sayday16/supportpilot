@@ -1,0 +1,8 @@
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover,
+.clickable:focus-visible {
+  background: var(--mat-sys-surface-container);
+}

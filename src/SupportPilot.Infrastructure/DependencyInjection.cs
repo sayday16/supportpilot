@@ -13,6 +13,7 @@ using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Search;
 using SupportPilot.Infrastructure.SiteKeys;
+using SupportPilot.Infrastructure.Usage;
 
 namespace SupportPilot.Infrastructure;
 
@@ -40,6 +41,7 @@ public static class DependencyInjection
         services.AddScoped<ChatService>();
         services.AddScoped<ConversationService>();
         services.AddScoped<SiteKeyService>();
+        services.AddScoped<UsageService>();
         services.AddHostedService<DocumentProcessingWorker>();
         return services;
     }
