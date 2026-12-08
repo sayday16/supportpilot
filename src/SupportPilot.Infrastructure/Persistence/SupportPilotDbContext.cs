@@ -1,10 +1,12 @@
 using System.Reflection;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using SupportPilot.Domain;
 using SupportPilot.Domain.Conversations;
 using SupportPilot.Domain.Documents;
 using SupportPilot.Domain.SiteKeys;
 using SupportPilot.Domain.Tenants;
+using SupportPilot.Domain.Tools;
 using SupportPilot.Domain.Users;
 using SupportPilot.Infrastructure.Tenancy;
 
@@ -12,7 +14,7 @@ namespace SupportPilot.Infrastructure.Persistence;
 
 public sealed class SupportPilotDbContext(
     DbContextOptions<SupportPilotDbContext> options,
-    ICurrentTenant currentTenant) : DbContext(options)
+    ICurrentTenant currentTenant) : DbContext(options), IDataProtectionKeyContext
 {
     public DbSet<Tenant> Tenants => Set<Tenant>();
 
@@ -31,6 +33,12 @@ public sealed class SupportPilotDbContext(
     public DbSet<Message> Messages => Set<Message>();
 
     public DbSet<SiteKey> SiteKeys => Set<SiteKey>();
+
+    public DbSet<OrderStatusTool> OrderStatusTools => Set<OrderStatusTool>();
+
+    public DbSet<ToolCall> ToolCalls => Set<ToolCall>();
+
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     private Guid? CurrentTenantId => currentTenant.TenantId;
 
