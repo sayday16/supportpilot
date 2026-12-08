@@ -3,6 +3,7 @@ namespace SupportPilot.Domain.Conversations;
 public sealed class Conversation : ITenantOwned
 {
     public const int TitleMaxLength = 100;
+    public const int VisitorIdMaxLength = 64;
 
     private Conversation()
     {
@@ -10,6 +11,11 @@ public sealed class Conversation : ITenantOwned
     }
 
     public Conversation(Guid tenantId, string firstMessage, DateTimeOffset createdAt)
+        : this(tenantId, firstMessage, createdAt, null, null)
+    {
+    }
+
+    public Conversation(Guid tenantId, string firstMessage, DateTimeOffset createdAt, Guid? siteKeyId, string? visitorId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(firstMessage);
 
@@ -18,6 +24,8 @@ public sealed class Conversation : ITenantOwned
         Title = CreateTitle(firstMessage);
         CreatedAt = createdAt;
         UpdatedAt = createdAt;
+        SiteKeyId = siteKeyId;
+        VisitorId = visitorId;
     }
 
     public Guid Id { get; private set; }
@@ -29,6 +37,10 @@ public sealed class Conversation : ITenantOwned
     public DateTimeOffset CreatedAt { get; private set; }
 
     public DateTimeOffset UpdatedAt { get; private set; }
+
+    public Guid? SiteKeyId { get; private set; }
+
+    public string? VisitorId { get; private set; }
 
     public int InputTokens { get; private set; }
 
