@@ -6,6 +6,7 @@ import { readSse } from '../core/sse';
 export type ChatEvent =
   | { type: 'conversation'; conversationId: string }
   | { type: 'sources'; sources: MessageSource[] }
+  | { type: 'tool'; name: string }
   | { type: 'delta'; text: string }
   | { type: 'done'; inputTokens: number; outputTokens: number }
   | { type: 'error'; error: string };
@@ -76,6 +77,8 @@ function toChatEvent(type: string, data: Record<string, unknown>): ChatEvent | n
       return { type, conversationId: String(data['conversationId']) };
     case 'sources':
       return { type, sources: data as unknown as MessageSource[] };
+    case 'tool':
+      return { type, name: String(data['name'] ?? '') };
     case 'delta':
       return { type, text: String(data['text'] ?? '') };
     case 'done':

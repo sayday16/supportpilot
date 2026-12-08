@@ -1,0 +1,99 @@
+<div class="page-header">
+  <h1>Order status</h1>
+</div>
+<p class="muted">
+  Connect your order system so the assistant can answer "Where is my order?". The assistant calls
+  <code>GET {{ '{' }}URL{{ '}' }}/{{ '{' }}order number{{ '}' }}</code> with your API key in the
+  <code>X-Api-Key</code> header.
+</p>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Connection</mat-card-title>
+    @if (tool()?.updatedAt; as updatedAt) {
+      <mat-card-subtitle>Updated {{ updatedAt | date: 'medium' }}</mat-card-subtitle>
+    }
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <mat-form-field>
+        <mat-label>Orders API URL</mat-label>
+        <input
+          matInput
+          formControlName="endpoint"
+          placeholder="https://shop.example.com/api/orders"
+        />
+        <mat-hint>Must use https and a public address</mat-hint>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>API key</mat-label>
+        <input matInput type="password" formControlName="apiKey" autocomplete="new-password" />
+        <mat-hint>
+          @if (tool()?.hasApiKey) {
+            A key is saved. Leave empty to keep it.
+          } @else {
+            Optional. Stored encrypted and never shown again.
+          }
+        </mat-hint>
+      </mat-form-field>
+      <mat-slide-toggle formControlName="isEnabled"
+        >Assistant may check order status</mat-slide-toggle
+      >
+      <div class="actions">
+        <button mat-flat-button type="submit" [disabled]="saving()">Save</button>
+        @if (tool()?.hasApiKey) {
+          <button mat-button type="button" [disabled]="saving()" (click)="save(true)">
+            Remove API key
+          </button>
+        }
+        @if (tool()?.isConfigured) {
+          <button mat-button type="button" class="danger" (click)="remove()">Disconnect</button>
+        }
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+@if (tool()?.isConfigured) {
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Test connection</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form class="test" [formGroup]="testForm" (ngSubmit)="test()">
+        <mat-form-field>
+          <mat-label>Order number</mat-label>
+          <input matInput formControlName="orderNumber" placeholder="SP-1002" />
+        </mat-form-field>
+        <button mat-stroked-button type="submit" [disabled]="testing()">Check</button>
+      </form>
+      @if (lookup(); as result) {
+        <div class="result" [class.ok]="result.status === 'Succeeded'" role="status">
+          <strong>{{ describeLookup(result) }}</strong>
+          @if (result.order; as order) {
+            <dl>
+              <dt>Status</dt>
+              <dd>{{ order.status }}</dd>
+              @if (order.estimatedDelivery) {
+                <dt>Estimated delivery</dt>
+                <dd>{{ order.estimatedDelivery | date: 'mediumDate' }}</dd>
+              }
+              @if (order.carrier) {
+                <dt>Carrier</dt>
+                <dd>{{ order.carrier }}</dd>
+              }
+              @if (order.trackingNumber) {
+                <dt>Tracking number</dt>
+                <dd>{{ order.trackingNumber }}</dd>
+              }
+            </dl>
+          }
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}

@@ -35,3 +35,19 @@
     </article>
   }
 </div>
+
+@if (toolCalls().length > 0) {
+  <h2>Tool calls</h2>
+  <ul class="tool-calls">
+    @for (call of toolCalls(); track call.id) {
+      <li [class.failed]="call.status !== 'Succeeded'">
+        <code>{{ call.name }}({{ call.arguments }})</code>
+        <span>{{ describeStatus(call.status) }}</span>
+        @if (call.httpStatusCode) {
+          <span class="muted">HTTP {{ call.httpStatusCode }}</span>
+        }
+        <span class="muted">{{ call.durationMs }} ms · {{ call.createdAt | date: 'medium' }}</span>
+      </li>
+    }
+  </ul>
+}

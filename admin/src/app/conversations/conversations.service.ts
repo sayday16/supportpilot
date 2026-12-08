@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Conversation, ConversationMessage } from '../core/api.models';
+import { Conversation, ConversationMessage, ToolCall } from '../core/api.models';
 
 @Injectable({ providedIn: 'root' })
 export class ConversationsService {
@@ -13,5 +13,9 @@ export class ConversationsService {
 
   messages(id: string): Observable<ConversationMessage[]> {
     return this.http.get<ConversationMessage[]>(`/api/conversations/${id}/messages`);
+  }
+
+  toolCalls(id: string): Observable<ToolCall[]> {
+    return this.http.get<ToolCall[]>(`/api/conversations/${id}/tool-calls`);
   }
 }

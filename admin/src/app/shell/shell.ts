@@ -28,6 +28,7 @@ export class Shell {
   protected readonly links = [
     { path: '/documents', label: 'Documents', icon: 'description' },
     { path: '/site-keys', label: 'Site keys', icon: 'key' },
+    { path: '/order-status', label: 'Order status', icon: 'local_shipping' },
     { path: '/conversations', label: 'Conversations', icon: 'forum' },
     { path: '/usage', label: 'Usage', icon: 'bar_chart' },
     { path: '/chat', label: 'Test chat', icon: 'chat' },
