@@ -9,6 +9,7 @@ using SupportPilot.Domain.Conversations;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Search;
 using SupportPilot.Infrastructure.Tenancy;
+using SupportPilot.Infrastructure.Tools;
 
 namespace SupportPilot.Infrastructure.Chat;
 
@@ -16,6 +17,7 @@ public sealed partial class ChatService(
     SupportPilotDbContext dbContext,
     ICurrentTenant currentTenant,
     ChunkSearchService searchService,
+    ChatToolFactory toolFactory,
     IChatClient chatClient,
     Tokenizer tokenizer,
     TimeProvider timeProvider,
@@ -69,12 +71,13 @@ public sealed partial class ChatService(
             .Select(t => t.Name)
             .SingleAsync(cancellationToken);
         var chunks = await searchService.SearchAsync(question, null, cancellationToken);
-        var prompt = ChatPrompt.Build(businessName, history, question, chunks, tokenizer, settings.Value);
+        var tools = await toolFactory.CreateAsync(conversation.Id, cancellationToken);
+        var prompt = ChatPrompt.Build(businessName, history, question, chunks, tokenizer, settings.Value, tools.Count > 0);
 
         dbContext.Messages.Add(Message.FromUser(conversation, question, now));
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        return new ChatTurn(conversation, prompt);
+        return new ChatTurn(conversation, prompt, tools);
     }
 
     public async IAsyncEnumerable<ChatStreamEvent> StreamAsync(
@@ -90,6 +93,7 @@ public sealed partial class ChatService(
         {
             Temperature = settings.Value.Temperature,
             MaxOutputTokens = settings.Value.MaxOutputTokens,
+            Tools = turn.Tools.Count > 0 ? [.. turn.Tools] : null,
         };
 
         var answer = new StringBuilder();
@@ -125,7 +129,13 @@ public sealed partial class ChatService(
 
                 foreach (var content in update.Contents.OfType<UsageContent>())
                 {
-                    usage = content.Details;
+                    usage ??= new UsageDetails();
+                    usage.Add(content.Details);
+                }
+
+                foreach (var call in update.Contents.OfType<FunctionCallContent>())
+                {
+                    yield return new ToolCalled(call.Name);
                 }
 
                 if (!string.IsNullOrEmpty(update.Text))

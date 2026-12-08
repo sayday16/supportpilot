@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using SupportPilot.Api.Auth;
 using SupportPilot.Api.Chat;
+using SupportPilot.Api.DemoShop;
 using SupportPilot.Api.Documents;
 using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Search;
 using SupportPilot.Api.SiteKeys;
 using SupportPilot.Api.Tenancy;
+using SupportPilot.Api.Tools;
 using SupportPilot.Api.Usage;
 using SupportPilot.Api.Users;
 using SupportPilot.Api.Widget;
@@ -18,6 +20,7 @@ using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Search;
 using SupportPilot.Infrastructure.Tenancy;
+using SupportPilot.Infrastructure.Tools;
 using SupportPilot.Infrastructure.Usage;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -62,6 +65,11 @@ builder.Services.AddOptions<ChatSettings>()
 
 builder.Services.AddOptions<UsageOptions>()
     .Bind(builder.Configuration.GetSection(UsageOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddOptions<ToolOptions>()
+    .Bind(builder.Configuration.GetSection(ToolOptions.SectionName))
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
@@ -110,5 +118,7 @@ app.MapChatEndpoints();
 app.MapSiteKeyEndpoints();
 app.MapWidgetEndpoints();
 app.MapUsageEndpoints();
+app.MapToolEndpoints();
+app.MapDemoShopEndpoints();
 
 app.Run();

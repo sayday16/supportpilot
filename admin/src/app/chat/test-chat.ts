@@ -11,6 +11,7 @@ export interface ChatLine {
   role: 'user' | 'assistant';
   text: string;
   sources: MessageSource[];
+  tools?: string[];
   error?: string;
   tokens?: number;
 }
@@ -68,6 +69,9 @@ export class TestChat {
             break;
           case 'sources':
             this.updateAnswer((line) => ({ ...line, sources: event.sources }));
+            break;
+          case 'tool':
+            this.updateAnswer((line) => ({ ...line, tools: [...(line.tools ?? []), event.name] }));
             break;
           case 'delta':
             this.updateAnswer((line) => ({ ...line, text: line.text + event.text }));

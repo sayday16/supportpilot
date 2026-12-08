@@ -38,3 +38,24 @@ footer {
   margin-top: 8px;
   font: var(--mat-sys-body-small);
 }
+
+h2 {
+  margin: 24px 0 8px;
+  font: var(--mat-sys-title-medium);
+}
+
+.tool-calls {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tool-calls li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.tool-calls li.failed span:first-of-type {
+  color: var(--mat-sys-error);
+}

@@ -69,3 +69,10 @@
 .composer mat-form-field {
   flex: 1;
 }
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: var(--mat-sys-label-medium);
+}

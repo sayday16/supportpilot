@@ -1,5 +1,6 @@
 using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
+using SupportPilot.Api.Tools;
 using SupportPilot.Infrastructure.Chat;
 
 namespace SupportPilot.Api.Chat;
@@ -24,6 +25,10 @@ public static class ChatEndpoints
 
         conversations.MapGet("/{id:guid}/messages", GetMessagesAsync)
             .Produces<IReadOnlyList<MessageResponse>>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        conversations.MapGet("/{id:guid}/tool-calls", GetToolCallsAsync)
+            .Produces<IReadOnlyList<ToolCallResponse>>()
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         return app;
@@ -60,6 +65,15 @@ public static class ChatEndpoints
         return messages is null ? NotFound() : Results.Ok(messages.Select(MessageResponse.From).ToList());
     }
 
+    private static async Task<IResult> GetToolCallsAsync(
+        Guid id,
+        ConversationService conversationService,
+        CancellationToken cancellationToken)
+    {
+        var calls = await conversationService.GetToolCallsAsync(id, cancellationToken);
+        return calls is null ? NotFound() : Results.Ok(calls.Select(ToolCallResponse.From).ToList());
+    }
+
     internal static async IAsyncEnumerable<SseItem<object>> ToSse(
         IAsyncEnumerable<ChatStreamEvent> events,
         [EnumeratorCancellation] CancellationToken cancellationToken)
@@ -70,6 +84,7 @@ public static class ChatEndpoints
             {
                 ConversationStarted started => new SseItem<object>(started, "conversation"),
                 SourcesFound found => new SseItem<object>(found.Sources, "sources"),
+                ToolCalled tool => new SseItem<object>(tool, "tool"),
                 AnswerDelta delta => new SseItem<object>(delta, "delta"),
                 AnswerCompleted completed => new SseItem<object>(completed, "done"),
                 AnswerFailed failed => new SseItem<object>(failed, "error"),

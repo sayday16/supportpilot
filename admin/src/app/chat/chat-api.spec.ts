@@ -50,6 +50,19 @@ describe('ChatApi', () => {
     expect(JSON.parse(init.body as string)).toEqual({ conversationId: null, message: 'Hello' });
   });
 
+  it('maps tool events', async () => {
+    FETCH.fn = vi.fn(async () =>
+      sseResponse(
+        'event: tool\ndata: {"name":"get_order_status"}\n\n' +
+          'event: delta\ndata: {"text":"Shipped"}\n\n',
+      ),
+    );
+
+    const events = await collect(TestBed.inject(ChatApi));
+
+    expect(events[0]).toEqual({ type: 'tool', name: 'get_order_status' });
+  });
+
   it('refreshes the token once after 401', async () => {
     auth.refresh.mockResolvedValue(true);
     FETCH.fn = vi

@@ -14,6 +14,9 @@
   <div class="log" #log aria-live="polite">
     @for (line of lines(); track $index) {
       <div class="bubble" [class.user]="line.role === 'user'">
+        @for (tool of line.tools ?? []; track $index) {
+          <span class="tool muted"><mat-icon inline>build</mat-icon> Called {{ tool }}</span>
+        }
         @if (line.text) {
           <p>{{ line.text }}</p>
         } @else if (!line.error) {

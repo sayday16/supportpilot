@@ -1,14 +1,20 @@
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SupportPilot.Infrastructure.Persistence;
+using SupportPilot.Infrastructure.Tools;
 using Testcontainers.PostgreSql;
 
 namespace SupportPilot.Tests.Infrastructure;
 
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
+    public const string DemoShopApiKey = "test-demo-shop-key";
+    public const string DemoShopEndpoint = "http://localhost/api/demo-shop/orders";
+
     private readonly PostgreSqlContainer _database = new PostgreSqlBuilder("pgvector/pgvector:pg17")
         .Build();
 
@@ -37,5 +43,11 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("DocumentProcessing:RetryDelaySeconds", "0");
         builder.UseSetting("Embeddings:Provider", "Fake");
         builder.UseSetting("Chat:Provider", "Fake");
+        builder.UseSetting("Tools:AllowLocalEndpoints", "true");
+        builder.UseSetting("DemoShop:ApiKey", DemoShopApiKey);
+        builder.ConfigureTestServices(services => services
+            .AddHttpClient(OrderStatusClient.HttpClientName)
+            .ConfigurePrimaryHttpMessageHandler(serviceProvider =>
+                ((TestServer)serviceProvider.GetRequiredService<IServer>()).CreateHandler()));
     }
 }

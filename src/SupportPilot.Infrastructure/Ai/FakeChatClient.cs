@@ -1,9 +1,11 @@
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using Microsoft.Extensions.AI;
+using SupportPilot.Infrastructure.Tools;
 
 namespace SupportPilot.Infrastructure.Ai;
 
-public sealed class FakeChatClient : IChatClient
+public sealed partial class FakeChatClient : IChatClient
 {
     public const string UnknownAnswer = "I don't know.";
 
@@ -27,7 +29,15 @@ public sealed class FakeChatClient : IChatClient
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var prompt = messages.ToList();
-        var answer = CreateAnswer(prompt[0].Text);
+        var call = CreateToolCall(prompt, options);
+        if (call is not null)
+        {
+            await Task.Yield();
+            yield return new ChatResponseUpdate(ChatRole.Assistant, [call]);
+            yield break;
+        }
+
+        var answer = CreateToolAnswer(prompt) ?? CreateAnswer(prompt[0].Text);
         var words = answer.Split(' ');
 
         for (var i = 0; i < words.Length; i++)
@@ -52,6 +62,35 @@ public sealed class FakeChatClient : IChatClient
     public void Dispose()
     {
     }
+
+    private static FunctionCallContent? CreateToolCall(List<ChatMessage> prompt, ChatOptions? options)
+    {
+        var hasTool = options?.Tools?.Any(t => t.Name == OrderStatusFunction.FunctionName) == true;
+        if (!hasTool || prompt[^1].Role != ChatRole.User)
+        {
+            return null;
+        }
+
+        var match = OrderNumberPattern().Match(prompt[^1].Text);
+        if (!match.Success)
+        {
+            return null;
+        }
+
+        return new FunctionCallContent(
+            "call_" + Guid.NewGuid().ToString("N"),
+            OrderStatusFunction.FunctionName,
+            new Dictionary<string, object?> { [OrderStatusFunction.ArgumentName] = match.Groups[1].Value.TrimEnd('?', '.', '!', ',') });
+    }
+
+    private static string? CreateToolAnswer(List<ChatMessage> prompt)
+    {
+        var result = prompt[^1].Contents.OfType<FunctionResultContent>().FirstOrDefault();
+        return result is null ? null : $"Order lookup result: {result.Result}";
+    }
+
+    [GeneratedRegex(@"order\s+#?(\S+)", RegexOptions.IgnoreCase)]
+    private static partial Regex OrderNumberPattern();
 
     private static string CreateAnswer(string systemPrompt)
     {

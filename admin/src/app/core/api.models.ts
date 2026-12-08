@@ -83,3 +83,44 @@ export interface UsageSummary {
   currency: string;
   days: DailyUsage[];
 }
+
+export interface OrderStatusTool {
+  isConfigured: boolean;
+  endpoint: string | null;
+  hasApiKey: boolean;
+  isEnabled: boolean;
+  updatedAt: string | null;
+}
+
+export interface SaveOrderStatusTool {
+  endpoint: string;
+  apiKey: string | null;
+  isEnabled: boolean;
+}
+
+export interface OrderStatus {
+  orderNumber: string;
+  status: string;
+  updatedAt: string | null;
+  estimatedDelivery: string | null;
+  carrier: string | null;
+  trackingNumber: string | null;
+}
+
+export type ToolCallStatus = 'Succeeded' | 'NotFound' | 'InvalidArguments' | 'Failed' | 'TimedOut';
+
+export interface OrderLookup {
+  status: ToolCallStatus;
+  httpStatusCode: number | null;
+  order: OrderStatus | null;
+}
+
+export interface ToolCall {
+  id: string;
+  name: string;
+  arguments: string;
+  status: ToolCallStatus;
+  httpStatusCode: number | null;
+  durationMs: number;
+  createdAt: string;
+}

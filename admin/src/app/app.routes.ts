@@ -29,6 +29,11 @@ export const routes: Routes = [
         loadComponent: () => import('./site-keys/site-keys').then((m) => m.SiteKeys),
       },
       {
+        path: 'order-status',
+        title: 'Order status · SupportPilot',
+        loadComponent: () => import('./tools/order-tool').then((m) => m.OrderTool),
+      },
+      {
         path: 'conversations',
         title: 'Conversations · SupportPilot',
         loadComponent: () => import('./conversations/conversations').then((m) => m.Conversations),
