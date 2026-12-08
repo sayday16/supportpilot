@@ -6,6 +6,7 @@ using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.Search;
 using SupportPilot.Api.SiteKeys;
 using SupportPilot.Api.Tenancy;
+using SupportPilot.Api.Usage;
 using SupportPilot.Api.Users;
 using SupportPilot.Api.Widget;
 using SupportPilot.Infrastructure;
@@ -17,6 +18,7 @@ using SupportPilot.Infrastructure.Documents.Processing;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Search;
 using SupportPilot.Infrastructure.Tenancy;
+using SupportPilot.Infrastructure.Usage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -55,6 +57,11 @@ builder.Services.AddOptions<SearchOptions>()
 
 builder.Services.AddOptions<ChatSettings>()
     .Bind(builder.Configuration.GetSection(ChatSettings.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddOptions<UsageOptions>()
+    .Bind(builder.Configuration.GetSection(UsageOptions.SectionName))
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
@@ -102,5 +109,6 @@ app.MapSearchEndpoints();
 app.MapChatEndpoints();
 app.MapSiteKeyEndpoints();
 app.MapWidgetEndpoints();
+app.MapUsageEndpoints();
 
 app.Run();
