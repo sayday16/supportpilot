@@ -94,7 +94,7 @@ public sealed partial class FakeChatClient : IChatClient
 
     private static string CreateAnswer(string systemPrompt)
     {
-        var start = systemPrompt.IndexOf("<context>\n[1]", StringComparison.Ordinal);
+        var start = systemPrompt.IndexOf("<context>\n<document number=\"1\"", StringComparison.Ordinal);
         if (start < 0)
         {
             return UnknownAnswer;

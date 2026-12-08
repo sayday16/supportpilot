@@ -1,6 +1,8 @@
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OpenAI;
 using SupportPilot.Infrastructure.Chat;
@@ -10,6 +12,11 @@ namespace SupportPilot.Infrastructure.Ai;
 
 public static class AiServiceCollectionExtensions
 {
+    public const string PrimaryChatClientKey = "primary";
+    public const string FallbackChatClientKey = "fallback";
+
+    private static readonly IChatClient NoChatClient = new FakeChatClient();
+
     public static IServiceCollection AddAiServices(this IServiceCollection services)
     {
         services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(serviceProvider =>
@@ -31,11 +38,25 @@ public static class AiServiceCollectionExtensions
                 .AsIEmbeddingGenerator();
         });
 
+        services.AddKeyedSingleton(PrimaryChatClientKey, (serviceProvider, _) =>
+            CreateChatClient(serviceProvider, serviceProvider.GetRequiredService<IOptions<ChatSettings>>().Value.Model));
+
+        services.AddKeyedSingleton(FallbackChatClientKey, (serviceProvider, _) =>
+        {
+            var model = serviceProvider.GetRequiredService<IOptions<ChatSettings>>().Value.FallbackModel;
+            return string.IsNullOrWhiteSpace(model) ? NoChatClient : CreateChatClient(serviceProvider, model);
+        });
+
         services.AddSingleton<IChatClient>(serviceProvider =>
         {
             var tools = serviceProvider.GetRequiredService<IOptions<ToolOptions>>().Value;
+            var fallback = serviceProvider.GetRequiredKeyedService<IChatClient>(FallbackChatClientKey);
+            var client = new FallbackChatClient(
+                serviceProvider.GetRequiredKeyedService<IChatClient>(PrimaryChatClientKey),
+                ReferenceEquals(fallback, NoChatClient) ? null : fallback,
+                serviceProvider.GetRequiredService<ILogger<FallbackChatClient>>());
 
-            return new ChatClientBuilder(CreateChatClient(serviceProvider))
+            return new ChatClientBuilder(client)
                 .UseFunctionInvocation(configure: client =>
                 {
                     client.MaximumIterationsPerRequest = tools.MaxIterations;
@@ -48,7 +69,7 @@ public static class AiServiceCollectionExtensions
         return services;
     }
 
-    private static IChatClient CreateChatClient(IServiceProvider serviceProvider)
+    private static IChatClient CreateChatClient(IServiceProvider serviceProvider, string model)
     {
         var chat = serviceProvider.GetRequiredService<IOptions<ChatSettings>>().Value;
 
@@ -63,7 +84,7 @@ public static class AiServiceCollectionExtensions
         }
 
         return CreateClient(serviceProvider)
-            .GetChatClient(chat.Model)
+            .GetChatClient(model)
             .AsIChatClient();
     }
 
@@ -75,10 +96,19 @@ public static class AiServiceCollectionExtensions
             throw new InvalidOperationException("AiProvider:ApiKey is not configured. Set it with dotnet user-secrets.");
         }
 
-        var clientOptions = new OpenAIClientOptions();
+        var clientOptions = new OpenAIClientOptions
+        {
+            NetworkTimeout = TimeSpan.FromSeconds(provider.TimeoutSeconds),
+            RetryPolicy = new ClientRetryPolicy(provider.MaxRetries),
+        };
         if (provider.Endpoint is not null)
         {
             clientOptions.Endpoint = provider.Endpoint;
+        }
+
+        if (provider.SendThoughtSignatures)
+        {
+            clientOptions.AddPolicy(new ThoughtSignaturePolicy(), PipelinePosition.PerCall);
         }
 
         return new OpenAIClient(new ApiKeyCredential(provider.ApiKey), clientOptions);
