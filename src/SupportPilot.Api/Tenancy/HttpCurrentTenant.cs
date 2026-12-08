@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using SupportPilot.Api.Widget;
 using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Tenancy;
 
@@ -10,8 +11,19 @@ internal sealed class HttpCurrentTenant(IHttpContextAccessor httpContextAccessor
     {
         get
         {
-            var value = httpContextAccessor.HttpContext?.User.FindFirstValue(AuthClaims.TenantId);
-            return Guid.TryParse(value, out var tenantId) ? tenantId : null;
+            var httpContext = httpContextAccessor.HttpContext;
+            if (httpContext is null)
+            {
+                return null;
+            }
+
+            var value = httpContext.User.FindFirstValue(AuthClaims.TenantId);
+            if (Guid.TryParse(value, out var tenantId))
+            {
+                return tenantId;
+            }
+
+            return httpContext.Features.Get<WidgetSiteKey>()?.TenantId;
         }
     }
 }

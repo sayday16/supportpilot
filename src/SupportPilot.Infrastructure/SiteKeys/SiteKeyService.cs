@@ -84,6 +84,12 @@ public sealed class SiteKeyService(
         return siteKey;
     }
 
+    public Task<string> GetBusinessNameAsync(Guid tenantId, CancellationToken cancellationToken) =>
+        dbContext.Tenants
+            .Where(t => t.Id == tenantId)
+            .Select(t => t.Name)
+            .SingleAsync(cancellationToken);
+
     public Task<SiteKey?> FindByPublicKeyAsync(string publicKey, CancellationToken cancellationToken) =>
         dbContext.SiteKeys
             .IgnoreQueryFilters([QueryFilters.Tenant])
