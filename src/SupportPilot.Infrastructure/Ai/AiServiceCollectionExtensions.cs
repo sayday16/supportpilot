@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OpenAI;
 using SupportPilot.Infrastructure.Chat;
+using SupportPilot.Infrastructure.Tools;
 
 namespace SupportPilot.Infrastructure.Ai;
 
@@ -32,24 +33,38 @@ public static class AiServiceCollectionExtensions
 
         services.AddSingleton<IChatClient>(serviceProvider =>
         {
-            var chat = serviceProvider.GetRequiredService<IOptions<ChatSettings>>().Value;
+            var tools = serviceProvider.GetRequiredService<IOptions<ToolOptions>>().Value;
 
-            if (chat.Provider == ChatProviders.Fake)
-            {
-                return new FakeChatClient();
-            }
-
-            if (chat.Provider != ChatProviders.OpenAICompatible)
-            {
-                throw new InvalidOperationException($"Unknown chat provider '{chat.Provider}'.");
-            }
-
-            return CreateClient(serviceProvider)
-                .GetChatClient(chat.Model)
-                .AsIChatClient();
+            return new ChatClientBuilder(CreateChatClient(serviceProvider))
+                .UseFunctionInvocation(configure: client =>
+                {
+                    client.MaximumIterationsPerRequest = tools.MaxIterations;
+                    client.MaximumConsecutiveErrorsPerRequest = 1;
+                    client.AllowConcurrentInvocation = false;
+                })
+                .Build(serviceProvider);
         });
 
         return services;
+    }
+
+    private static IChatClient CreateChatClient(IServiceProvider serviceProvider)
+    {
+        var chat = serviceProvider.GetRequiredService<IOptions<ChatSettings>>().Value;
+
+        if (chat.Provider == ChatProviders.Fake)
+        {
+            return new FakeChatClient();
+        }
+
+        if (chat.Provider != ChatProviders.OpenAICompatible)
+        {
+            throw new InvalidOperationException($"Unknown chat provider '{chat.Provider}'.");
+        }
+
+        return CreateClient(serviceProvider)
+            .GetChatClient(chat.Model)
+            .AsIChatClient();
     }
 
     private static OpenAIClient CreateClient(IServiceProvider serviceProvider)
