@@ -27,6 +27,7 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Site keys with allowed origins: the public widget API checks the key and the `Origin` header on every request
 - Embeddable chat widget: one script tag, streaming answers, sources, style isolation with Shadow DOM, mobile layout
 - Admin panel: sign up and sign in, documents with live processing status, site keys and allowed origins with a ready-to-copy script tag, conversation history, usage and estimated cost, test chat with streaming
+- Tool calling: the assistant checks order status through the business's own orders API (URL and encrypted API key set in the admin panel), and every call is logged and shown in the conversation history
 - Usage summary endpoint: questions, conversations, tokens and estimated cost per day
 - Swagger UI with bearer authorization
 
@@ -109,6 +110,17 @@ Requirements: .NET 10 SDK, Node.js 22.22+, Docker.
    <script src="https://your-host/widget.js" data-site-key="pk_..." data-api-url="https://your-api"></script>
    ```
 
+7. Connect the demo orders API (available in Development with key `demo-shop-key`, orders `SP-1001` to `SP-1004`): in the admin panel open **Order status**, set the URL to `http://localhost:5271/api/demo-shop/orders` and the API key to `demo-shop-key`, press **Check** with `SP-1002`, then ask the test chat "Where is my order SP-1002?".
+
+## Tool calling
+
+- The model gets one tool, `get_order_status(orderNumber)`, only when the owner has connected and enabled it. The tool loop is `FunctionInvokingChatClient` from Microsoft.Extensions.AI with at most 3 model round trips per question and no parallel calls. Calls to any other tool name are rejected.
+- The business API contract is simple: `GET {url}/{orderNumber}` with an `X-Api-Key` header, answering JSON with `status` and optional `updatedAt`, `estimatedDelivery`, `carrier`, `trackingNumber`.
+- Limits: the order number must match `^[A-Za-z0-9][A-Za-z0-9-]{2,31}$` before any HTTP request, a 5 second timeout, a 32 KB response limit, only known fields are passed to the model, each trimmed to 100 characters.
+- SSRF protection: the URL must be https without credentials or query, and the connection is refused if the host resolves to a loopback, private, link-local or other non-public address. The check runs at connect time, so DNS tricks do not bypass it. Redirects and proxies are off. `Tools:AllowLocalEndpoints` turns this off for local development only.
+- The API key is encrypted with ASP.NET Core Data Protection (keys stored in the database) and is never returned by the API.
+- Every call is saved to `tool_calls` (arguments, status, HTTP code, duration) and written to the structured log; the admin panel shows them under the conversation.
+
 ## Admin panel design
 
 - Access token is kept only in memory; the refresh token is in `localStorage` so a page reload keeps the session. An HTTP interceptor adds the bearer token, and on a 401 it refreshes once (concurrent requests share one refresh) and retries; if the refresh fails, the owner is sent to the sign-in page.
@@ -156,7 +168,7 @@ npm test
 - [x] Stage 4. Chat with RAG and streaming
 - [x] Stage 5. Embeddable widget and site keys
 - [x] Stage 6. Angular admin panel
-- [ ] Stage 7. Tool calling
+- [x] Stage 7. Tool calling
 - [ ] Stage 8. Reliability and security
 - [ ] Stage 9. Evals
 - [ ] Stage 10. Deployment
