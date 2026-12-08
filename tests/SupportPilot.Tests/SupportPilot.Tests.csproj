@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\SupportPilot.Api\SupportPilot.Api.csproj" />
+    <ProjectReference Include="..\..\evals\SupportPilot.Evals\SupportPilot.Evals.csproj" />
   </ItemGroup>
 
 </Project>
