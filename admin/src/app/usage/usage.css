@@ -24,3 +24,15 @@
 .tiles .muted {
   font: var(--mat-sys-body-small);
 }
+
+.limit {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.limit .muted {
+  font: var(--mat-sys-body-small);
+}

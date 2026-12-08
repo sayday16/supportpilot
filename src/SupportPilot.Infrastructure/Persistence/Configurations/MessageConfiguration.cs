@@ -26,7 +26,7 @@ internal sealed class MessageConfiguration : IEntityTypeConfiguration<Message>
                     sources => sources.Aggregate(0, (hash, source) => HashCode.Combine(hash, source.GetHashCode())),
                     sources => sources.ToList()));
         builder.HasIndex(m => new { m.ConversationId, m.CreatedAt });
-        builder.HasIndex(m => m.TenantId);
+        builder.HasIndex(m => new { m.TenantId, m.CreatedAt });
         builder.HasOne<Conversation>().WithMany().HasForeignKey(m => m.ConversationId).OnDelete(DeleteBehavior.Cascade);
     }
 }

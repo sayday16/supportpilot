@@ -32,6 +32,13 @@ export class Usage {
   protected readonly days = signal(30);
   protected readonly summary = signal<UsageSummary | null>(null);
   protected readonly loading = signal(true);
+  protected readonly monthPercent = computed(() => {
+    const month = this.summary()?.month;
+    if (!month || month.limit <= 0) {
+      return 100;
+    }
+    return Math.min(100, (month.used / month.limit) * 100);
+  });
   protected readonly activeDays = computed(() =>
     (this.summary()?.days ?? [])
       .filter((day) => day.questions > 0 || day.inputTokens > 0)

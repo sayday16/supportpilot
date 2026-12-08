@@ -122,9 +122,9 @@ namespace SupportPilot.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TenantId");
-
                     b.HasIndex("ConversationId", "CreatedAt");
+
+                    b.HasIndex("TenantId", "CreatedAt");
 
                     b.ToTable("messages", (string)null);
                 });
@@ -285,6 +285,9 @@ namespace SupportPilot.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("MonthlyTokenLimit")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Name")
                         .IsRequired()

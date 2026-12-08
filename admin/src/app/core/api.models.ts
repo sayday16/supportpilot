@@ -81,7 +81,14 @@ export interface UsageSummary {
   outputTokens: number;
   estimatedCost: number;
   currency: string;
+  month: MonthlyTokenUsage;
   days: DailyUsage[];
+}
+
+export interface MonthlyTokenUsage {
+  start: string;
+  limit: number;
+  used: number;
 }
 
 export interface OrderStatusTool {

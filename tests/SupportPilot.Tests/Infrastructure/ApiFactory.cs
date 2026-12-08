@@ -45,6 +45,11 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Chat:Provider", "Fake");
         builder.UseSetting("Tools:AllowLocalEndpoints", "true");
         builder.UseSetting("DemoShop:ApiKey", DemoShopApiKey);
+        builder.UseSetting("Chat:FallbackModel", string.Empty);
+        builder.UseSetting("RateLimiting:WidgetPerSiteKeyPerMinute", "100000");
+        builder.UseSetting("RateLimiting:WidgetPerIpPerMinute", "100000");
+        builder.UseSetting("RateLimiting:ChatPerUserPerMinute", "100000");
+        builder.UseSetting("RateLimiting:AuthPerIpPerMinute", "100000");
         builder.ConfigureTestServices(services => services
             .AddHttpClient(OrderStatusClient.HttpClientName)
             .ConfigurePrimaryHttpMessageHandler(serviceProvider =>

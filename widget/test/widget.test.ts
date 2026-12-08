@@ -95,4 +95,12 @@ describe("ChatWidget", () => {
     expect(query(".message.error").textContent).toBe("This chat is not available on this website.");
     expect((query(".send") as HTMLButtonElement).disabled).toBe(false);
   });
+
+  it("shows the server message when a limit is reached", async () => {
+    const { widget, query } = mount(new FakeApi(new WidgetApiError(429, "Too many requests. Please wait a minute and try again.")));
+
+    await widget.ask("Hello");
+
+    expect(query(".message.error").textContent).toBe("Too many requests. Please wait a minute and try again.");
+  });
 });

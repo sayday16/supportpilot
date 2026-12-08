@@ -1,9 +1,14 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Serilog;
+using Serilog.Formatting.Compact;
+using Serilog.Formatting.Display;
 using SupportPilot.Api.Auth;
 using SupportPilot.Api.Chat;
 using SupportPilot.Api.DemoShop;
 using SupportPilot.Api.Documents;
+using SupportPilot.Api.Logging;
 using SupportPilot.Api.OpenApi;
+using SupportPilot.Api.RateLimiting;
 using SupportPilot.Api.Search;
 using SupportPilot.Api.SiteKeys;
 using SupportPilot.Api.Tenancy;
@@ -17,6 +22,7 @@ using SupportPilot.Infrastructure.Auth;
 using SupportPilot.Infrastructure.Chat;
 using SupportPilot.Infrastructure.Documents.Chunking;
 using SupportPilot.Infrastructure.Documents.Processing;
+using SupportPilot.Infrastructure.Limits;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Search;
 using SupportPilot.Infrastructure.Tenancy;
@@ -24,6 +30,15 @@ using SupportPilot.Infrastructure.Tools;
 using SupportPilot.Infrastructure.Usage;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSerilog((services, configuration) => configuration
+    .ReadFrom.Configuration(builder.Configuration)
+    .ReadFrom.Services(services)
+    .Enrich.FromLogContext()
+    .Enrich.With<SensitiveDataEnricher>()
+    .WriteTo.Console(builder.Environment.IsDevelopment()
+        ? new MessageTemplateTextFormatter("[{Timestamp:HH:mm:ss} {Level:u3}] {CorrelationId} {SourceContext}: {Message:lj}{NewLine}{Exception}")
+        : new RenderedCompactJsonFormatter()));
 
 var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("Connection string 'Default' is not configured.");
@@ -51,7 +66,10 @@ builder.Services.AddOptions<EmbeddingOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
-builder.Services.Configure<AiProviderOptions>(builder.Configuration.GetSection(AiProviderOptions.SectionName));
+builder.Services.AddOptions<AiProviderOptions>()
+    .Bind(builder.Configuration.GetSection(AiProviderOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 builder.Services.AddOptions<SearchOptions>()
     .Bind(builder.Configuration.GetSection(SearchOptions.SectionName))
@@ -73,6 +91,17 @@ builder.Services.AddOptions<ToolOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
+builder.Services.AddOptions<TokenLimitOptions>()
+    .Bind(builder.Configuration.GetSection(TokenLimitOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddOptions<RateLimitingOptions>()
+    .Bind(builder.Configuration.GetSection(RateLimitingOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddSupportPilotRateLimiting();
 builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
 builder.Services.AddAuthorization();
@@ -88,11 +117,16 @@ builder.Services.AddOpenApi(options =>
     options.AddOperationTransformer<BearerSecuritySchemeTransformer>();
 });
 builder.Services.AddValidation();
-builder.Services.AddProblemDetails();
+builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
+    context.ProblemDetails.Extensions["correlationId"] = context.HttpContext.TraceIdentifier);
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<SupportPilotDbContext>();
 
 var app = builder.Build();
+
+app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseSerilogRequestLogging(options => options.EnrichDiagnosticContext = RequestLogEnricher.Enrich);
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
@@ -107,6 +141,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseCors();
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 app.MapHealthChecks("/health");

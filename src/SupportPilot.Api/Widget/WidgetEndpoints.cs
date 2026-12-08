@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.Features;
 using SupportPilot.Api.Chat;
+using SupportPilot.Api.RateLimiting;
 using SupportPilot.Infrastructure.Chat;
 using SupportPilot.Infrastructure.SiteKeys;
 
@@ -15,9 +16,11 @@ public static class WidgetEndpoints
             .WithTags("Widget")
             .AllowAnonymous()
             .RequireCors(CorsPolicy)
+            .RequireWidgetRateLimit()
             .AddEndpointFilter<SiteKeyFilter>()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .ProducesProblem(StatusCodes.Status403Forbidden);
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
         group.MapGet("/config", GetConfigAsync)
             .Produces<WidgetConfigResponse>();
@@ -25,7 +28,8 @@ public static class WidgetEndpoints
         group.MapPost("/chat", ChatAsync)
             .Produces(StatusCodes.Status200OK, contentType: "text/event-stream")
             .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
         return app;
     }
@@ -49,12 +53,7 @@ public static class WidgetEndpoints
         var siteKey = httpContext.Features.GetRequiredFeature<WidgetSiteKey>();
         var visitor = new ChatVisitor(siteKey.SiteKeyId, request.VisitorId);
 
-        var turn = await chatService.StartAsync(request.ConversationId, request.Message, visitor, cancellationToken);
-        if (turn is null)
-        {
-            return Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Conversation not found.");
-        }
-
-        return TypedResults.ServerSentEvents(ChatEndpoints.ToSse(chatService.StreamAsync(turn, cancellationToken), cancellationToken));
+        var start = await chatService.StartAsync(request.ConversationId, request.Message, visitor, cancellationToken);
+        return ChatEndpoints.ToResult(start, chatService, cancellationToken);
     }
 }

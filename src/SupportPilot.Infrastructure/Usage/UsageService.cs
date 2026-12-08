@@ -1,11 +1,18 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using SupportPilot.Domain.Conversations;
+using SupportPilot.Infrastructure.Limits;
 using SupportPilot.Infrastructure.Persistence;
+using SupportPilot.Infrastructure.Tenancy;
 
 namespace SupportPilot.Infrastructure.Usage;
 
-public sealed class UsageService(SupportPilotDbContext dbContext, IOptions<UsageOptions> options, TimeProvider timeProvider)
+public sealed class UsageService(
+    SupportPilotDbContext dbContext,
+    ICurrentTenant currentTenant,
+    TokenBudgetService tokenBudget,
+    IOptions<UsageOptions> options,
+    TimeProvider timeProvider)
 {
     public const int MaxDays = 90;
 
@@ -41,6 +48,8 @@ public sealed class UsageService(SupportPilotDbContext dbContext, IOptions<Usage
             })
             .ToList();
 
+        var tenantId = currentTenant.TenantId ?? throw new InvalidOperationException("Current tenant is not set.");
+        var budget = await tokenBudget.GetAsync(tenantId, cancellationToken);
         var inputTokens = dailyUsage.Sum(d => d.InputTokens);
         var outputTokens = dailyUsage.Sum(d => d.OutputTokens);
 
@@ -53,6 +62,7 @@ public sealed class UsageService(SupportPilotDbContext dbContext, IOptions<Usage
             outputTokens,
             EstimateCost(inputTokens, outputTokens),
             options.Value.Currency,
+            new MonthlyTokenUsage(budget.MonthStart, budget.Limit, budget.Used),
             dailyUsage);
     }
 

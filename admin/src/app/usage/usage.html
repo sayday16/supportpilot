@@ -21,6 +21,18 @@
     {{ usage.from | date: 'mediumDate' }} to {{ usage.to | date: 'mediumDate' }}, UTC
   </p>
 
+  <mat-card appearance="outlined" class="limit">
+    <span class="tile-label">Monthly token limit</span>
+    <span class="tile-value"
+      >{{ usage.month.used | number }} of {{ usage.month.limit | number }}</span
+    >
+    <mat-progress-bar mode="determinate" [value]="monthPercent()" />
+    <span class="muted"
+      >Since {{ usage.month.start | date: 'mediumDate' }}. When the limit is reached, the chat
+      answers with a limit message until next month.</span
+    >
+  </mat-card>
+
   <div class="tiles">
     <mat-card appearance="outlined">
       <span class="tile-label">Questions</span>
