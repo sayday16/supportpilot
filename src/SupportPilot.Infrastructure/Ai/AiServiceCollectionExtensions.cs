@@ -1,3 +1,4 @@
+using System.ClientModel;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -18,22 +19,33 @@ public static class AiServiceCollectionExtensions
                 return new FakeEmbeddingGenerator(embedding.Dimensions);
             }
 
-            if (embedding.Provider != EmbeddingProviders.OpenAI)
+            if (embedding.Provider != EmbeddingProviders.OpenAICompatible)
             {
                 throw new InvalidOperationException($"Unknown embedding provider '{embedding.Provider}'.");
             }
 
-            var apiKey = serviceProvider.GetRequiredService<IOptions<OpenAIOptions>>().Value.ApiKey;
-            if (string.IsNullOrWhiteSpace(apiKey))
-            {
-                throw new InvalidOperationException("OpenAI:ApiKey is not configured. Set it with dotnet user-secrets.");
-            }
-
-            return new OpenAIClient(apiKey)
+            return CreateClient(serviceProvider)
                 .GetEmbeddingClient(embedding.Model)
-                .AsIEmbeddingGenerator(embedding.Dimensions);
+                .AsIEmbeddingGenerator();
         });
 
         return services;
+    }
+
+    private static OpenAIClient CreateClient(IServiceProvider serviceProvider)
+    {
+        var provider = serviceProvider.GetRequiredService<IOptions<AiProviderOptions>>().Value;
+        if (string.IsNullOrWhiteSpace(provider.ApiKey))
+        {
+            throw new InvalidOperationException("AiProvider:ApiKey is not configured. Set it with dotnet user-secrets.");
+        }
+
+        var clientOptions = new OpenAIClientOptions();
+        if (provider.Endpoint is not null)
+        {
+            clientOptions.Endpoint = provider.Endpoint;
+        }
+
+        return new OpenAIClient(new ApiKeyCredential(provider.ApiKey), clientOptions);
     }
 }

@@ -42,7 +42,7 @@ builder.Services.AddOptions<EmbeddingOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
-builder.Services.Configure<OpenAIOptions>(builder.Configuration.GetSection(OpenAIOptions.SectionName));
+builder.Services.Configure<AiProviderOptions>(builder.Configuration.GetSection(AiProviderOptions.SectionName));
 
 builder.Services.AddOptions<SearchOptions>()
     .Bind(builder.Configuration.GetSection(SearchOptions.SectionName))

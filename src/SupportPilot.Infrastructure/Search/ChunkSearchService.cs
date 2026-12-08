@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Pgvector;
 using Pgvector.EntityFrameworkCore;
 using SupportPilot.Domain.Documents;
+using SupportPilot.Infrastructure.Ai;
 using SupportPilot.Infrastructure.Persistence;
 using SupportPilot.Infrastructure.Tenancy;
 
@@ -29,7 +30,8 @@ public sealed class ChunkSearchService(
 
         var limit = Math.Clamp(topK ?? options.Value.TopK, 1, 50);
         var maxDistance = 1 - options.Value.MinScore;
-        var queryVector = new Vector(await embeddingGenerator.GenerateVectorAsync(query, cancellationToken: cancellationToken));
+        var embedding = await embeddingGenerator.GenerateVectorAsync(query, cancellationToken: cancellationToken);
+        var queryVector = new Vector(EmbeddingVectors.Fit(embedding, DocumentChunkColumns.EmbeddingDimensions));
 
         return await dbContext.DocumentChunks
             .Where(c => EF.Property<Vector?>(c, DocumentChunkColumns.Embedding) != null)

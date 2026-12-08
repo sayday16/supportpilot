@@ -7,10 +7,10 @@ public sealed class EmbeddingOptions
     public const string SectionName = "Embeddings";
 
     [Required]
-    public string Provider { get; init; } = EmbeddingProviders.OpenAI;
+    public string Provider { get; init; } = EmbeddingProviders.OpenAICompatible;
 
     [Required]
-    public string Model { get; init; } = "text-embedding-3-small";
+    public string Model { get; init; } = "gemini-embedding-001";
 
     [Range(64, 4096)]
     public int Dimensions { get; init; } = 1536;

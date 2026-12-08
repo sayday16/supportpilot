@@ -96,13 +96,7 @@ public sealed partial class DocumentProcessor(
             var generated = await embeddingGenerator.GenerateAsync(batch, cancellationToken: cancellationToken);
             foreach (var embedding in generated)
             {
-                if (embedding.Vector.Length != DocumentChunkColumns.EmbeddingDimensions)
-                {
-                    throw new InvalidOperationException(
-                        $"Embedding has {embedding.Vector.Length} dimensions, expected {DocumentChunkColumns.EmbeddingDimensions}.");
-                }
-
-                vectors.Add(new Vector(embedding.Vector));
+                vectors.Add(new Vector(EmbeddingVectors.Fit(embedding.Vector, DocumentChunkColumns.EmbeddingDimensions)));
             }
         }
 
