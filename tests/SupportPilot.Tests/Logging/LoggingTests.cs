@@ -62,6 +62,22 @@ public sealed class LoggingTests(ApiFactory factory)
         Assert.DoesNotContain(logs, line => line.Contains("де замовлення", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public async Task Logs_route_template_instead_of_order_number()
+    {
+        var sink = new CollectingSink();
+        using var app = WithSink(sink);
+        var client = app.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Api-Key", "wrong-key");
+
+        await client.GetAsync(new Uri("/api/demo-shop/orders/SP-1002", UriKind.Relative));
+
+        var requestLog = await sink.WaitForAsync(e => e.Properties.TryGetValue("RequestPath", out var path) && path.ToString().Contains("demo-shop", StringComparison.Ordinal) && e.Properties.ContainsKey("StatusCode"));
+        Assert.Equal("\"/api/demo-shop/orders/{orderNumber}\"", requestLog.Properties["RequestPath"].ToString());
+        var logs = sink.Events.Select(e => e.RenderMessage(System.Globalization.CultureInfo.InvariantCulture) + " " + string.Join(' ', e.Properties.Values));
+        Assert.DoesNotContain(logs, line => line.Contains("SP-1002", StringComparison.Ordinal));
+    }
+
     private WebApplicationFactory<Program> WithSink(CollectingSink sink) =>
         factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services => services.AddSingleton<ILogEventSink>(sink)));
 
