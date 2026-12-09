@@ -43,6 +43,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("DocumentProcessing:RetryDelaySeconds", "0");
         builder.UseSetting("Embeddings:Provider", "Fake");
         builder.UseSetting("Chat:Provider", "Fake");
+        builder.UseSetting("Search:MinScore", "0.3");
         builder.UseSetting("Tools:AllowLocalEndpoints", "true");
         builder.UseSetting("DemoShop:ApiKey", DemoShopApiKey);
         builder.UseSetting("Chat:FallbackModel", string.Empty);
