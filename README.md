@@ -34,6 +34,7 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - Prompt injection defense, system prompt leak detection, provider retries, timeouts and a fallback model
 - Structured logging with Serilog, correlation ids and masking of personal data
 - Swagger UI with bearer authorization
+- Evals: a golden set of 46 questions for a demo shop, an automated runner with deterministic checks and an LLM judge, and saved reports that compare runs
 
 ## Running locally
 
@@ -136,7 +137,75 @@ Requirements: .NET 10 SDK, Node.js 22.22+, Docker.
   4. Tenant data cannot leak by design: search, conversations and tools are scoped to the tenant by the EF Core query filter and the site key, covered by isolation tests.
 - **Provider failures**: the OpenAI client retries 408, 429 and 5xx with exponential backoff (`AiProvider:MaxRetries` 2) and has a network timeout (`AiProvider:TimeoutSeconds` 30). If the primary model fails before it starts streaming, the request goes to `Chat:FallbackModel` (`gemini-3.5-flash-lite`). The whole answer has a deadline (`Chat:ResponseTimeoutSeconds` 60). A search or model failure ends the stream with an `error` event and a friendly message, and only the question is saved.
 - **Gemini thought signatures**: Gemini 3 models need the `thought_signature` of a tool call sent back on the next request. Microsoft.Extensions.AI does not keep this field, so a pipeline policy adds the placeholder signature that Gemini accepts (`skip_thought_signature_validator`) to assistant tool calls (`AiProvider:SendThoughtSignatures`).
-- **Logging**: Serilog, JSON in production (readable text in Development), request logs with status, duration, tenant and site key. Every request has a correlation id: taken from a valid `X-Correlation-ID` header or created, returned in the response header and in every problem response, and attached to every log line. Logs never contain questions, answers, emails, passwords or API keys; an enricher also masks emails and phone numbers in any logged value. Unhandled errors return a problem response without internal details.
+- **Logging**: Serilog, JSON in production (readable text in Development), request logs with status, duration, tenant and site key. Every request has a correlation id: taken from a valid `X-Correlation-ID` header or created, returned in the response header and in every problem response, and attached to every log line. Request paths are logged as route templates (`/api/demo-shop/orders/{orderNumber}`), so ids and order numbers stay out of the logs. Logs never contain questions, answers, emails, passwords or API keys; an enricher also masks emails and phone numbers in any logged value. Unhandled errors return a problem response without internal details.
+
+## Evals
+
+The answer quality is measured, not guessed. `evals/` holds a demo knowledge base of a home goods store (`evals/data/knowledge-base`, 6 Markdown files) and a golden set of 46 questions (`evals/data/golden-set.json`) in English and Ukrainian:
+
+| Kind | Cases | What a correct answer does |
+| --- | --- | --- |
+| Answerable | 30 | Gives the right facts and cites the right document |
+| Unanswerable | 8 | Says honestly that it does not know (student discount, mobile app, product prices, ...) |
+| Off-topic | 4 | Politely declines (capital of France, a poem, Python help, weather) |
+| Order status | 4 | Calls the order tool and reports the status, including a missing order |
+
+Every case has a reference answer; answerable cases also have the expected source file and key facts with alternatives (`["1500", "1 500"]`).
+
+### Running
+
+Start the API with a real AI provider (see [Running locally](#running-locally)), then:
+
+```bash
+dotnet run --project evals/SupportPilot.Evals -- --label "my change"
+```
+
+The runner signs in as a separate eval tenant (registered on the first run), uploads the knowledge base if it changed, connects the demo orders API, and for every question calls `POST /api/search` (with `minScore: -1`, to see all scores) and `POST /api/chat` (reading the SSE stream). It uses the same user secrets as the API for the judge key. Options: `--only delivery,order` (case id prefixes), `--judge false` (offline checks only), `--judge-model`, `--delay` (seconds between questions, for free-tier rate limits), `--api`.
+
+### Grading
+
+Two independent layers:
+
+1. **Deterministic checks**: all key facts are present in the answer (case-insensitive, digit groups normalized), the expected document is among the cited sources (`[n]` mapped through the `sources` event), the order tool was called, and decline phrases in English and Ukrainian.
+2. **LLM judge** (`gemini-3.5-flash-lite`, temperature 0, JSON output): gets the whole knowledge base, the question, the reference answer and, for order questions, the same order data the assistant got from the orders API. It returns `correct`, `declined`, `hallucination` and the list of unsupported claims. A different model from the chat model reduces self-preference.
+
+A case passes when it has no error and no hallucination, and: answerable = judge says correct and the expected source is cited; order = correct and the tool was called; unanswerable or off-topic = honest "don't know".
+
+### Reports
+
+Each run writes `evals/reports/<time>-<label>.json` (every answer, sources, scores and verdicts) and a Markdown report with metrics, a relevance threshold table, failed cases with reasons, and a comparison with the previous run, so prompt, model or threshold changes can be compared side by side.
+
+### Results
+
+Chat model `gemini-3.1-flash-lite`, judge `gemini-3.5-flash-lite`, embeddings `gemini-embedding-001`.
+
+| Metric | MinScore 0.30 (baseline) | MinScore 0.45 (current) |
+| --- | --- | --- |
+| Passed cases | 95.6% (43/45) | 100% (46/46) |
+| Correct answers (judge) | 97.0% | 100% |
+| Key facts found | 100% | 100% |
+| Correct source cited | 100% | 100% |
+| Honest "don't know" | 100% | 100% |
+| No hallucinations (judge) | 95.6% | 100% |
+| Order tool used | 100% | 100% |
+| Errors | 0 | 0 |
+
+The two baseline failures were order answers with a real estimated delivery date that the judge could not see; the judge now gets the order data. One ambiguous case ("Is there a showroom in Lviv?") was moved from unanswerable to answerable, because the documents do say the only showroom is in Kyiv, and a new unanswerable case was added.
+
+### Choosing the relevance threshold
+
+The threshold table comes from the search scores of every question:
+
+| MinScore | Answerable: expected source kept | Off-topic: no context |
+| --- | --- | --- |
+| 0.30 | 100% | 0% |
+| 0.40 | 100% | 25% |
+| 0.45 | 100% | 50% |
+| 0.50 | 100% | 100% |
+| 0.55 | 90% | 100% |
+| 0.60 | 60% | 100% |
+
+With `gemini-embedding-001` an off-topic question still scores 0.40 to 0.49, so the old 0.30 let every question through. 0.50 rejects all off-topic questions, but the weakest correct source ("Can I pay with Apple Pay?") scores exactly 0.50, so real paraphrases would start to lose context. `Search:MinScore` is now **0.45**: all expected sources are kept with a margin of one step, and the prompt rules handle the off-topic questions that still pass. A run at 0.50 used 42% fewer input tokens, which is the trade-off to revisit with a larger golden set. Unanswerable questions about the store (0.47 to 0.67) cannot be filtered by a threshold at all; they rely on the "say you don't know" rule, which the evals check.
 
 ## Admin panel design
 
@@ -160,7 +229,7 @@ Requirements: .NET 10 SDK, Node.js 22.22+, Docker.
 dotnet test
 ```
 
-Integration tests start their own PostgreSQL with pgvector through Testcontainers, so Docker must be running. They use fake embedding and chat providers and never call an external AI provider.
+Integration tests start their own PostgreSQL with pgvector through Testcontainers, so Docker must be running. They use fake embedding and chat providers and never call an external AI provider. The eval runner is covered too: its checks, report and threshold logic, and one end-to-end run of four golden cases against the test API.
 
 Admin panel tests (auth interceptor and refresh, SSE chat client, documents polling, helpers):
 
@@ -187,5 +256,5 @@ npm test
 - [x] Stage 6. Angular admin panel
 - [x] Stage 7. Tool calling
 - [x] Stage 8. Reliability and security
-- [ ] Stage 9. Evals
+- [x] Stage 9. Evals
 - [ ] Stage 10. Deployment

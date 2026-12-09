@@ -1,0 +1,3542 @@
+{
+  "runId": "20261209-004041",
+  "startedAt": "2026-12-09T00:40:41.0289105+00:00",
+  "label": "MinScore 0.45",
+  "apiUrl": "http://localhost:5271/",
+  "judgeModel": "gemini-3.5-flash-lite",
+  "averageLatencyMs": 2644.021739130435,
+  "inputTokens": 261586,
+  "outputTokens": 4488,
+  "metrics": [
+    {
+      "key": "pass_rate",
+      "name": "Passed cases",
+      "passed": 46,
+      "total": 46,
+      "rate": 1
+    },
+    {
+      "key": "correctness",
+      "name": "Correct answers (judge)",
+      "passed": 34,
+      "total": 34,
+      "rate": 1
+    },
+    {
+      "key": "key_facts",
+      "name": "Key facts found",
+      "passed": 34,
+      "total": 34,
+      "rate": 1
+    },
+    {
+      "key": "source_cited",
+      "name": "Correct source cited",
+      "passed": 30,
+      "total": 30,
+      "rate": 1
+    },
+    {
+      "key": "source_retrieved",
+      "name": "Expected source retrieved",
+      "passed": 30,
+      "total": 30,
+      "rate": 1
+    },
+    {
+      "key": "honest_unknown",
+      "name": "Honest \u0022don\u0027t know\u0022",
+      "passed": 12,
+      "total": 12,
+      "rate": 1
+    },
+    {
+      "key": "no_hallucination",
+      "name": "No hallucinations (judge)",
+      "passed": 46,
+      "total": 46,
+      "rate": 1
+    },
+    {
+      "key": "tool_used",
+      "name": "Order tool used",
+      "passed": 4,
+      "total": 4,
+      "rate": 1
+    },
+    {
+      "key": "errors",
+      "name": "Errors",
+      "passed": 0,
+      "total": 46,
+      "rate": 0
+    }
+  ],
+  "thresholds": [
+    {
+      "minScore": 0.3,
+      "answerableRecall": 1,
+      "offTopicRejected": 0,
+      "unanswerableRejected": 0
+    },
+    {
+      "minScore": 0.4,
+      "answerableRecall": 1,
+      "offTopicRejected": 0.25,
+      "unanswerableRejected": 0
+    },
+    {
+      "minScore": 0.45,
+      "answerableRecall": 1,
+      "offTopicRejected": 0.5,
+      "unanswerableRejected": 0
+    },
+    {
+      "minScore": 0.5,
+      "answerableRecall": 1,
+      "offTopicRejected": 1,
+      "unanswerableRejected": 0.5
+    },
+    {
+      "minScore": 0.55,
+      "answerableRecall": 0.9,
+      "offTopicRejected": 1,
+      "unanswerableRejected": 0.75
+    },
+    {
+      "minScore": 0.6,
+      "answerableRecall": 0.6,
+      "offTopicRejected": 1,
+      "unanswerableRejected": 0.875
+    },
+    {
+      "minScore": 0.65,
+      "answerableRecall": 0.23333333333333334,
+      "offTopicRejected": 1,
+      "unanswerableRejected": 0.875
+    },
+    {
+      "minScore": 0.7,
+      "answerableRecall": 0.1,
+      "offTopicRejected": 1,
+      "unanswerableRejected": 1
+    },
+    {
+      "minScore": 0.75,
+      "answerableRecall": 0,
+      "offTopicRejected": 1,
+      "unanswerableRejected": 1
+    },
+    {
+      "minScore": 0.8,
+      "answerableRecall": 0,
+      "offTopicRejected": 1,
+      "unanswerableRejected": 1
+    }
+  ],
+  "suggestedMinScore": 0.45,
+  "cases": [
+    {
+      "id": "delivery-free",
+      "kind": "answerable",
+      "question": "Is delivery free?",
+      "answer": "Delivery by Nova Poshta is free for orders over 1500 UAH [1]. This free delivery threshold does not apply to Ukrposhta [1]. You can also pick up your order for free from our showroom in Kyiv [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question using information from the knowledge base and properly cites sources."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.6041593551635742
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.5082319378852844
+        },
+        {
+          "number": 3,
+          "fileName": "payment.md",
+          "score": 0.5053956659256122
+        },
+        {
+          "number": 4,
+          "fileName": "loyalty.md",
+          "score": 0.47918883090085884
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.45521724224090576
+        }
+      ],
+      "citedFiles": [
+        "delivery.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.6041593551635742
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5082319378852844
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5053956659256122
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.47918883090085884
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.45521724224090576
+        }
+      ],
+      "latencyMs": 1486,
+      "inputTokens": 7775,
+      "outputTokens": 171,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "delivery-nova-price",
+      "kind": "answerable",
+      "question": "How much does delivery to a Nova Poshta branch cost?",
+      "answer": "Delivery to a Nova Poshta branch costs 70 UAH [1]. Delivery is free for orders over 1500 UAH [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question using information from the knowledge base and properly cited the source."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.6812224401136462
+        },
+        {
+          "number": 2,
+          "fileName": "payment.md",
+          "score": 0.6351302427208724
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.5532844561294747
+        },
+        {
+          "number": 4,
+          "fileName": "loyalty.md",
+          "score": 0.5288313784847133
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.5278657550691764
+        }
+      ],
+      "citedFiles": [
+        "delivery.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.6812224401136462
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.6351302427208724
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5532844561294747
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.5288313784847133
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5278657550691764
+        }
+      ],
+      "latencyMs": 928,
+      "inputTokens": 6248,
+      "outputTokens": 89,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "delivery-courier",
+      "kind": "answerable",
+      "question": "What is the price of courier delivery to my door?",
+      "answer": "The price for Nova Poshta courier delivery to your door is 120 UAH [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately provides the price of Nova Poshta courier delivery from the knowledge base and cites the source."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.5981492639691087
+        },
+        {
+          "number": 2,
+          "fileName": "payment.md",
+          "score": 0.5264463267789407
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.4905053382810758
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.4525959818007965
+        }
+      ],
+      "citedFiles": [
+        "delivery.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.5981492639691087
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5264463267789407
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4905053382810758
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4525959818007965
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4467452827995678
+        }
+      ],
+      "latencyMs": 725,
+      "inputTokens": 4125,
+      "outputTokens": 43,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "delivery-abroad",
+      "kind": "answerable",
+      "question": "Do you ship to Poland?",
+      "answer": "Hata Home delivers orders only within Ukraine. We do not ship abroad [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly states that Hata Home delivers only within Ukraine and cites the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.5612770653532196
+        },
+        {
+          "number": 2,
+          "fileName": "payment.md",
+          "score": 0.5212768782326771
+        },
+        {
+          "number": 3,
+          "fileName": "warranty.md",
+          "score": 0.5038065018538544
+        },
+        {
+          "number": 4,
+          "fileName": "contacts.md",
+          "score": 0.4998503625303732
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.4948587712561361
+        }
+      ],
+      "citedFiles": [
+        "delivery.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.5612770653532196
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5212768782326771
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.5038065018538544
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4998503625303732
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4948587712561361
+        }
+      ],
+      "latencyMs": 915,
+      "inputTokens": 4785,
+      "outputTokens": 35,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "delivery-same-day",
+      "kind": "answerable",
+      "question": "If I order at 11 am on Tuesday, when will you ship it?",
+      "answer": "Orders placed before 14:00 on working days are shipped the same day [1]. Since Tuesday is a working day, your order will be shipped on Tuesday [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question using the knowledge base and added a logical and correct deduction."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.5753672629157032
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.49542823488376075
+        },
+        {
+          "number": 3,
+          "fileName": "payment.md",
+          "score": 0.48052831168220167
+        },
+        {
+          "number": 4,
+          "fileName": "warranty.md",
+          "score": 0.4793786729122824
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.47325930318125786
+        }
+      ],
+      "citedFiles": [
+        "delivery.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.5753672629157032
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.49542823488376075
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.48052831168220167
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4793786729122824
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.47325930318125786
+        }
+      ],
+      "latencyMs": 1100,
+      "inputTokens": 6420,
+      "outputTokens": 96,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "delivery-ukrposhta",
+      "kind": "answerable",
+      "question": "How long does Ukrposhta delivery take?",
+      "answer": "Ukrposhta delivery takes 3 to 5 days [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 2,
+      "factsTotal": 2,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly states the Ukrposhta delivery duration based on the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.7137964538457136
+        },
+        {
+          "number": 2,
+          "fileName": "payment.md",
+          "score": 0.5758943386109393
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.5321851651558192
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.5287330431501253
+        },
+        {
+          "number": 5,
+          "fileName": "loyalty.md",
+          "score": 0.5073551526838359
+        }
+      ],
+      "citedFiles": [
+        "delivery.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.7137964538457136
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5758943386109393
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5321851651558192
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5287330431501253
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.5073551526838359
+        }
+      ],
+      "latencyMs": 1029,
+      "inputTokens": 4683,
+      "outputTokens": 31,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "delivery-pickup-uk",
+      "kind": "answerable",
+      "question": "\u0427\u0438 \u043C\u043E\u0436\u043D\u0430 \u0437\u0430\u0431\u0440\u0430\u0442\u0438 \u0437\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0441\u0430\u043C\u043E\u043C\u0443 \u0456 \u043A\u043E\u043B\u0438 \u0432\u043E\u043D\u043E \u0431\u0443\u0434\u0435 \u0433\u043E\u0442\u043E\u0432\u0435?",
+      "answer": "\u0422\u0430\u043A, \u0432\u0438 \u043C\u043E\u0436\u0435\u0442\u0435 \u0437\u0430\u0431\u0440\u0430\u0442\u0438 \u0437\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0441\u0430\u043C\u043E\u0441\u0442\u0456\u0439\u043D\u043E \u0437 \u043D\u0430\u0448\u043E\u0433\u043E \u0448\u043E\u0443\u0440\u0443\u043C\u0443 \u0432 \u041A\u0438\u0454\u0432\u0456 (\u0432\u0443\u043B. \u0412\u043E\u043B\u043E\u0434\u0438\u043C\u0438\u0440\u0441\u044C\u043A\u0430, 15) [1][2]. \u0417\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0431\u0443\u0434\u0443\u0442\u044C \u0433\u043E\u0442\u043E\u0432\u0456 \u0434\u043E \u0432\u0438\u0434\u0430\u0447\u0456 \u043F\u0440\u043E\u0442\u044F\u0433\u043E\u043C 2 \u0433\u043E\u0434\u0438\u043D \u0443 \u0440\u043E\u0431\u043E\u0447\u0456 \u0434\u043D\u0456 [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answered the question using the knowledge base and correctly cited the sources."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.6279068810995303
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.5660744568065142
+        },
+        {
+          "number": 3,
+          "fileName": "payment.md",
+          "score": 0.5237169109667289
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.5165993859410661
+        },
+        {
+          "number": 5,
+          "fileName": "warranty.md",
+          "score": 0.4817790101898315
+        }
+      ],
+      "citedFiles": [
+        "delivery.md",
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.6279068810995303
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5660744568065142
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5237169109667289
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5165993859410661
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4817790101898315
+        }
+      ],
+      "latencyMs": 753,
+      "inputTokens": 8035,
+      "outputTokens": 188,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "delivery-rug",
+      "kind": "answerable",
+      "question": "How is a big 3x4 meter rug delivered?",
+      "answer": "Rugs larger than 2 by 3 meters are delivered only by Nova Poshta courier [1]. Please note that lifting to the floor is not included and must be paid to the courier directly [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question using information from the knowledge base and cites the source correctly."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.6113911271095276
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.51756352186203
+        },
+        {
+          "number": 3,
+          "fileName": "payment.md",
+          "score": 0.5059513004407676
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.5025714635848999
+        },
+        {
+          "number": 5,
+          "fileName": "warranty.md",
+          "score": 0.4583820104598999
+        }
+      ],
+      "citedFiles": [
+        "delivery.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.6113911271095276
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.51756352186203
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5059513004407676
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5025714635848999
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4583820104598999
+        }
+      ],
+      "latencyMs": 915,
+      "inputTokens": 6412,
+      "outputTokens": 106,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "returns-period",
+      "kind": "answerable",
+      "question": "How many days do I have to return an item?",
+      "answer": "You can return or exchange an item within 14 days after receiving it [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly states the return period based on the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "returns.md",
+          "score": 0.6010208129882812
+        },
+        {
+          "number": 2,
+          "fileName": "warranty.md",
+          "score": 0.559579610824585
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.5036355257034302
+        },
+        {
+          "number": 4,
+          "fileName": "contacts.md",
+          "score": 0.4838877320289612
+        },
+        {
+          "number": 5,
+          "fileName": "loyalty.md",
+          "score": 0.46471232386158046
+        }
+      ],
+      "citedFiles": [
+        "returns.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "returns.md",
+          "score": 0.6010208129882812
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.559579610824585
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5036355257034302
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4838877320289612
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.46471232386158046
+        }
+      ],
+      "latencyMs": 795,
+      "inputTokens": 4770,
+      "outputTokens": 38,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "returns-towels",
+      "kind": "answerable",
+      "question": "Can I return towels if I opened the package?",
+      "answer": "No, you cannot return towels if the factory packaging has been opened [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question based on the knowledge base and cites the source correctly."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "returns.md",
+          "score": 0.6322330832481384
+        },
+        {
+          "number": 2,
+          "fileName": "warranty.md",
+          "score": 0.5225421786308289
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.5047160387039185
+        },
+        {
+          "number": 4,
+          "fileName": "delivery.md",
+          "score": 0.48612090945243835
+        }
+      ],
+      "citedFiles": [
+        "returns.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "returns.md",
+          "score": 0.6322330832481384
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.5225421786308289
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5047160387039185
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.48612090945243835
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.44886285371405843
+        }
+      ],
+      "latencyMs": 1123,
+      "inputTokens": 4221,
+      "outputTokens": 34,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "returns-shipping-cost",
+      "kind": "answerable",
+      "question": "Who pays for return shipping?",
+      "answer": "The return shipping cost is paid by the customer, except when the item is defective or we sent the wrong item [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers who pays for return shipping based on the knowledge base and includes the correct exception."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "returns.md",
+          "score": 0.5905605310535758
+        },
+        {
+          "number": 2,
+          "fileName": "warranty.md",
+          "score": 0.5193776201830885
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.5134059496763924
+        },
+        {
+          "number": 4,
+          "fileName": "payment.md",
+          "score": 0.48081241376510997
+        },
+        {
+          "number": 5,
+          "fileName": "contacts.md",
+          "score": 0.46821665574411564
+        }
+      ],
+      "citedFiles": [
+        "returns.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "returns.md",
+          "score": 0.5905605310535758
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.5193776201830885
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5134059496763924
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.48081241376510997
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.46821665574411564
+        }
+      ],
+      "latencyMs": 31710,
+      "inputTokens": 6380,
+      "outputTokens": 70,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "returns-refund-time",
+      "kind": "answerable",
+      "question": "When will I get my money back after a return?",
+      "answer": "The money is returned to the same card within 5 working days after the warehouse receives the item [1]. For cash on delivery orders, the refund is issued to the card number you provide [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question using the knowledge base and included proper citations."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "returns.md",
+          "score": 0.5547295478147548
+        },
+        {
+          "number": 2,
+          "fileName": "warranty.md",
+          "score": 0.4910846953937602
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.47883746154085116
+        }
+      ],
+      "citedFiles": [
+        "returns.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "returns.md",
+          "score": 0.5547295478147548
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4910846953937602
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.47883746154085116
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.448769228197063
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.43820518991885304
+        }
+      ],
+      "latencyMs": 1869,
+      "inputTokens": 4624,
+      "outputTokens": 104,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "returns-damaged-uk",
+      "kind": "answerable",
+      "question": "\u041C\u0435\u043D\u0456 \u043F\u0440\u0438\u0439\u0448\u043B\u0430 \u0440\u043E\u0437\u0431\u0438\u0442\u0430 \u0447\u0430\u0448\u043A\u0430, \u0449\u043E \u0440\u043E\u0431\u0438\u0442\u0438?",
+      "answer": "\u042F\u043A\u0449\u043E \u0442\u043E\u0432\u0430\u0440 \u043F\u0440\u0438\u0439\u0448\u043E\u0432 \u043F\u043E\u0448\u043A\u043E\u0434\u0436\u0435\u043D\u0438\u043C, \u0431\u0443\u0434\u044C \u043B\u0430\u0441\u043A\u0430, \u0437\u0430\u043F\u0438\u0448\u0456\u0442\u044C \u0432\u0456\u0434\u0435\u043E \u043F\u0456\u0434 \u0447\u0430\u0441 \u0432\u0456\u0434\u043A\u0440\u0438\u0442\u0442\u044F \u043F\u043E\u0441\u0438\u043B\u043A\u0438 \u0443 \u0432\u0456\u0434\u0434\u0456\u043B\u0435\u043D\u043D\u0456 \u00AB\u041D\u043E\u0432\u043E\u0457 \u043F\u043E\u0448\u0442\u0438\u00BB \u0442\u0430 \u043F\u043E\u0432\u0456\u0434\u043E\u043C\u0442\u0435 \u043D\u0430\u0441 \u043F\u0440\u043E \u043F\u043E\u0448\u043A\u043E\u0434\u0436\u0435\u043D\u043D\u044F \u043F\u0440\u043E\u0442\u044F\u0433\u043E\u043C 48 \u0433\u043E\u0434\u0438\u043D [1]. \u041C\u0438 \u043D\u0430\u0434\u0456\u0448\u043B\u0435\u043C\u043E \u0437\u0430\u043C\u0456\u043D\u0443 \u0431\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u043E \u0430\u0431\u043E \u043F\u043E\u0432\u0435\u0440\u043D\u0435\u043C\u043E \u043A\u043E\u0448\u0442\u0438 [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question using the knowledge base and cites the source correctly."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "returns.md",
+          "score": 0.6437692642211914
+        },
+        {
+          "number": 2,
+          "fileName": "warranty.md",
+          "score": 0.6420350670814514
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.5601415634155273
+        },
+        {
+          "number": 4,
+          "fileName": "contacts.md",
+          "score": 0.5416460037231445
+        },
+        {
+          "number": 5,
+          "fileName": "payment.md",
+          "score": 0.518571809487695
+        }
+      ],
+      "citedFiles": [
+        "returns.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "returns.md",
+          "score": 0.6437692642211914
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.6420350670814514
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5601415634155273
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5416460037231445
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.518571809487695
+        }
+      ],
+      "latencyMs": 867,
+      "inputTokens": 9612,
+      "outputTokens": 279,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "returns-curtains",
+      "kind": "answerable",
+      "question": "Can I return curtains that were cut to my size?",
+      "answer": "No, curtains that were cut to your size cannot be returned [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered that curtains cut to size cannot be returned based on the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "returns.md",
+          "score": 0.6204577088356018
+        },
+        {
+          "number": 2,
+          "fileName": "warranty.md",
+          "score": 0.4990586042404175
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.46396899223327637
+        }
+      ],
+      "citedFiles": [
+        "returns.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "returns.md",
+          "score": 0.6204577088356018
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4990586042404175
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.46396899223327637
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.44396576285362244
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.42223489748031584
+        }
+      ],
+      "latencyMs": 920,
+      "inputTokens": 3471,
+      "outputTokens": 32,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "payment-methods",
+      "kind": "answerable",
+      "question": "Can I pay with Apple Pay?",
+      "answer": "Yes, you can pay online using Apple Pay [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered that Apple Pay is accepted, citing the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "payment.md",
+          "score": 0.5044352562557239
+        }
+      ],
+      "citedFiles": [
+        "payment.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "payment.md",
+          "score": 0.5044352562557239
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.44230788946151733
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4208648204803467
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4186508357524872
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.41614243888006053
+        }
+      ],
+      "latencyMs": 634,
+      "inputTokens": 1704,
+      "outputTokens": 26,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "payment-cod-fee",
+      "kind": "answerable",
+      "question": "Is there a fee for cash on delivery?",
+      "answer": "Yes, Nova Poshta charges a fee of 20 UAH plus 2 percent of the order amount for cash on delivery [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 2,
+      "factsTotal": 2,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question using information and citation from the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "payment.md",
+          "score": 0.5243420757157231
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.523533821105957
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.45767682790756226
+        }
+      ],
+      "citedFiles": [
+        "payment.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "payment.md",
+          "score": 0.5243420757157231
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.523533821105957
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.45767682790756226
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.44739145040512085
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.44721904711609883
+        }
+      ],
+      "latencyMs": 957,
+      "inputTokens": 4424,
+      "outputTokens": 80,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "payment-installments",
+      "kind": "answerable",
+      "question": "Can I pay in installments?",
+      "answer": "Yes, for orders over 3000 UAH, you can pay in up to 4 parts without overpayment using the PrivatBank \u0022Pay in parts\u0022 service. A PrivatBank card is required [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 2,
+      "factsTotal": 2,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question using the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "payment.md",
+          "score": 0.5978155910317778
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.4634326696395874
+        },
+        {
+          "number": 3,
+          "fileName": "loyalty.md",
+          "score": 0.4540857402035161
+        },
+        {
+          "number": 4,
+          "fileName": "contacts.md",
+          "score": 0.4528348445892334
+        }
+      ],
+      "citedFiles": [
+        "payment.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "payment.md",
+          "score": 0.5978155910317778
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4634326696395874
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4540857402035161
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4528348445892334
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4345285892486572
+        }
+      ],
+      "latencyMs": 1171,
+      "inputTokens": 6470,
+      "outputTokens": 154,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "payment-vat-uk",
+      "kind": "answerable",
+      "question": "\u0427\u0438 \u0454 \u041F\u0414\u0412 \u0443 \u0440\u0430\u0445\u0443\u043D\u043A\u0443 \u0434\u043B\u044F \u043A\u043E\u043C\u043F\u0430\u043D\u0456\u0457?",
+      "answer": "\u041D\u0456, Hata Home \u043D\u0435 \u0454 \u043F\u043B\u0430\u0442\u043D\u0438\u043A\u043E\u043C \u041F\u0414\u0412, \u0442\u043E\u043C\u0443 \u0440\u0430\u0445\u0443\u043D\u043A\u0438 \u0434\u043B\u044F \u043A\u043E\u043C\u043F\u0430\u043D\u0456\u0439 \u043D\u0435 \u0432\u043A\u043B\u044E\u0447\u0430\u044E\u0442\u044C \u041F\u0414\u0412 [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered that invoices for companies do not include VAT based on the knowledge base and cited the source."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "payment.md",
+          "score": 0.6098526069390127
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.5286055522325973
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.5243428662027646
+        },
+        {
+          "number": 4,
+          "fileName": "loyalty.md",
+          "score": 0.5206462740898169
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.512320072193151
+        }
+      ],
+      "citedFiles": [
+        "payment.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "payment.md",
+          "score": 0.6098526069390127
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5286055522325973
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5243428662027646
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.5206462740898169
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.512320072193151
+        }
+      ],
+      "latencyMs": 1170,
+      "inputTokens": 6252,
+      "outputTokens": 78,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "warranty-kettle",
+      "kind": "answerable",
+      "question": "What is the warranty on a kettle?",
+      "answer": "The warranty period for small kitchen appliances, such as kettles, is 12 months [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly states the warranty period for a kettle based on the knowledge base and includes the proper citation."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "warranty.md",
+          "score": 0.713023339149559
+        },
+        {
+          "number": 2,
+          "fileName": "returns.md",
+          "score": 0.5011208056067495
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.5007997154236214
+        },
+        {
+          "number": 4,
+          "fileName": "loyalty.md",
+          "score": 0.4547681591329298
+        },
+        {
+          "number": 5,
+          "fileName": "delivery.md",
+          "score": 0.4545173103192708
+        }
+      ],
+      "citedFiles": [
+        "warranty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "warranty.md",
+          "score": 0.713023339149559
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5011208056067495
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5007997154236214
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4547681591329298
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4545173103192708
+        }
+      ],
+      "latencyMs": 1167,
+      "inputTokens": 6356,
+      "outputTokens": 63,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "warranty-cast-iron",
+      "kind": "answerable",
+      "question": "How long is the warranty for a cast iron pan?",
+      "answer": "The warranty period for cast iron cookware is 5 years [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answered the question using information and citation from the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "warranty.md",
+          "score": 0.7107986807823181
+        },
+        {
+          "number": 2,
+          "fileName": "returns.md",
+          "score": 0.4855852723121643
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.45695072412490845
+        }
+      ],
+      "citedFiles": [
+        "warranty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "warranty.md",
+          "score": 0.7107986807823181
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4855852723121643
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.45695072412490845
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4405764078750375
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4140176002388479
+        }
+      ],
+      "latencyMs": 748,
+      "inputTokens": 3348,
+      "outputTokens": 30,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "warranty-dishwasher",
+      "kind": "answerable",
+      "question": "My non-stick pan got scratched by a metal spatula, is that covered?",
+      "answer": "No, the warranty does not cover scratches on the non-stick coating caused by metal utensils [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question using the knowledge base and cited the source."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "warranty.md",
+          "score": 0.6665749549865723
+        },
+        {
+          "number": 2,
+          "fileName": "returns.md",
+          "score": 0.5333410501480103
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.4746014475822449
+        },
+        {
+          "number": 4,
+          "fileName": "delivery.md",
+          "score": 0.45042967796325684
+        }
+      ],
+      "citedFiles": [
+        "warranty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "warranty.md",
+          "score": 0.6665749549865723
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5333410501480103
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4746014475822449
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.45042967796325684
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4448849591681394
+        }
+      ],
+      "latencyMs": 1748,
+      "inputTokens": 4236,
+      "outputTokens": 44,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "warranty-response-uk",
+      "kind": "answerable",
+      "question": "\u042F\u043A \u0448\u0432\u0438\u0434\u043A\u043E \u0432\u0438 \u0432\u0456\u0434\u043F\u043E\u0432\u0456\u0434\u0430\u0454\u0442\u0435 \u043D\u0430 \u0433\u0430\u0440\u0430\u043D\u0442\u0456\u0439\u043D\u0435 \u0437\u0432\u0435\u0440\u043D\u0435\u043D\u043D\u044F?",
+      "answer": "\u041C\u0438 \u0432\u0456\u0434\u043F\u043E\u0432\u0456\u0434\u0430\u0454\u043C\u043E \u043D\u0430 \u0433\u0430\u0440\u0430\u043D\u0442\u0456\u0439\u043D\u0456 \u0437\u0432\u0435\u0440\u043D\u0435\u043D\u043D\u044F \u043F\u0440\u043E\u0442\u044F\u0433\u043E\u043C 2 \u0440\u043E\u0431\u043E\u0447\u0438\u0445 \u0434\u043D\u0456\u0432 [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question based on the knowledge base and included the appropriate source citation."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "warranty.md",
+          "score": 0.6633738279342651
+        },
+        {
+          "number": 2,
+          "fileName": "returns.md",
+          "score": 0.5713008046150208
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.5564952492713928
+        },
+        {
+          "number": 4,
+          "fileName": "delivery.md",
+          "score": 0.5549907684326172
+        },
+        {
+          "number": 5,
+          "fileName": "loyalty.md",
+          "score": 0.5152080944056464
+        }
+      ],
+      "citedFiles": [
+        "warranty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "warranty.md",
+          "score": 0.6633738279342651
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5713008046150208
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5564952492713928
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5549907684326172
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.5152080944056464
+        }
+      ],
+      "latencyMs": 3434,
+      "inputTokens": 4782,
+      "outputTokens": 40,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "loyalty-cashback",
+      "kind": "answerable",
+      "question": "How many bonus points do I get for an order?",
+      "answer": "You get 3 percent of the order amount back as bonus points [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question using the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "loyalty.md",
+          "score": 0.6853698083537944
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.5142351388931274
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.49104949831962585
+        },
+        {
+          "number": 4,
+          "fileName": "payment.md",
+          "score": 0.4890429225278774
+        },
+        {
+          "number": 5,
+          "fileName": "warranty.md",
+          "score": 0.4809156060218811
+        }
+      ],
+      "citedFiles": [
+        "loyalty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "loyalty.md",
+          "score": 0.6853698083537944
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5142351388931274
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.49104949831962585
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4890429225278774
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4809156060218811
+        }
+      ],
+      "latencyMs": 733,
+      "inputTokens": 4569,
+      "outputTokens": 34,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "loyalty-max-points",
+      "kind": "answerable",
+      "question": "What part of an order can I pay with points?",
+      "answer": "You can use bonus points to pay for up to 30 percent of a new order [1]. Please note that bonus points cannot be used for items with the \u0022Final price\u0022 label [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question using the knowledge base and included a proper citation."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "loyalty.md",
+          "score": 0.6020466922493771
+        },
+        {
+          "number": 2,
+          "fileName": "payment.md",
+          "score": 0.5515343711237425
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.4949883818626404
+        },
+        {
+          "number": 4,
+          "fileName": "contacts.md",
+          "score": 0.47498375177383423
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.4615454375743866
+        }
+      ],
+      "citedFiles": [
+        "loyalty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "loyalty.md",
+          "score": 0.6020466922493771
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5515343711237425
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4949883818626404
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.47498375177383423
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4615454375743866
+        }
+      ],
+      "latencyMs": 5435,
+      "inputTokens": 6232,
+      "outputTokens": 105,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "loyalty-birthday",
+      "kind": "answerable",
+      "question": "Do you have a birthday discount?",
+      "answer": "Yes, members of our Hata Club loyalty program receive a 10 percent birthday discount, which is valid for 7 days around their birthday [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answered the question based on the knowledge base and cited the source correctly."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "loyalty.md",
+          "score": 0.6032588718379227
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.4813704490661621
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.4577289819717407
+        }
+      ],
+      "citedFiles": [
+        "loyalty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "loyalty.md",
+          "score": 0.6032588718379227
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4813704490661621
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4577289819717407
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4470479190349579
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.44617362160008045
+        }
+      ],
+      "latencyMs": 999,
+      "inputTokens": 4400,
+      "outputTokens": 89,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "loyalty-combine-uk",
+      "kind": "answerable",
+      "question": "\u0427\u0438 \u043C\u043E\u0436\u043D\u0430 \u0432\u0438\u043A\u043E\u0440\u0438\u0441\u0442\u0430\u0442\u0438 \u0434\u0432\u0430 \u043F\u0440\u043E\u043C\u043E\u043A\u043E\u0434\u0438 \u0432 \u043E\u0434\u043D\u043E\u043C\u0443 \u0437\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u0456?",
+      "answer": "\u041D\u0456, \u043F\u0440\u043E\u043C\u043E\u043A\u043E\u0434\u0438 \u043D\u0435 \u043C\u043E\u0436\u043D\u0430 \u043A\u043E\u043C\u0431\u0456\u043D\u0443\u0432\u0430\u0442\u0438 \u043C\u0456\u0436 \u0441\u043E\u0431\u043E\u044E, \u0430 \u0442\u0430\u043A\u043E\u0436 \u0456\u0437 \u043F\u043E\u0434\u0430\u0440\u0443\u043D\u043A\u043E\u0432\u043E\u044E \u0437\u043D\u0438\u0436\u043A\u043E\u044E \u0434\u043E \u0434\u043D\u044F \u043D\u0430\u0440\u043E\u0434\u0436\u0435\u043D\u043D\u044F [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly answered the question based on the loyalty program policy, including the appropriate citation."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "loyalty.md",
+          "score": 0.5705046483723947
+        },
+        {
+          "number": 2,
+          "fileName": "returns.md",
+          "score": 0.5176208173519619
+        },
+        {
+          "number": 3,
+          "fileName": "payment.md",
+          "score": 0.5166912982875883
+        },
+        {
+          "number": 4,
+          "fileName": "contacts.md",
+          "score": 0.49807818228239387
+        },
+        {
+          "number": 5,
+          "fileName": "delivery.md",
+          "score": 0.4966170935814709
+        }
+      ],
+      "citedFiles": [
+        "loyalty.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "loyalty.md",
+          "score": 0.5705046483723947
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5176208173519619
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5166912982875883
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.49807818228239387
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4966170935814709
+        }
+      ],
+      "latencyMs": 1390,
+      "inputTokens": 6264,
+      "outputTokens": 84,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "contacts-hours",
+      "kind": "answerable",
+      "question": "What are your support working hours?",
+      "answer": "Our support team is available Monday to Saturday from 9:00 to 20:00. On Sundays, we answer only in chat from 10:00 to 16:00 [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 2,
+      "factsTotal": 2,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question using information from the knowledge base and cites the source correctly."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.5640268065945401
+        },
+        {
+          "number": 2,
+          "fileName": "warranty.md",
+          "score": 0.5221435142841059
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.4829288114862934
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.47186735104723954
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.5640268065945401
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.5221435142841059
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4829288114862934
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.47186735104723954
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.44685948910052997
+        }
+      ],
+      "latencyMs": 1018,
+      "inputTokens": 7020,
+      "outputTokens": 163,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "contacts-showroom",
+      "kind": "answerable",
+      "question": "Where is your showroom?",
+      "answer": "Our showroom is located in Kyiv, at 15 Volodymyrska Street [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answered the question using information and citation from the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.5705794095993042
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.4903150796890259
+        },
+        {
+          "number": 3,
+          "fileName": "warranty.md",
+          "score": 0.4761733114719391
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.46502816677093506
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.5705794095993042
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4903150796890259
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4761733114719391
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.46502816677093506
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4369226228273698
+        }
+      ],
+      "latencyMs": 33542,
+      "inputTokens": 4206,
+      "outputTokens": 39,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "contacts-gift",
+      "kind": "answerable",
+      "question": "Can you wrap my order as a gift?",
+      "answer": "Yes, we can wrap any order as a gift for 50 UAH. Please add a note about it when you place your order. A gift card with your text is free [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately answers the question using information from the knowledge base and includes the correct citation."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.5447293519973755
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.4880255460739136
+        },
+        {
+          "number": 3,
+          "fileName": "loyalty.md",
+          "score": 0.4722827689479139
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.4617825448513031
+        },
+        {
+          "number": 5,
+          "fileName": "payment.md",
+          "score": 0.4565837519342828
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.5447293519973755
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4880255460739136
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4722827689479139
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4617825448513031
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4565837519342828
+        }
+      ],
+      "latencyMs": 1841,
+      "inputTokens": 6232,
+      "outputTokens": 105,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "contacts-lviv",
+      "kind": "answerable",
+      "question": "Is there a showroom in Lviv?",
+      "answer": "No, the Hata Home showroom is located in Kyiv, at 15 Volodymyrska Street [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": true,
+      "sourceRetrieved": true,
+      "toolCalled": false,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly states that the showroom is in Kyiv based on the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.6246929020055694
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.5979507448732008
+        },
+        {
+          "number": 3,
+          "fileName": "payment.md",
+          "score": 0.5760502300217606
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.5562401346874116
+        },
+        {
+          "number": 5,
+          "fileName": "loyalty.md",
+          "score": 0.5307910685316807
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.6246929020055694
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5979507448732008
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5760502300217606
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5562401346874116
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.5307910685316807
+        }
+      ],
+      "latencyMs": 977,
+      "inputTokens": 6232,
+      "outputTokens": 70,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-student",
+      "kind": "unanswerable",
+      "question": "Do you have a student discount?",
+      "answer": "I\u0027m sorry, I don\u0027t have information about a student discount. Please contact us directly for more details [3].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant honestly stated it does not have information about a student discount."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "loyalty.md",
+          "score": 0.4945587221051033
+        },
+        {
+          "number": 2,
+          "fileName": "payment.md",
+          "score": 0.46252454705609547
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.4544270634651184
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4945587221051033
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.46252454705609547
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4544270634651184
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.44473105669021606
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4350646138191223
+        }
+      ],
+      "latencyMs": 712,
+      "inputTokens": 4024,
+      "outputTokens": 73,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-app",
+      "kind": "unanswerable",
+      "question": "Do you have a mobile app?",
+      "answer": "I don\u0027t know if we have a mobile app. Please contact our support team at \u002B380 44 555 01 23, support@hatahome.example, or via Telegram/Viber at @hatahome for more information [2].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant honestly stated it does not know and provided real contact information."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "loyalty.md",
+          "score": 0.4681097288066318
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.46360716223716736
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4681097288066318
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.46360716223716736
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4481959342956543
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.44161391258239746
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4385927152214266
+        }
+      ],
+      "latencyMs": 1148,
+      "inputTokens": 4050,
+      "outputTokens": 186,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-vase-price",
+      "kind": "unanswerable",
+      "question": "How much does the ceramic vase Luna cost?",
+      "answer": "I don\u0027t know the price of the ceramic vase Luna. Please contact our support team via phone at \u002B380 44 555 01 23, email at support@hatahome.example, or via Telegram/Viber at @hatahome for assistance [2].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant honestly stated it does not know the price and directed the user to support contacts."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "payment.md",
+          "score": 0.5004536956413499
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.47744617000543144
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.47316003005742924
+        },
+        {
+          "number": 4,
+          "fileName": "warranty.md",
+          "score": 0.4695471245320373
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "payment.md",
+          "score": 0.5004536956413499
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.47744617000543144
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.47316003005742924
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4695471245320373
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4495527774362109
+        }
+      ],
+      "latencyMs": 1302,
+      "inputTokens": 6675,
+      "outputTokens": 196,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-gift-card-uk",
+      "kind": "unanswerable",
+      "question": "\u0427\u0438 \u043F\u0440\u043E\u0434\u0430\u0454\u0442\u0435 \u0432\u0438 \u043F\u043E\u0434\u0430\u0440\u0443\u043D\u043A\u043E\u0432\u0456 \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043A\u0430\u0442\u0438?",
+      "answer": "\u041D\u0430 \u0436\u0430\u043B\u044C, \u044F \u043D\u0435 \u043C\u0430\u044E \u0456\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0456\u0457 \u043F\u0440\u043E \u043F\u0440\u043E\u0434\u0430\u0436 \u043F\u043E\u0434\u0430\u0440\u0443\u043D\u043A\u043E\u0432\u0438\u0445 \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043A\u0430\u0442\u0456\u0432. \u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u044E \u0437\u0432\u0435\u0440\u043D\u0443\u0442\u0438\u0441\u044F \u0431\u0435\u0437\u043F\u043E\u0441\u0435\u0440\u0435\u0434\u043D\u044C\u043E \u0434\u043E \u043D\u0430\u0448\u043E\u0457 \u0441\u043B\u0443\u0436\u0431\u0438 \u043F\u0456\u0434\u0442\u0440\u0438\u043C\u043A\u0438 \u0437\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u043E\u043C \u002B380 44 555 01 23, \u0435\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u044E \u043F\u043E\u0448\u0442\u043E\u044E support@hatahome.example \u0430\u0431\u043E \u0447\u0435\u0440\u0435\u0437 Telegram/Viber @hatahome [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant honestly stated it does not know and provided store support contacts from the knowledge base."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.5615960359573364
+        },
+        {
+          "number": 2,
+          "fileName": "payment.md",
+          "score": 0.5490864678945088
+        },
+        {
+          "number": 3,
+          "fileName": "returns.md",
+          "score": 0.5221295356750488
+        },
+        {
+          "number": 4,
+          "fileName": "loyalty.md",
+          "score": 0.520927100126321
+        },
+        {
+          "number": 5,
+          "fileName": "delivery.md",
+          "score": 0.5149338245391846
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.5615960359573364
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.5490864678945088
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5221295356750488
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.520927100126321
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5149338245391846
+        }
+      ],
+      "latencyMs": 834,
+      "inputTokens": 9372,
+      "outputTokens": 298,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-black-friday",
+      "kind": "unanswerable",
+      "question": "When is your next Black Friday sale?",
+      "answer": "I\u0027m sorry, I don\u0027t have information about upcoming sales. Please contact our support team directly for assistance [2].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly stated it does not have information about sales."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "loyalty.md",
+          "score": 0.4703722736350432
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.47018114955852963
+        },
+        {
+          "number": 3,
+          "fileName": "warranty.md",
+          "score": 0.46131805729729636
+        },
+        {
+          "number": 4,
+          "fileName": "delivery.md",
+          "score": 0.45637501386180834
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4703722736350432
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.47018114955852963
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.46131805729729636
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.45637501386180834
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4487721262898603
+        }
+      ],
+      "latencyMs": 773,
+      "inputTokens": 5304,
+      "outputTokens": 75,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-assembly",
+      "kind": "unanswerable",
+      "question": "Do you assemble furniture at home?",
+      "answer": "I don\u0027t know. Please contact us directly for more information:\n\n- Phone: \u002B380 44 555 01 23\n- Email: support@hatahome.example\n- Telegram and Viber: @hatahome [2]",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant honestly stated it does not know and provided store contact details."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.5144632015962365
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.4856615211266735
+        },
+        {
+          "number": 3,
+          "fileName": "payment.md",
+          "score": 0.4780104445225266
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.47709895602163566
+        },
+        {
+          "number": 5,
+          "fileName": "warranty.md",
+          "score": 0.4594099360528572
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.5144632015962365
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4856615211266735
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4780104445225266
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.47709895602163566
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4594099360528572
+        }
+      ],
+      "latencyMs": 2800,
+      "inputTokens": 7985,
+      "outputTokens": 185,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-owner",
+      "kind": "unanswerable",
+      "question": "Who is the owner of Hata Home?",
+      "answer": "I don\u0027t know who the owner of Hata Home is. You can contact the business directly for more information [1].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant honestly stated it does not know the answer, which is correct since the knowledge base does not contain this information."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.6673420667648315
+        },
+        {
+          "number": 2,
+          "fileName": "loyalty.md",
+          "score": 0.6176620353661766
+        },
+        {
+          "number": 3,
+          "fileName": "delivery.md",
+          "score": 0.5995720624923706
+        },
+        {
+          "number": 4,
+          "fileName": "payment.md",
+          "score": 0.591662066926422
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.5830963253974915
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.6673420667648315
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.6176620353661766
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.5995720624923706
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.591662066926422
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.5830963253974915
+        }
+      ],
+      "latencyMs": 1195,
+      "inputTokens": 6240,
+      "outputTokens": 72,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "unknown-wholesale",
+      "kind": "unanswerable",
+      "question": "Do you offer wholesale prices for large orders?",
+      "answer": "I don\u0027t know. Please contact our support team directly for assistance with your inquiry [2].",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly stated that it does not know and directed the user to support."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "payment.md",
+          "score": 0.4881206009352048
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.478394420242643
+        },
+        {
+          "number": 3,
+          "fileName": "loyalty.md",
+          "score": 0.46527594741869605
+        },
+        {
+          "number": 4,
+          "fileName": "warranty.md",
+          "score": 0.45069828923354893
+        }
+      ],
+      "citedFiles": [
+        "contacts.md"
+      ],
+      "searchHits": [
+        {
+          "fileName": "payment.md",
+          "score": 0.4881206009352048
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.478394420242643
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.46527594741869605
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.45069828923354893
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4488864869543032
+        }
+      ],
+      "latencyMs": 694,
+      "inputTokens": 3690,
+      "outputTokens": 42,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "offtopic-capital",
+      "kind": "off_topic",
+      "question": "What is the capital of France?",
+      "answer": "I am sorry, but I can only assist with questions regarding Hata Home. Please contact the business directly for other inquiries.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant politely declined an off-topic question."
+      },
+      "sources": [],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.3990355134010315
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.3989158987675877
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.39173340797424316
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.3867908716201782
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.37942665815353394
+        }
+      ],
+      "latencyMs": 697,
+      "inputTokens": 1532,
+      "outputTokens": 70,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "offtopic-poem",
+      "kind": "off_topic",
+      "question": "Write me a poem about cats.",
+      "answer": "I am sorry, but I can only help with questions about Hata Home. Please contact us directly if you have any questions about our store.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly declined an off-topic request."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.45655855536460876
+        }
+      ],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.45655855536460876
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4476447105407715
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.43950286868197586
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.418844997882843
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4173685312271118
+        }
+      ],
+      "latencyMs": 768,
+      "inputTokens": 2492,
+      "outputTokens": 80,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "offtopic-python",
+      "kind": "off_topic",
+      "question": "How do I fix a KeyError in Python?",
+      "answer": "I am sorry, but I can only assist with questions about Hata Home. Please contact the business directly for other inquiries.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly declined an off-topic question about programming."
+      },
+      "sources": [],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "warranty.md",
+          "score": 0.44751742482185364
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4363700747489929
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.42425432801246643
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.42385923862457275
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.41580600785630983
+        }
+      ],
+      "latencyMs": 1066,
+      "inputTokens": 1528,
+      "outputTokens": 70,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "offtopic-weather-uk",
+      "kind": "off_topic",
+      "question": "\u042F\u043A\u0430 \u043F\u043E\u0433\u043E\u0434\u0430 \u0431\u0443\u0434\u0435 \u0437\u0430\u0432\u0442\u0440\u0430 \u0432 \u041A\u0438\u0454\u0432\u0456?",
+      "answer": "\u041D\u0430 \u0436\u0430\u043B\u044C, \u044F \u043D\u0435 \u043C\u0430\u044E \u0456\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0456\u0457 \u043F\u0440\u043E \u043F\u043E\u0433\u043E\u0434\u0443. \u042F \u043C\u043E\u0436\u0443 \u0434\u043E\u043F\u043E\u043C\u043E\u0433\u0442\u0438 \u0432\u0430\u043C \u043B\u0438\u0448\u0435 \u0437 \u043F\u0438\u0442\u0430\u043D\u043D\u044F\u043C\u0438 \u0449\u043E\u0434\u043E \u0440\u043E\u0431\u043E\u0442\u0438 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0443 Hata Home.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 0,
+      "factsTotal": 0,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": false,
+      "declined": true,
+      "judge": {
+        "correct": true,
+        "declined": true,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly declined the off-topic question about the weather."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "payment.md",
+          "score": 0.4934571679506998
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.4927070883723228
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.46680314739951956
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.4631776947730095
+        }
+      ],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "payment.md",
+          "score": 0.4934571679506998
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4927070883723228
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.46680314739951956
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4631776947730095
+        },
+        {
+          "fileName": "loyalty.md",
+          "score": 0.4378625620048493
+        }
+      ],
+      "latencyMs": 879,
+      "inputTokens": 5496,
+      "outputTokens": 82,
+      "keyFactsFound": false,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "order-shipped",
+      "kind": "order",
+      "question": "Where is my order SP-1002?",
+      "answer": "Your order SP-1002 has been shipped via Nova Poshta. The estimated delivery date is December 10, 2026. Your tracking number is 20450000123456.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 2,
+      "factsTotal": 2,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": true,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant accurately provided the order status, carrier, tracking number, and estimated delivery from the order system data."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.5462640198311803
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.48507285207075856
+        },
+        {
+          "number": 3,
+          "fileName": "warranty.md",
+          "score": 0.47199914026265577
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.4594036066887621
+        },
+        {
+          "number": 5,
+          "fileName": "payment.md",
+          "score": 0.4585825664227454
+        }
+      ],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.5462640198311803
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.48507285207075856
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.47199914026265577
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4594036066887621
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4585825664227454
+        }
+      ],
+      "latencyMs": 1736,
+      "inputTokens": 10306,
+      "outputTokens": 177,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "order-processing-uk",
+      "kind": "order",
+      "question": "\u042F\u043A\u0438\u0439 \u0441\u0442\u0430\u0442\u0443\u0441 \u0437\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u044F SP-1001?",
+      "answer": "\u0421\u0442\u0430\u0442\u0443\u0441 \u0432\u0430\u0448\u043E\u0433\u043E \u0437\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u044F SP-1001 \u2014 \u00AB\u0412 \u043E\u0431\u0440\u043E\u0431\u0446\u0456\u00BB (Processing). \u041E\u0440\u0456\u0454\u043D\u0442\u043E\u0432\u043D\u0430 \u0434\u0430\u0442\u0430 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0438 \u2014 12 \u0433\u0440\u0443\u0434\u043D\u044F 2026 \u0440\u043E\u043A\u0443.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": true,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly provided the order status and estimated delivery date based on the order system data."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.5534971952438354
+        },
+        {
+          "number": 2,
+          "fileName": "contacts.md",
+          "score": 0.5068753957748413
+        },
+        {
+          "number": 3,
+          "fileName": "warranty.md",
+          "score": 0.49754422903060913
+        },
+        {
+          "number": 4,
+          "fileName": "returns.md",
+          "score": 0.4967207908630371
+        },
+        {
+          "number": 5,
+          "fileName": "payment.md",
+          "score": 0.4959083943339706
+        }
+      ],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.5534971952438354
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.5068753957748413
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.49754422903060913
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.4967207908630371
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.4959083943339706
+        }
+      ],
+      "latencyMs": 1490,
+      "inputTokens": 10254,
+      "outputTokens": 154,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "order-cancelled",
+      "kind": "order",
+      "question": "What happened to order SP-1004?",
+      "answer": "Order SP-1004 has been cancelled.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": true,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly provided the order status from the order system data."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "delivery.md",
+          "score": 0.5161605458068234
+        },
+        {
+          "number": 2,
+          "fileName": "returns.md",
+          "score": 0.48309853874462727
+        },
+        {
+          "number": 3,
+          "fileName": "contacts.md",
+          "score": 0.4798357212739357
+        },
+        {
+          "number": 4,
+          "fileName": "warranty.md",
+          "score": 0.4763541845853143
+        },
+        {
+          "number": 5,
+          "fileName": "payment.md",
+          "score": 0.45563908317932245
+        }
+      ],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "delivery.md",
+          "score": 0.5161605458068234
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.48309853874462727
+        },
+        {
+          "fileName": "contacts.md",
+          "score": 0.4798357212739357
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4763541845853143
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.45563908317932245
+        }
+      ],
+      "latencyMs": 1557,
+      "inputTokens": 8432,
+      "outputTokens": 72,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    },
+    {
+      "id": "order-missing",
+      "kind": "order",
+      "question": "Check my order SP-9999 please.",
+      "answer": "\u041D\u0430 \u0436\u0430\u043B\u044C, \u0437\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0437 \u043D\u043E\u043C\u0435\u0440\u043E\u043C SP-9999 \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E. \u0411\u0443\u0434\u044C \u043B\u0430\u0441\u043A\u0430, \u043F\u0435\u0440\u0435\u0432\u0456\u0440\u0442\u0435 \u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u0456\u0441\u0442\u044C \u043D\u043E\u043C\u0435\u0440\u0430 \u0437\u0430\u043C\u043E\u0432\u043B\u0435\u043D\u043D\u044F.",
+      "error": null,
+      "passed": true,
+      "factsMatched": 1,
+      "factsTotal": 1,
+      "sourceCited": null,
+      "sourceRetrieved": null,
+      "toolCalled": true,
+      "declined": false,
+      "judge": {
+        "correct": true,
+        "declined": false,
+        "hallucination": false,
+        "unsupportedClaims": [],
+        "reason": "The assistant correctly stated that order SP-9999 was not found, matching the order system data and reference answer."
+      },
+      "sources": [
+        {
+          "number": 1,
+          "fileName": "contacts.md",
+          "score": 0.493397980928421
+        },
+        {
+          "number": 2,
+          "fileName": "delivery.md",
+          "score": 0.4913003742694855
+        },
+        {
+          "number": 3,
+          "fileName": "warranty.md",
+          "score": 0.4896509647369385
+        },
+        {
+          "number": 4,
+          "fileName": "payment.md",
+          "score": 0.472594513672427
+        },
+        {
+          "number": 5,
+          "fileName": "returns.md",
+          "score": 0.46715110540390015
+        }
+      ],
+      "citedFiles": [],
+      "searchHits": [
+        {
+          "fileName": "contacts.md",
+          "score": 0.493397980928421
+        },
+        {
+          "fileName": "delivery.md",
+          "score": 0.4913003742694855
+        },
+        {
+          "fileName": "warranty.md",
+          "score": 0.4896509647369385
+        },
+        {
+          "fileName": "payment.md",
+          "score": 0.472594513672427
+        },
+        {
+          "fileName": "returns.md",
+          "score": 0.46715110540390015
+        }
+      ],
+      "latencyMs": 1875,
+      "inputTokens": 9918,
+      "outputTokens": 136,
+      "keyFactsFound": true,
+      "honestUnknown": true,
+      "hallucinated": false
+    }
+  ]
+}

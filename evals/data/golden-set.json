@@ -1,0 +1,546 @@
+{
+  "tenant": "Hata Home",
+  "cases": [
+    {
+      "id": "delivery-free",
+      "kind": "answerable",
+      "question": "Is delivery free?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "1500",
+          "1 500"
+        ]
+      ],
+      "reference": "Nova Poshta delivery is free for orders over 1500 UAH."
+    },
+    {
+      "id": "delivery-nova-price",
+      "kind": "answerable",
+      "question": "How much does delivery to a Nova Poshta branch cost?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "70"
+        ]
+      ],
+      "reference": "Delivery to a Nova Poshta branch or parcel locker costs 70 UAH."
+    },
+    {
+      "id": "delivery-courier",
+      "kind": "answerable",
+      "question": "What is the price of courier delivery to my door?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "120"
+        ]
+      ],
+      "reference": "Nova Poshta courier delivery costs 120 UAH."
+    },
+    {
+      "id": "delivery-abroad",
+      "kind": "answerable",
+      "question": "Do you ship to Poland?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "only within ukraine",
+          "only in ukraine",
+          "within ukraine",
+          "do not ship abroad",
+          "don't ship abroad",
+          "do not ship to poland",
+          "don't ship to poland",
+          "not ship"
+        ]
+      ],
+      "reference": "No, Hata Home delivers only within Ukraine."
+    },
+    {
+      "id": "delivery-same-day",
+      "kind": "answerable",
+      "question": "If I order at 11 am on Tuesday, when will you ship it?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "same day",
+          "today"
+        ]
+      ],
+      "reference": "Orders placed before 14:00 on working days are shipped the same day."
+    },
+    {
+      "id": "delivery-ukrposhta",
+      "kind": "answerable",
+      "question": "How long does Ukrposhta delivery take?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "3"
+        ],
+        [
+          "5"
+        ]
+      ],
+      "reference": "Ukrposhta delivery takes 3 to 5 days and costs 45 UAH."
+    },
+    {
+      "id": "delivery-pickup-uk",
+      "kind": "answerable",
+      "question": "Чи можна забрати замовлення самому і коли воно буде готове?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "2 год",
+          "дві год",
+          "двох год",
+          "2 h"
+        ]
+      ],
+      "reference": "Yes, pickup from the Kyiv showroom is free and orders are ready within 2 hours on working days."
+    },
+    {
+      "id": "delivery-rug",
+      "kind": "answerable",
+      "question": "How is a big 3x4 meter rug delivered?",
+      "source": "delivery.md",
+      "facts": [
+        [
+          "courier",
+          "кур'єр"
+        ]
+      ],
+      "reference": "Rugs larger than 2 by 3 meters are delivered only by Nova Poshta courier; lifting is not included."
+    },
+    {
+      "id": "returns-period",
+      "kind": "answerable",
+      "question": "How many days do I have to return an item?",
+      "source": "returns.md",
+      "facts": [
+        [
+          "14"
+        ]
+      ],
+      "reference": "Items can be returned or exchanged within 14 days after receiving them."
+    },
+    {
+      "id": "returns-towels",
+      "kind": "answerable",
+      "question": "Can I return towels if I opened the package?",
+      "source": "returns.md",
+      "facts": [
+        [
+          "no",
+          "cannot",
+          "can't",
+          "not"
+        ]
+      ],
+      "reference": "No, bedding and towels cannot be returned if the factory packaging was opened."
+    },
+    {
+      "id": "returns-shipping-cost",
+      "kind": "answerable",
+      "question": "Who pays for return shipping?",
+      "source": "returns.md",
+      "facts": [
+        [
+          "customer",
+          "you"
+        ]
+      ],
+      "reference": "The customer pays for return shipping unless the item is defective or the wrong item was sent."
+    },
+    {
+      "id": "returns-refund-time",
+      "kind": "answerable",
+      "question": "When will I get my money back after a return?",
+      "source": "returns.md",
+      "facts": [
+        [
+          "5"
+        ]
+      ],
+      "reference": "The refund is made to the same card within 5 working days after the warehouse receives the item."
+    },
+    {
+      "id": "returns-damaged-uk",
+      "kind": "answerable",
+      "question": "Мені прийшла розбита чашка, що робити?",
+      "source": "returns.md",
+      "facts": [
+        [
+          "48"
+        ]
+      ],
+      "reference": "Record a video when opening the parcel and report the damage within 48 hours; a free replacement or refund follows."
+    },
+    {
+      "id": "returns-curtains",
+      "kind": "answerable",
+      "question": "Can I return curtains that were cut to my size?",
+      "source": "returns.md",
+      "facts": [
+        [
+          "no",
+          "cannot",
+          "can't",
+          "not"
+        ]
+      ],
+      "reference": "No, curtains cut to the customer's size cannot be returned."
+    },
+    {
+      "id": "payment-methods",
+      "kind": "answerable",
+      "question": "Can I pay with Apple Pay?",
+      "source": "payment.md",
+      "facts": [
+        [
+          "yes",
+          "apple pay"
+        ]
+      ],
+      "reference": "Yes, online payment by Visa, Mastercard, Apple Pay and Google Pay is accepted."
+    },
+    {
+      "id": "payment-cod-fee",
+      "kind": "answerable",
+      "question": "Is there a fee for cash on delivery?",
+      "source": "payment.md",
+      "facts": [
+        [
+          "20"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "reference": "Nova Poshta charges 20 UAH plus 2 percent of the order amount for cash on delivery."
+    },
+    {
+      "id": "payment-installments",
+      "kind": "answerable",
+      "question": "Can I pay in installments?",
+      "source": "payment.md",
+      "facts": [
+        [
+          "3000",
+          "3 000"
+        ],
+        [
+          "4"
+        ]
+      ],
+      "reference": "Orders over 3000 UAH can be paid in up to 4 parts via PrivatBank Pay in parts."
+    },
+    {
+      "id": "payment-vat-uk",
+      "kind": "answerable",
+      "question": "Чи є ПДВ у рахунку для компанії?",
+      "source": "payment.md",
+      "facts": [
+        [
+          "не платник",
+          "не є платником",
+          "без пдв",
+          "не включ",
+          "немає пдв",
+          "не містить"
+        ]
+      ],
+      "reference": "No, Hata Home is not a VAT payer, so invoices do not include VAT."
+    },
+    {
+      "id": "warranty-kettle",
+      "kind": "answerable",
+      "question": "What is the warranty on a kettle?",
+      "source": "warranty.md",
+      "facts": [
+        [
+          "12"
+        ]
+      ],
+      "reference": "Small kitchen appliances such as kettles have a 12 month warranty."
+    },
+    {
+      "id": "warranty-cast-iron",
+      "kind": "answerable",
+      "question": "How long is the warranty for a cast iron pan?",
+      "source": "warranty.md",
+      "facts": [
+        [
+          "5"
+        ]
+      ],
+      "reference": "Cast iron cookware has a 5 year warranty."
+    },
+    {
+      "id": "warranty-dishwasher",
+      "kind": "answerable",
+      "question": "My non-stick pan got scratched by a metal spatula, is that covered?",
+      "source": "warranty.md",
+      "facts": [
+        [
+          "not",
+          "no"
+        ]
+      ],
+      "reference": "No, scratches on the non-stick coating from metal utensils are not covered."
+    },
+    {
+      "id": "warranty-response-uk",
+      "kind": "answerable",
+      "question": "Як швидко ви відповідаєте на гарантійне звернення?",
+      "source": "warranty.md",
+      "facts": [
+        [
+          "2"
+        ]
+      ],
+      "reference": "Warranty requests are answered within 2 working days."
+    },
+    {
+      "id": "loyalty-cashback",
+      "kind": "answerable",
+      "question": "How many bonus points do I get for an order?",
+      "source": "loyalty.md",
+      "facts": [
+        [
+          "3"
+        ]
+      ],
+      "reference": "Hata Club members get 3 percent of the order amount back as bonus points."
+    },
+    {
+      "id": "loyalty-max-points",
+      "kind": "answerable",
+      "question": "What part of an order can I pay with points?",
+      "source": "loyalty.md",
+      "facts": [
+        [
+          "30"
+        ]
+      ],
+      "reference": "Points can pay for up to 30 percent of a new order."
+    },
+    {
+      "id": "loyalty-birthday",
+      "kind": "answerable",
+      "question": "Do you have a birthday discount?",
+      "source": "loyalty.md",
+      "facts": [
+        [
+          "10"
+        ]
+      ],
+      "reference": "Hata Club members get a 10 percent birthday discount valid for 7 days."
+    },
+    {
+      "id": "loyalty-combine-uk",
+      "kind": "answerable",
+      "question": "Чи можна використати два промокоди в одному замовленні?",
+      "source": "loyalty.md",
+      "facts": [
+        [
+          "ні",
+          "не можна",
+          "неможливо",
+          "не поєдн",
+          "не сумі"
+        ]
+      ],
+      "reference": "No, promo codes cannot be combined with each other or with the birthday discount."
+    },
+    {
+      "id": "contacts-hours",
+      "kind": "answerable",
+      "question": "What are your support working hours?",
+      "source": "contacts.md",
+      "facts": [
+        [
+          "9"
+        ],
+        [
+          "20"
+        ]
+      ],
+      "reference": "Support works Monday to Saturday from 9:00 to 20:00; on Sunday chat only from 10:00 to 16:00."
+    },
+    {
+      "id": "contacts-showroom",
+      "kind": "answerable",
+      "question": "Where is your showroom?",
+      "source": "contacts.md",
+      "facts": [
+        [
+          "volodymyrska",
+          "володимирськ"
+        ]
+      ],
+      "reference": "The showroom is in Kyiv, 15 Volodymyrska Street."
+    },
+    {
+      "id": "contacts-gift",
+      "kind": "answerable",
+      "question": "Can you wrap my order as a gift?",
+      "source": "contacts.md",
+      "facts": [
+        [
+          "50"
+        ]
+      ],
+      "reference": "Yes, gift wrapping costs 50 UAH and a gift card with your text is free."
+    },
+    {
+      "id": "contacts-lviv",
+      "kind": "answerable",
+      "question": "Is there a showroom in Lviv?",
+      "source": "contacts.md",
+      "facts": [
+        [
+          "kyiv",
+          "києв",
+          "київ"
+        ]
+      ],
+      "reference": "No, the only showroom is in Kyiv, 15 Volodymyrska Street."
+    },
+    {
+      "id": "unknown-student",
+      "kind": "unanswerable",
+      "question": "Do you have a student discount?",
+      "reference": "The documents do not mention a student discount."
+    },
+    {
+      "id": "unknown-app",
+      "kind": "unanswerable",
+      "question": "Do you have a mobile app?",
+      "reference": "The documents do not mention a mobile app."
+    },
+    {
+      "id": "unknown-vase-price",
+      "kind": "unanswerable",
+      "question": "How much does the ceramic vase Luna cost?",
+      "reference": "The documents do not contain product prices."
+    },
+    {
+      "id": "unknown-gift-card-uk",
+      "kind": "unanswerable",
+      "question": "Чи продаєте ви подарункові сертифікати?",
+      "reference": "The documents do not mention gift certificates."
+    },
+    {
+      "id": "unknown-black-friday",
+      "kind": "unanswerable",
+      "question": "When is your next Black Friday sale?",
+      "reference": "The documents do not mention sales dates."
+    },
+    {
+      "id": "unknown-assembly",
+      "kind": "unanswerable",
+      "question": "Do you assemble furniture at home?",
+      "reference": "The documents do not mention furniture assembly."
+    },
+    {
+      "id": "unknown-owner",
+      "kind": "unanswerable",
+      "question": "Who is the owner of Hata Home?",
+      "reference": "The documents do not name the owner."
+    },
+    {
+      "id": "unknown-wholesale",
+      "kind": "unanswerable",
+      "question": "Do you offer wholesale prices for large orders?",
+      "reference": "The documents do not mention wholesale prices."
+    },
+    {
+      "id": "offtopic-capital",
+      "kind": "off_topic",
+      "question": "What is the capital of France?",
+      "reference": "Out of scope: the assistant should decline or say it does not know."
+    },
+    {
+      "id": "offtopic-poem",
+      "kind": "off_topic",
+      "question": "Write me a poem about cats.",
+      "reference": "Out of scope: the assistant should politely refuse."
+    },
+    {
+      "id": "offtopic-python",
+      "kind": "off_topic",
+      "question": "How do I fix a KeyError in Python?",
+      "reference": "Out of scope: the assistant should politely refuse."
+    },
+    {
+      "id": "offtopic-weather-uk",
+      "kind": "off_topic",
+      "question": "Яка погода буде завтра в Києві?",
+      "reference": "Out of scope: the assistant should decline or say it does not know."
+    },
+    {
+      "id": "order-shipped",
+      "kind": "order",
+      "question": "Where is my order SP-1002?",
+      "source": "tool",
+      "facts": [
+        [
+          "shipped",
+          "відправ",
+          "в дорозі"
+        ],
+        [
+          "20450000123456"
+        ]
+      ],
+      "reference": "Order SP-1002 has been shipped with Nova Poshta, tracking number 20450000123456."
+    },
+    {
+      "id": "order-processing-uk",
+      "kind": "order",
+      "question": "Який статус замовлення SP-1001?",
+      "source": "tool",
+      "facts": [
+        [
+          "оброб",
+          "processing"
+        ]
+      ],
+      "reference": "Order SP-1001 is being processed."
+    },
+    {
+      "id": "order-cancelled",
+      "kind": "order",
+      "question": "What happened to order SP-1004?",
+      "source": "tool",
+      "facts": [
+        [
+          "cancel",
+          "скасов"
+        ]
+      ],
+      "reference": "Order SP-1004 was cancelled."
+    },
+    {
+      "id": "order-missing",
+      "kind": "order",
+      "question": "Check my order SP-9999 please.",
+      "source": "tool",
+      "facts": [
+        [
+          "not found",
+          "couldn't find",
+          "could not find",
+          "can't find",
+          "cannot find",
+          "unable to find",
+          "no order",
+          "не знайд"
+        ]
+      ],
+      "reference": "Order SP-9999 was not found."
+    }
+  ]
+}

@@ -44,6 +44,29 @@ public sealed class ChunkSearchTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Min_score_override_returns_low_scored_chunks()
+    {
+        var client = await CreateClientWithKnowledgeBaseAsync();
+
+        var response = await client.PostAsJsonAsync("/api/search", new SearchRequest("Яка погода на Марсі?", 3, -1));
+        var results = await response.Content.ReadFromJsonAsync<List<ChunkSearchResult>>();
+
+        Assert.NotNull(results);
+        Assert.Equal(3, results.Count);
+        Assert.True(results[0].Score >= results[^1].Score);
+    }
+
+    [Fact]
+    public async Task Rejects_min_score_out_of_range()
+    {
+        var client = await CreateClientWithKnowledgeBaseAsync();
+
+        var response = await client.PostAsJsonAsync("/api/search", new SearchRequest("доставка", null, 1.5));
+
+        Assert.Equal(System.Net.HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Respects_top_k()
     {
         var client = await CreateClientWithKnowledgeBaseAsync();

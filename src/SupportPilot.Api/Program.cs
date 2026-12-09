@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Serilog;
+using Serilog.Core;
 using Serilog.Formatting.Compact;
 using Serilog.Formatting.Display;
 using SupportPilot.Api.Auth;
@@ -31,6 +32,8 @@ using SupportPilot.Infrastructure.Usage;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton<ILogEventEnricher, RoutePathEnricher>();
 builder.Services.AddSerilog((services, configuration) => configuration
     .ReadFrom.Configuration(builder.Configuration)
     .ReadFrom.Services(services)

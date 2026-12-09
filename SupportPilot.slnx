@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/evals/">
+    <Project Path="evals/SupportPilot.Evals/SupportPilot.Evals.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/SupportPilot.Api/SupportPilot.Api.csproj" />
     <Project Path="src/SupportPilot.Domain/SupportPilot.Domain.csproj" />
