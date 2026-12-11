@@ -231,6 +231,7 @@ Production is one Docker image and one Compose stack (see [`deploy/`](deploy/REA
 - The arm64 and amd64 images are cross-compiled without emulation and pushed to GitHub Container Registry by the `Docker` workflow on every push to `main`.
 - `deploy/docker-compose.prod.yml` runs PostgreSQL with pgvector (not exposed), the API, Caddy with automatic HTTPS from Let's Encrypt and a backup container that runs `pg_dump` daily and keeps 7 days.
 - The API applies EF Core migrations on startup (`Database:MigrateOnStartup`). Secrets come only from environment variables in a `.env` file on the server.
+- The live demo runs on the free tiers of Render and Neon: `render.yaml` is a Render Blueprint that builds the same `Dockerfile` on every push to `main`, and the database is a Neon serverless Postgres with pgvector. The connection string can be given as a `postgresql://` URL, which the API converts to the Npgsql format. Trade-off: the free web service sleeps after 15 minutes without traffic, so the first request after a pause takes about a minute.
 
 ## Tests
 

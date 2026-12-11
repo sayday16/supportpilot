@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: supportpilot
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
+      - key: DOTNET_gcServer
+        value: "0"
+      - key: Database__MigrateOnStartup
+        value: "true"
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: AiProvider__ApiKey
+        sync: false
+      - key: Jwt__SigningKey
+        generateValue: true
+      - key: DemoShop__ApiKey
+        generateValue: true
