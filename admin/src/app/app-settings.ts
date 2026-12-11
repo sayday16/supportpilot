@@ -1,4 +1,6 @@
+const origin = window.location.origin;
+
 export const appSettings = {
-  publicApiUrl: 'http://localhost:5271',
-  widgetScriptUrl: 'http://localhost:5271/widget.js',
+  publicApiUrl: origin,
+  widgetScriptUrl: `${origin}/widget.js`,
 };

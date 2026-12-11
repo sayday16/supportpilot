@@ -7,6 +7,7 @@ using SupportPilot.Api.Auth;
 using SupportPilot.Api.Chat;
 using SupportPilot.Api.DemoShop;
 using SupportPilot.Api.Documents;
+using SupportPilot.Api.Hosting;
 using SupportPilot.Api.Logging;
 using SupportPilot.Api.OpenApi;
 using SupportPilot.Api.RateLimiting;
@@ -43,8 +44,8 @@ builder.Services.AddSerilog((services, configuration) => configuration
         ? new MessageTemplateTextFormatter("[{Timestamp:HH:mm:ss} {Level:u3}] {CorrelationId} {SourceContext}: {Message:lj}{NewLine}{Exception}")
         : new RenderedCompactJsonFormatter()));
 
-var connectionString = builder.Configuration.GetConnectionString("Default")
-    ?? throw new InvalidOperationException("Connection string 'Default' is not configured.");
+var connectionString = PostgresConnectionString.Normalize(builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("Connection string 'Default' is not configured."));
 
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddHttpContextAccessor();
@@ -127,6 +128,8 @@ builder.Services.AddHealthChecks()
 
 var app = builder.Build();
 
+await app.MigrateDatabaseAsync();
+
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseSerilogRequestLogging(options => options.EnrichDiagnosticContext = RequestLogEnricher.Enrich);
 app.UseExceptionHandler();
@@ -142,6 +145,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseCors();
 app.UseAuthentication();
 app.UseRateLimiter();
@@ -158,5 +163,6 @@ app.MapWidgetEndpoints();
 app.MapUsageEndpoints();
 app.MapToolEndpoints();
 app.MapDemoShopEndpoints();
+app.MapAdminApp();
 
-app.Run();
+await app.RunAsync();

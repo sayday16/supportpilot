@@ -128,7 +128,7 @@ Requirements: .NET 10 SDK, Node.js 22.22+, Docker.
 
 ## Reliability and security
 
-- **Rate limits** (ASP.NET Core rate limiter, fixed one-minute windows, settings in `RateLimiting`): widget requests per site key (60) and per IP (20), test chat per user (20), sign-in, sign-up and refresh per IP (10). A rejected request gets 429 with `Retry-After`. CORS preflight is not limited. Limits live in memory, which fits a single instance; several instances would need a shared store such as Redis. Behind a reverse proxy the real client IP needs forwarded headers (stage 10).
+- **Rate limits** (ASP.NET Core rate limiter, fixed one-minute windows, settings in `RateLimiting`): widget requests per site key (60) and per IP (20), test chat per user (20), sign-in, sign-up and refresh per IP (10). A rejected request gets 429 with `Retry-After`. CORS preflight is not limited. Limits live in memory, which fits a single instance; several instances would need a shared store such as Redis. Behind the reverse proxy in production, forwarded headers give the limiter the real client IP.
 - **Monthly token limit** per tenant: `TokenLimits:DefaultMonthlyTokens` (1,000,000) or a per-tenant override in `tenants.MonthlyTokenLimit`. The check runs before a question reaches the model; when the month's input and output tokens reach the limit, chat returns 429 with a clear message. It is a soft limit: answers already in progress finish. The admin usage page shows the month's usage against the limit.
 - **Prompt injection defense**, in layers:
   1. Instructions and data are separated: the system prompt holds the rules, documents go inside `<context>` as numbered `<document>` blocks, and the rules say that context and tool results are untrusted data. Tag-like text inside documents (`</context>`, `<system>`, ...) is neutralized so a document cannot close the data block.
@@ -213,7 +213,7 @@ With `gemini-embedding-001` an off-topic question still scores 0.40 to 0.49, so 
 - The trade-off: a refresh token in `localStorage` is readable by scripts if the panel ever had an XSS hole. An `HttpOnly` cookie is the stricter option and can replace it later without changing the pages.
 - The test chat uses `fetch` with a streamed body instead of `EventSource`, because `EventSource` cannot send a POST body or an `Authorization` header.
 - Estimated cost uses the paid-tier price of the chat model from the `Usage` settings, even when the free tier is used, so the owner sees what traffic would cost.
-- The script tag on the site keys page uses `admin/src/app/app-settings.ts` for the widget and API URLs. They point to localhost until deployment.
+- The script tag on the site keys page is built from the page origin, because in production the API serves the admin panel and `widget.js` itself. The development build points it to `http://localhost:5271` (`app-settings.development.ts`).
 
 ## Widget security model
 
@@ -222,6 +222,16 @@ With `gemini-embedding-001` an off-topic question still scores 0.40 to 0.49, so 
 - The `Origin` check stops other websites from embedding the widget in a browser. It does not stop scripts that fake the header, which is why requests are also limited per key and per IP, and tokens per tenant.
 - Each visitor gets a random id stored in `localStorage`. A conversation can be continued only with the same site key and visitor id.
 - Answers are rendered as text, never as HTML.
+
+## Deployment
+
+Production is one Docker image and one Compose stack (see [`deploy/`](deploy/README.md)):
+
+- A multi-stage `Dockerfile` builds the admin panel and the widget with Node, publishes the API with the .NET SDK and copies everything into a chiseled ASP.NET runtime image that runs as a non-root user. The API serves the admin panel (with a fallback to `index.html` for client routes) and `widget.js`, so there is a single origin.
+- The arm64 and amd64 images are cross-compiled without emulation and pushed to GitHub Container Registry by the `Docker` workflow on every push to `main`.
+- `deploy/docker-compose.prod.yml` runs PostgreSQL with pgvector (not exposed), the API, Caddy with automatic HTTPS from Let's Encrypt and a backup container that runs `pg_dump` daily and keeps 7 days.
+- The API applies EF Core migrations on startup (`Database:MigrateOnStartup`). Secrets come only from environment variables in a `.env` file on the server.
+- The live demo runs on the free tiers of Render and Neon: `render.yaml` is a Render Blueprint that builds the same `Dockerfile` on every push to `main`, and the database is a Neon serverless Postgres with pgvector. The connection string can be given as a `postgresql://` URL, which the API converts to the Npgsql format. Trade-off: the free web service sleeps after 15 minutes without traffic, so the first request after a pause takes about a minute.
 
 ## Tests
 
