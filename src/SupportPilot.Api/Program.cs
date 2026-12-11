@@ -44,8 +44,8 @@ builder.Services.AddSerilog((services, configuration) => configuration
         ? new MessageTemplateTextFormatter("[{Timestamp:HH:mm:ss} {Level:u3}] {CorrelationId} {SourceContext}: {Message:lj}{NewLine}{Exception}")
         : new RenderedCompactJsonFormatter()));
 
-var connectionString = builder.Configuration.GetConnectionString("Default")
-    ?? throw new InvalidOperationException("Connection string 'Default' is not configured.");
+var connectionString = PostgresConnectionString.Normalize(builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("Connection string 'Default' is not configured."));
 
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddHttpContextAccessor();
