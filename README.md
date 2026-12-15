@@ -2,7 +2,56 @@
 
 AI customer support assistant for small businesses. An owner uploads documents (FAQ, price list, delivery terms) and gets a chat widget that answers customers only from those documents, cites sources and says "I don't know" when the answer is not there.
 
-> Work in progress. The project is built in stages; see the roadmap below.
+**Live demo:** https://supportpilot-00bo.onrender.com (free hosting, the first request after a pause can take up to a minute while the service wakes up).
+
+![Chat widget on a demo shop page](docs/screenshots/widget.jpg)
+
+| Test chat in the admin panel | Knowledge base documents |
+| --- | --- |
+| ![Test chat](docs/screenshots/test-chat.jpg) | ![Documents](docs/screenshots/documents.jpg) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Browser
+        W[Widget script<br>Shadow DOM]
+        A[Admin panel<br>Angular]
+    end
+    subgraph API[ASP.NET Core API]
+        P[Public widget API<br>site key + Origin check]
+        M[Admin API<br>JWT, tenant filter]
+        C[Chat pipeline<br>search, prompt, tools]
+        I[Ingestion worker<br>extract, chunk, embed]
+    end
+    DB[(PostgreSQL<br>+ pgvector)]
+    LLM[LLM provider<br>OpenAI-compatible]
+    SHOP[Business orders API]
+
+    W -- SSE --> P --> C
+    A -- REST, SSE --> M --> C
+    M -- upload --> I
+    I -- embeddings --> LLM
+    I --> DB
+    C -- vector search --> DB
+    C -- chat, embeddings --> LLM
+    C -- get_order_status --> SHOP
+```
+
+1. The owner uploads documents in the admin panel. A background worker extracts the text, splits it into overlapping token chunks, gets embeddings and stores them in pgvector.
+2. A customer asks a question in the widget. The API checks the site key and the page origin, finds the closest chunks of that tenant, builds a prompt with numbered sources and streams the answer back over Server-Sent Events.
+3. If the question is about an order, the model calls the `get_order_status` tool, and the API calls the business's own orders API with its encrypted key.
+4. Every message stores its sources, token usage and tool calls, so the owner sees the history and the cost.
+
+## Decisions and trade-offs
+
+- **One deployable.** The API serves the admin panel and `widget.js`, so production is one image and one origin. A separate CDN for the widget would be faster but adds another moving part.
+- **pgvector instead of a vector database.** Documents, chunks, conversations and vectors stay in one PostgreSQL with one backup. A dedicated vector store would scale further, but a small business has thousands of chunks, not millions.
+- **Shared tables with a tenant filter.** All tenants share tables and an EF Core global query filter adds the tenant id to every query. Cheaper than a database per tenant; isolation is covered by integration tests.
+- **Answers only from the documents.** The prompt forbids outside knowledge, requires citations and a "don't know" answer, and a relevance threshold drops weak context. Fewer answers, but no made-up delivery prices.
+- **Provider behind an abstraction.** Chat and embeddings go through Microsoft.Extensions.AI and an OpenAI-compatible endpoint, so switching from Gemini to another provider is a configuration change. Tests use fake providers and never call a real model.
+- **Evals before tuning.** The relevance threshold and prompt changes are measured on a golden set with deterministic checks and an LLM judge instead of being tuned by eye.
+- **Free hosting.** Render and Neon free tiers cost nothing but sleep when idle. The Compose stack in `deploy/` runs the same image on any VM with Caddy and daily backups when always-on hosting is needed.
 
 ## Tech stack
 
@@ -14,9 +63,9 @@ AI customer support assistant for small businesses. An owner uploads documents (
 - xUnit, Testcontainers, WebApplicationFactory
 - Angular 22 admin panel with Angular Material, signals and standalone components, Vitest
 - TypeScript widget built with Vite (Shadow DOM, no framework), Vitest
-- Docker Compose, GitHub Actions
+- Docker, Docker Compose, GitHub Actions; Render and Neon for the live demo
 
-## Features so far
+## Features
 
 - Owner registration that creates a tenant, JWT access tokens, refresh token rotation with reuse detection
 - Multi-tenancy with a global EF Core query filter and isolation tests
@@ -267,4 +316,4 @@ npm test
 - [x] Stage 7. Tool calling
 - [x] Stage 8. Reliability and security
 - [x] Stage 9. Evals
-- [ ] Stage 10. Deployment
+- [x] Stage 10. Deployment
