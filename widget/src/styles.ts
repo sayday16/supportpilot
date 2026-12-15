@@ -1,13 +1,20 @@
 export const styles = `
 :host {
   all: initial;
-  --sp-accent: #2563eb;
-  --sp-accent-text: #ffffff;
-  --sp-bg: #ffffff;
-  --sp-text: #111827;
-  --sp-muted: #6b7280;
-  --sp-bubble: #f3f4f6;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sp-accent: #22d3ee;
+  --sp-accent-text: #062b33;
+  --sp-user: #db2777;
+  --sp-user-text: #ffffff;
+  --sp-header: #1e293b;
+  --sp-header-text: #f0abfc;
+  --sp-border: #22304a;
+  --sp-chip: #0e2f3a;
+  --sp-chip-text: #67e8f9;
+  --sp-bg: #131b2e;
+  --sp-text: #e2e8f0;
+  --sp-muted: #94a3b8;
+  --sp-bubble: #1e293b;
+  font-family: "Space Grotesk", Onest, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   line-height: 1.45;
   color: var(--sp-text);
@@ -51,6 +58,7 @@ export const styles = `
   flex-direction: column;
   background: var(--sp-bg);
   border-radius: 14px;
+  border: 1px solid var(--sp-border);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
   overflow: hidden;
 }
@@ -64,9 +72,9 @@ export const styles = `
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
-  background: var(--sp-accent);
-  color: var(--sp-accent-text);
-  font-weight: 600;
+  background: var(--sp-header);
+  color: var(--sp-header-text);
+  font-weight: 700;
 }
 
 .close {
@@ -97,19 +105,21 @@ export const styles = `
 
 .message.user {
   align-self: flex-end;
-  background: var(--sp-accent);
-  color: var(--sp-accent-text);
+  background: var(--sp-user);
+  color: var(--sp-user-text);
+  border-bottom-right-radius: 4px;
 }
 
 .message.assistant {
   align-self: flex-start;
   background: var(--sp-bubble);
+  border-bottom-left-radius: 4px;
 }
 
 .message.error {
   align-self: flex-start;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: #4c0519;
+  color: #fecdd3;
 }
 
 .message.pending::after {
@@ -120,25 +130,25 @@ export const styles = `
 .sources {
   margin-top: 6px;
   font-size: 12px;
-  color: var(--sp-muted);
+  color: var(--sp-chip-text);
 }
 
 .form {
   display: flex;
   gap: 8px;
   padding: 12px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--sp-border);
 }
 
 .input {
   flex: 1;
   min-width: 0;
   padding: 9px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--sp-border);
   border-radius: 10px;
   font: inherit;
   color: inherit;
-  background: #ffffff;
+  background: #0b1020;
 }
 
 .input:focus {
@@ -153,7 +163,7 @@ export const styles = `
   background: var(--sp-accent);
   color: var(--sp-accent-text);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 

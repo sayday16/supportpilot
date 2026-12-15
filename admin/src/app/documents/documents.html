@@ -10,6 +10,31 @@
   The assistant answers only from these documents. Supported: TXT, MD, PDF, DOCX up to 10 MB.
 </p>
 
+@if (documents().length > 0) {
+  <div class="stats">
+    <div class="stat stat-cyan">
+      <span class="stat-label">Documents</span>
+      <span class="stat-value">{{ stats().total }}</span>
+      <span class="stat-note">in the knowledge base</span>
+    </div>
+    <div class="stat stat-green">
+      <span class="stat-label">Ready</span>
+      <span class="stat-value">{{ stats().ready }}</span>
+      <span class="stat-note">used in answers</span>
+    </div>
+    <div class="stat stat-amber">
+      <span class="stat-label">In progress</span>
+      <span class="stat-value">{{ stats().inProgress }}</span>
+      <span class="stat-note">{{ stats().failed }} failed</span>
+    </div>
+    <div class="stat stat-pink">
+      <span class="stat-label">Total size</span>
+      <span class="stat-value">{{ stats().totalKb | number: '1.0-1' }}</span>
+      <span class="stat-note">KB</span>
+    </div>
+  </div>
+}
+
 @if (loading() || uploading()) {
   <mat-progress-bar mode="indeterminate" />
 }

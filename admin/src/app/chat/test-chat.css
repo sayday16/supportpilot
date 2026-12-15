@@ -3,8 +3,9 @@
   flex-direction: column;
   height: calc(100vh - 240px);
   min-height: 360px;
-  border: 1px solid var(--mat-sys-outline-variant);
+  border: 1px solid var(--neon-border);
   border-radius: 12px;
+  background: var(--neon-card);
 }
 
 .log {
@@ -20,13 +21,18 @@
   max-width: 75%;
   padding: 10px 14px;
   border-radius: 12px;
-  background: var(--mat-sys-surface-container);
+  background: #1e293b;
 }
 
 .bubble.user {
   align-self: flex-end;
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
+  background: var(--neon-pink);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble:not(.user) {
+  border-bottom-left-radius: 4px;
 }
 
 .bubble p {
@@ -43,9 +49,11 @@
 
 .source {
   font: var(--mat-sys-label-small);
-  padding: 2px 8px;
-  border-radius: 8px;
-  background: var(--mat-sys-surface-container-highest);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--neon-cyan-soft);
+  color: var(--neon-cyan-text);
 }
 
 .tokens {
