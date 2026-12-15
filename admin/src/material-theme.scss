@@ -2,25 +2,75 @@
 
 html {
   height: 100%;
+  color-scheme: dark;
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        theme-type: dark,
+        primary: mat.$cyan-palette,
+        tertiary: mat.$magenta-palette,
       ),
-      typography: Roboto,
+      typography: 'Space Grotesk',
       density: 0,
     )
   );
+  @include mat.theme-overrides(
+    (
+      primary: #22d3ee,
+      on-primary: #062b33,
+      primary-container: #0e2f3a,
+      on-primary-container: #67e8f9,
+      tertiary: #f472b6,
+      on-tertiary: #3b0d2e,
+      tertiary-container: #3b0d2e,
+      on-tertiary-container: #f9a8d4,
+      secondary: #f9a8d4,
+      on-secondary: #3b0d2e,
+      secondary-container: #1e293b,
+      on-secondary-container: #e2e8f0,
+      surface: #0b1020,
+      surface-variant: #1a2338,
+      surface-bright: #26334a,
+      surface-dim: #0b1020,
+      background: #0b1020,
+      on-surface: #e2e8f0,
+      on-surface-variant: #94a3b8,
+      surface-container-lowest: #080c18,
+      surface-container-low: #0f172a,
+      surface-container: #131b2e,
+      surface-container-high: #1e293b,
+      surface-container-highest: #26334a,
+      outline: #3a4a6b,
+      outline-variant: #22304a,
+      error: #fb7185,
+      on-error: #3b0a14,
+      error-container: #4c1220,
+      on-error-container: #fecdd3,
+    )
+  );
+
+  --sp-cyan: #22d3ee;
+  --sp-cyan-soft: #67e8f9;
+  --sp-cyan-bg: #0e2f3a;
+  --sp-pink: #db2777;
+  --sp-pink-soft: #f9a8d4;
+  --sp-pink-bg: #3b0d2e;
+  --sp-amber-soft: #fcd34d;
+  --sp-amber-bg: #2a1f05;
+  --sp-green-soft: #86efac;
+  --sp-green-bg: #13301f;
+  --sp-red-soft: #fda4af;
+  --sp-red-bg: #4c1220;
 }
 
 body {
-  color-scheme: light;
-
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
-
   margin: 0;
   height: 100%;
+}
+
+a {
+  color: var(--sp-cyan);
 }

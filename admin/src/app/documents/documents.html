@@ -10,6 +10,29 @@
   The assistant answers only from these documents. Supported: TXT, MD, PDF, DOCX up to 10 MB.
 </p>
 
+<div class="stats">
+  <div class="stat stat-cyan">
+    <span class="stat-label">Documents</span>
+    <span class="stat-value">{{ documents().length }}</span>
+    <span class="stat-note">{{ readyCount() }} ready</span>
+  </div>
+  <div class="stat stat-pink">
+    <span class="stat-label">Site keys</span>
+    <span class="stat-value">{{ activeKeys() ?? '–' }}</span>
+    <span class="stat-note">active</span>
+  </div>
+  <div class="stat stat-amber">
+    <span class="stat-label">Conversations</span>
+    <span class="stat-value">{{ usage() ? (usage()!.conversations | number) : '–' }}</span>
+    <span class="stat-note">last 30 days</span>
+  </div>
+  <div class="stat stat-green">
+    <span class="stat-label">Tokens</span>
+    <span class="stat-value">{{ usage() ? (usage()!.month.used | number) : '–' }}</span>
+    <span class="stat-note">this month</span>
+  </div>
+</div>
+
 @if (loading() || uploading()) {
   <mat-progress-bar mode="indeterminate" />
 }
@@ -32,8 +55,8 @@
       <th mat-header-cell *matHeaderCellDef>Status</th>
       <td mat-cell *matCellDef="let document">
         <span
-          class="status"
-          [class]="'status-' + document.status.toLowerCase()"
+          class="pill status"
+          [class]="statusPill(document.status)"
           [matTooltip]="document.error ?? ''"
           [matTooltipDisabled]="!document.error"
         >

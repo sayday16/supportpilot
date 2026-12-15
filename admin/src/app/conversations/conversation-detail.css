@@ -7,14 +7,15 @@
 article {
   max-width: 720px;
   padding: 12px 16px;
-  border-radius: 12px;
-  background: var(--mat-sys-surface-container);
+  border-radius: 12px 12px 12px 4px;
+  background: var(--mat-sys-surface-container-high);
 }
 
 article.user {
   align-self: flex-end;
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
+  border-radius: 12px 12px 4px 12px;
+  background: var(--sp-pink);
+  color: #fff;
 }
 
 header {

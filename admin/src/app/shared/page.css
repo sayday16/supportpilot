@@ -2,13 +2,16 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .page-header h1 {
   margin: 0;
   flex: 1;
-  font: var(--mat-sys-headline-small);
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .muted {
@@ -23,4 +26,104 @@
 
 table {
   width: 100%;
+}
+
+table.mat-mdc-table {
+  background: var(--mat-sys-surface-container);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th.mat-mdc-header-cell {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 12px;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-note {
+  font-size: 13px;
+}
+
+.stat-cyan {
+  background: var(--sp-cyan-bg);
+  color: var(--sp-cyan-soft);
+}
+
+.stat-pink {
+  background: var(--sp-pink-bg);
+  color: var(--sp-pink-soft);
+}
+
+.stat-amber {
+  background: var(--sp-amber-bg);
+  color: var(--sp-amber-soft);
+}
+
+.stat-green {
+  background: var(--sp-green-bg);
+  color: var(--sp-green-soft);
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.pill-green {
+  background: var(--sp-green-bg);
+  color: var(--sp-green-soft);
+}
+
+.pill-amber {
+  background: var(--sp-amber-bg);
+  color: var(--sp-amber-soft);
+}
+
+.pill-red {
+  background: var(--sp-red-bg);
+  color: var(--sp-red-soft);
+}
+
+.pill-cyan {
+  background: var(--sp-cyan-bg);
+  color: var(--sp-cyan-soft);
+}
+
+.pill-pink {
+  background: var(--sp-pink-bg);
+  color: var(--sp-pink-soft);
 }

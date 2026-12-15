@@ -7,13 +7,22 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { firstValueFrom } from 'rxjs';
-import { DocumentItem } from '../core/api.models';
+import { DocumentItem, DocumentStatus, UsageSummary } from '../core/api.models';
 import { ConfirmDialog, ConfirmDialogData } from '../shared/confirm-dialog';
 import { Notifier } from '../shared/notifier';
+import { SiteKeysService } from '../site-keys/site-keys.service';
+import { UsageService } from '../usage/usage.service';
 import { DocumentsService } from './documents.service';
 
 export const ACCEPTED_FILES = '.txt,.md,.pdf,.docx';
 export const POLL_INTERVAL_MS = 2000;
+
+const STATUS_PILLS: Record<DocumentStatus, string> = {
+  Ready: 'pill-green',
+  Pending: 'pill-amber',
+  Processing: 'pill-amber',
+  Failed: 'pill-red',
+};
 
 @Component({
   selector: 'app-documents',
@@ -33,6 +42,8 @@ export class Documents implements OnInit {
   private readonly service = inject(DocumentsService);
   private readonly dialog = inject(MatDialog);
   private readonly notifier = inject(Notifier);
+  private readonly siteKeys = inject(SiteKeysService);
+  private readonly usageService = inject(UsageService);
   private pollTimer: ReturnType<typeof setTimeout> | undefined;
 
   protected readonly accept = ACCEPTED_FILES;
@@ -40,6 +51,11 @@ export class Documents implements OnInit {
   protected readonly documents = signal<DocumentItem[]>([]);
   protected readonly loading = signal(true);
   protected readonly uploading = signal(false);
+  protected readonly activeKeys = signal<number | null>(null);
+  protected readonly usage = signal<UsageSummary | null>(null);
+  protected readonly readyCount = computed(
+    () => this.documents().filter((d) => d.status === 'Ready').length,
+  );
   protected readonly inProgress = computed(() =>
     this.documents().some((d) => d.status === 'Pending' || d.status === 'Processing'),
   );
@@ -50,6 +66,11 @@ export class Documents implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    void this.loadStats();
+  }
+
+  protected statusPill(status: DocumentStatus): string {
+    return `pill status ${STATUS_PILLS[status]}`;
   }
 
   protected async upload(input: HTMLInputElement): Promise<void> {
@@ -89,6 +110,19 @@ export class Documents implements OnInit {
       this.notifier.info(`${document.fileName} deleted`);
     } catch (error) {
       this.notifier.error(error);
+    }
+  }
+
+  private async loadStats(): Promise<void> {
+    try {
+      const [keys, usage] = await Promise.all([
+        firstValueFrom(this.siteKeys.list()),
+        firstValueFrom(this.usageService.summary(30)),
+      ]);
+      this.activeKeys.set(keys.filter((k) => k.isActive).length);
+      this.usage.set(usage);
+    } catch {
+      this.activeKeys.set(null);
     }
   }
 

@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DocumentItem, DocumentStatus } from '../core/api.models';
 import { Documents, POLL_INTERVAL_MS } from './documents';
 import { DocumentsService } from './documents.service';
+import { SiteKeysService } from '../site-keys/site-keys.service';
+import { UsageService } from '../usage/usage.service';
 
 function documentWith(status: DocumentStatus): DocumentItem {
   return {
@@ -26,7 +28,11 @@ describe('Documents', () => {
     list = vi.fn();
     TestBed.configureTestingModule({
       imports: [Documents],
-      providers: [{ provide: DocumentsService, useValue: { list } }],
+      providers: [
+        { provide: DocumentsService, useValue: { list } },
+        { provide: SiteKeysService, useValue: { list: () => of([]) } },
+        { provide: UsageService, useValue: { summary: () => throwError(() => new Error('off')) } },
+      ],
     });
   });
 

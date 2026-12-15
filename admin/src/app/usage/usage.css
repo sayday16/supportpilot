@@ -36,3 +36,33 @@
 .limit .muted {
   font: var(--mat-sys-body-small);
 }
+
+.tiles mat-card:nth-child(1) {
+  --mat-card-outlined-container-color: var(--sp-cyan-bg);
+  color: var(--sp-cyan-soft);
+}
+
+.tiles mat-card:nth-child(2) {
+  --mat-card-outlined-container-color: var(--sp-pink-bg);
+  color: var(--sp-pink-soft);
+}
+
+.tiles mat-card:nth-child(3) {
+  --mat-card-outlined-container-color: var(--sp-amber-bg);
+  color: var(--sp-amber-soft);
+}
+
+.tiles mat-card:nth-child(4) {
+  --mat-card-outlined-container-color: var(--sp-green-bg);
+  color: var(--sp-green-soft);
+}
+
+.tiles mat-card {
+  --mat-card-outlined-outline-color: transparent;
+}
+
+.tiles .tile-label,
+.tiles .muted {
+  color: inherit;
+  opacity: 0.85;
+}

@@ -36,8 +36,8 @@ form.test button {
 }
 
 .result.ok {
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
+  background: var(--sp-green-bg);
+  color: var(--sp-green-soft);
 }
 
 dl {

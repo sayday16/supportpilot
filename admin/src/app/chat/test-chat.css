@@ -3,6 +3,8 @@
   flex-direction: column;
   height: calc(100vh - 240px);
   min-height: 360px;
+  margin-top: 16px;
+  background: var(--mat-sys-surface-container);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 12px;
 }
@@ -19,14 +21,15 @@
 .bubble {
   max-width: 75%;
   padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--mat-sys-surface-container);
+  border-radius: 12px 12px 12px 4px;
+  background: var(--mat-sys-surface-container-high);
 }
 
 .bubble.user {
   align-self: flex-end;
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
+  border-radius: 12px 12px 4px 12px;
+  background: var(--sp-pink);
+  color: #fff;
 }
 
 .bubble p {
@@ -42,10 +45,12 @@
 }
 
 .source {
-  font: var(--mat-sys-label-small);
-  padding: 2px 8px;
-  border-radius: 8px;
-  background: var(--mat-sys-surface-container-highest);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sp-cyan-bg);
+  color: var(--sp-cyan-soft);
 }
 
 .tokens {

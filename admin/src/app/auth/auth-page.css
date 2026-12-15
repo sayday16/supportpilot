@@ -10,6 +10,14 @@
 mat-card {
   width: 100%;
   max-width: 400px;
+  --mat-card-outlined-container-color: var(--mat-sys-surface-container);
+  border-top: 4px solid var(--sp-cyan);
+}
+
+mat-card-title {
+  color: var(--sp-cyan);
+  font-size: 24px;
+  font-weight: 700;
 }
 
 form {
