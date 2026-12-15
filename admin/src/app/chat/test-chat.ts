@@ -5,6 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MessageSource } from '../core/api.models';
+import { citedSources } from '../core/sources';
 import { ChatApi } from './chat-api';
 
 export interface ChatLine {
@@ -31,6 +32,7 @@ export class TestChat {
   protected readonly streaming = signal(false);
   protected readonly conversationId = signal<string | null>(null);
   protected draft = '';
+  protected readonly citedSources = citedSources;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.abort?.abort());
