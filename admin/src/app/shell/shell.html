@@ -1,13 +1,9 @@
-<mat-toolbar>
-  <span class="brand">SupportPilot</span>
-  <span class="spacer"></span>
-  <span class="email">{{ auth.user()?.email }}</span>
-  <button mat-icon-button aria-label="Sign out" (click)="auth.logout()">
-    <mat-icon>logout</mat-icon>
-  </button>
-</mat-toolbar>
 <mat-sidenav-container>
   <mat-sidenav mode="side" opened>
+    <div class="brand">
+      <span class="logo"><mat-icon>chat_bubble</mat-icon></span>
+      <span class="brand-name">SupportPilot</span>
+    </div>
     <mat-nav-list>
       @for (link of links; track link.path) {
         <a
@@ -22,6 +18,12 @@
         </a>
       }
     </mat-nav-list>
+    <div class="account">
+      <span class="email">{{ auth.user()?.email }}</span>
+      <button mat-icon-button aria-label="Sign out" (click)="auth.logout()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
   </mat-sidenav>
   <mat-sidenav-content>
     <main>

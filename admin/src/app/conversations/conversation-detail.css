@@ -13,8 +13,8 @@ article {
 
 article.user {
   align-self: flex-end;
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
+  background: var(--neon-pink-soft);
+  color: var(--neon-pink-text);
 }
 
 header {

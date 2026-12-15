@@ -4,43 +4,123 @@
   height: 100vh;
 }
 
-mat-toolbar {
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
-}
-
-.brand {
-  font-weight: 500;
-}
-
-.spacer {
-  flex: 1;
-}
-
-.email {
-  font: var(--mat-sys-body-medium);
-  margin-right: 8px;
-}
-
 mat-sidenav-container {
   flex: 1;
+  --mat-sidenav-content-background-color: var(--mat-sys-surface);
 }
 
 mat-sidenav {
-  width: 220px;
+  width: 236px;
+  --mat-sidenav-container-background-color: var(--neon-sidebar);
+  --mat-sidenav-container-shape: 0;
+  border-right: 1px solid var(--neon-border);
+}
+
+mat-sidenav ::ng-deep .mat-drawer-inner-container {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 12px;
+  box-sizing: border-box;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 24px;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--neon-cyan);
+  color: var(--neon-sidebar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--neon-cyan-text);
+}
+
+mat-nav-list {
+  --mat-list-active-indicator-color: #1e293b;
+  --mat-list-active-indicator-shape: 10px;
+  --mat-list-list-item-label-text-color: #94a3b8;
+  --mat-list-list-item-leading-icon-color: #94a3b8;
+  --mat-list-list-item-hover-label-text-color: #e2e8f0;
+}
+
+mat-nav-list a {
+  margin-bottom: 4px;
+}
+
+mat-nav-list a.mdc-list-item--activated {
+  --mat-list-list-item-label-text-color: var(--neon-cyan);
+  --mat-list-list-item-hover-label-text-color: var(--neon-cyan);
+  --mat-list-list-item-leading-icon-color: var(--neon-cyan);
+  --mat-list-list-item-hover-leading-icon-color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.account {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px 8px 12px;
+  border-radius: 10px;
+  background: #1e293b;
+}
+
+.email {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant);
 }
 
 main {
-  padding: 24px;
-  max-width: 1100px;
+  padding: 32px 40px;
+  max-width: 1160px;
 }
 
 @media (max-width: 720px) {
   mat-sidenav {
-    width: 64px;
+    width: 72px;
   }
 
+  .brand-name,
   [matListItemTitle],
   .email {
     display: none;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0 0 24px;
+  }
+
+  .account {
+    flex-direction: column;
+    padding: 4px;
+  }
+
+  main {
+    padding: 20px 16px;
   }
 }

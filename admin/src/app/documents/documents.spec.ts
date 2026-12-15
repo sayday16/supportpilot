@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DocumentItem, DocumentStatus } from '../core/api.models';
-import { Documents, POLL_INTERVAL_MS } from './documents';
+import { Documents, POLL_INTERVAL_MS, documentStats } from './documents';
 import { DocumentsService } from './documents.service';
 
 function documentWith(status: DocumentStatus): DocumentItem {
@@ -50,6 +50,18 @@ describe('Documents', () => {
 
     await vi.advanceTimersByTimeAsync(POLL_INTERVAL_MS * 3);
     expect(list).toHaveBeenCalledTimes(2);
+  });
+
+  it('counts documents by status and sums their size', () => {
+    const stats = documentStats([
+      documentWith('Ready'),
+      documentWith('Ready'),
+      documentWith('Processing'),
+      documentWith('Pending'),
+      documentWith('Failed'),
+    ]);
+
+    expect(stats).toEqual({ total: 5, ready: 2, inProgress: 2, failed: 1, totalKb: 10 });
   });
 
   it('shows the empty state', async () => {

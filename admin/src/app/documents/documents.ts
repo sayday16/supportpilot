@@ -15,6 +15,24 @@ import { DocumentsService } from './documents.service';
 export const ACCEPTED_FILES = '.txt,.md,.pdf,.docx';
 export const POLL_INTERVAL_MS = 2000;
 
+export interface DocumentStats {
+  total: number;
+  ready: number;
+  inProgress: number;
+  failed: number;
+  totalKb: number;
+}
+
+export function documentStats(documents: DocumentItem[]): DocumentStats {
+  return {
+    total: documents.length,
+    ready: documents.filter((d) => d.status === 'Ready').length,
+    inProgress: documents.filter((d) => d.status === 'Pending' || d.status === 'Processing').length,
+    failed: documents.filter((d) => d.status === 'Failed').length,
+    totalKb: documents.reduce((sum, d) => sum + d.sizeBytes, 0) / 1024,
+  };
+}
+
 @Component({
   selector: 'app-documents',
   imports: [
@@ -43,6 +61,7 @@ export class Documents implements OnInit {
   protected readonly inProgress = computed(() =>
     this.documents().some((d) => d.status === 'Pending' || d.status === 'Processing'),
   );
+  protected readonly stats = computed(() => documentStats(this.documents()));
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.pollTimer));

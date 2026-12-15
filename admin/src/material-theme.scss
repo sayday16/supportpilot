@@ -2,25 +2,104 @@
 
 html {
   height: 100%;
+  color-scheme: dark;
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        theme-type: dark,
+        primary: mat.$cyan-palette,
+        tertiary: mat.$magenta-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: (
+          'Space Grotesk',
+          Onest,
+          sans-serif,
+        ),
+        brand-family: (
+          'Space Grotesk',
+          Onest,
+          sans-serif,
+        ),
+      ),
       density: 0,
     )
   );
+  @include mat.theme-overrides(
+    (
+      primary: #22d3ee,
+      on-primary: #062b33,
+      primary-container: #0e2f3a,
+      on-primary-container: #a5f3fc,
+      tertiary: #f472b6,
+      on-tertiary: #3b0d2e,
+      tertiary-container: #3b0d2e,
+      on-tertiary-container: #fbcfe8,
+      surface: #0b1020,
+      surface-dim: #0b1020,
+      surface-bright: #22304a,
+      surface-variant: #1a2438,
+      background: #0b1020,
+      on-background: #e2e8f0,
+      on-surface: #e2e8f0,
+      on-surface-variant: #94a3b8,
+      secondary-container: #1e293b,
+      on-secondary-container: #a5f3fc,
+      surface-container-lowest: #080c18,
+      surface-container-low: #0f172a,
+      surface-container: #131b2e,
+      surface-container-high: #1a2438,
+      surface-container-highest: #22304a,
+      outline: #475569,
+      outline-variant: #22304a,
+      error: #fb7185,
+      on-error: #4c0519,
+      error-container: #4c0519,
+      on-error-container: #fecdd3,
+    )
+  );
+
+  --neon-cyan: #22d3ee;
+  --neon-cyan-soft: #0e2f3a;
+  --neon-cyan-text: #67e8f9;
+  --neon-pink: #db2777;
+  --neon-pink-soft: #3b0d2e;
+  --neon-pink-text: #f9a8d4;
+  --neon-amber-soft: #2a1f05;
+  --neon-amber-text: #fcd34d;
+  --neon-green-soft: #13301f;
+  --neon-green-text: #86efac;
+  --neon-sidebar: #0f172a;
+  --neon-card: #131b2e;
+  --neon-border: #22304a;
 }
 
 body {
-  color-scheme: light;
-
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
   margin: 0;
   height: 100%;
+}
+
+.mat-mdc-card {
+  --mat-card-elevated-container-color: var(--neon-card);
+  --mat-card-outlined-container-color: var(--neon-card);
+  border: 1px solid var(--neon-border);
+}
+
+.mat-mdc-table {
+  --mat-table-background-color: var(--neon-card);
+  border: 1px solid var(--neon-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mat-mdc-header-cell {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mat-sys-on-surface-variant);
 }
