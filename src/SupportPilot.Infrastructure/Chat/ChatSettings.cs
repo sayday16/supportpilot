@@ -18,6 +18,9 @@ public sealed class ChatSettings
     [Range(5, 600)]
     public int ResponseTimeoutSeconds { get; init; } = 60;
 
+    [Required, StringLength(50)]
+    public string DefaultLanguage { get; init; } = "Ukrainian";
+
     [Range(0.0, 2.0)]
     public float Temperature { get; init; } = 0.2f;
 
