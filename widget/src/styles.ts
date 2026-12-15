@@ -78,17 +78,27 @@ export const styles = `
 }
 
 .close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: none;
   background: transparent;
   color: inherit;
-  font-size: 22px;
-  line-height: 1;
   cursor: pointer;
+}
+
+.close svg {
+  width: 18px;
+  height: 18px;
 }
 
 .messages {
   flex: 1;
   overflow-y: auto;
+  scrollbar-color: var(--sp-border) transparent;
   padding: 16px;
   display: flex;
   flex-direction: column;
