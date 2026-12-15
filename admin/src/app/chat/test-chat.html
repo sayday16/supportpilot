@@ -22,9 +22,10 @@
         } @else if (!line.error) {
           <p class="muted">Thinking…</p>
         }
-        @if (line.sources.length > 0) {
+        @let cited = citedSources(line.text, line.sources);
+        @if (cited.length > 0) {
           <div class="sources">
-            @for (source of line.sources; track source.number) {
+            @for (source of cited; track source.number) {
               <span class="source">[{{ source.number }}] {{ source.fileName }}</span>
             }
           </div>
