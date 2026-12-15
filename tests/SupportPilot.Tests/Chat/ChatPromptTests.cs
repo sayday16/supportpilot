@@ -41,6 +41,23 @@ public sealed class ChatPromptTests
     }
 
     [Fact]
+    public void Uses_default_language_when_language_is_unclear()
+    {
+        var prompt = ChatPrompt.Build("Shop", [], "ку", [], Tokenizer, new ChatSettings { DefaultLanguage = "Polish" });
+
+        Assert.Contains("If it is too short or the language is unclear, reply in Polish.", prompt.Messages[0].Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Answers_greetings_without_saying_no_information()
+    {
+        var prompt = ChatPrompt.Build("Shop", [], "Hello", [], Tokenizer, new ChatSettings());
+
+        Assert.Contains("If the customer only greets you or thanks you, reply with a short greeting", prompt.Messages[0].Text, StringComparison.Ordinal);
+        Assert.Contains("reply in Ukrainian.", prompt.Messages[0].Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Mentions_order_tool_only_when_available()
     {
         var withTool = ChatPrompt.Build("Shop", [], "Where is my order?", [], Tokenizer, new ChatSettings(), canCheckOrders: true);
