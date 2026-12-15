@@ -41,6 +41,15 @@ public sealed class ChatPromptTests
     }
 
     [Fact]
+    public void Falls_back_to_ukrainian_when_language_is_unclear()
+    {
+        var prompt = ChatPrompt.Build("Shop", [], "ку", [], Tokenizer, new ChatSettings());
+
+        Assert.Contains("too short to tell the language", prompt.Messages[0].Text, StringComparison.Ordinal);
+        Assert.Contains("reply in Ukrainian", prompt.Messages[0].Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Mentions_order_tool_only_when_available()
     {
         var withTool = ChatPrompt.Build("Shop", [], "Where is my order?", [], Tokenizer, new ChatSettings(), canCheckOrders: true);
